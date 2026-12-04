@@ -1,0 +1,78 @@
+RustDNAauditPortable — PERSONAL NON-COMMERCIAL FREEWARE LICENSE
+License Model: PolyForm Noncommercial License 1.0.0 (Non-Commercial Freeware — All Rights Reserved)
+Copyright (c) 2026 Rustam O. Imambayev (Рустам О. Имамбаев). All rights reserved.
+
+1. GRANT OF LICENSE (PERSONAL & NON-COMMERCIAL USE ONLY)
+   RustDNAauditPortable ("the Software") is provided free of charge strictly
+   for personal, private, family, educational, and non-commercial use by
+   individual end users on their own devices (Linux x64, Windows 10/11 x64,
+   and Android 15+ arm64-v8a).
+
+2. STRICT COMMERCIAL PROHIBITION
+   Commercial use and commercial gain of any kind are strictly prohibited.
+   Without prior explicit written permission from the Author, you may NOT:
+   (a) Use the Software, its bundled/downloaded databases (including
+       `panels_core.sqlite`), prompts, or generated outputs to provide paid,
+       commercial, clinical, consulting, or SaaS DNA analysis services to
+       third parties, or for any direct or indirect commercial benefit;
+   (b) Sell, resell, sublicense, rent, lease, monetize, or bundle the
+       Software, its binaries, or its databases into any commercial product,
+       paid course, or paid service;
+   (c) Modify, patch, reverse-engineer, strip, or replace the Author's
+       attribution, Ed25519 cryptographic signature verification, signed
+       bootstrap manifest, or voluntary developer gratitude details;
+   (d) Redistribute modified binaries or host unofficial mirrors that alter
+       the Software or remove this License.
+
+3. PRIVACY & 100% LOCAL EXECUTION
+   All DNA processing (CSV/TXT/TSV/VCF/CRAM/BAM) runs 100% locally on the
+   user's device. No DNA files, personal names, nicknames, or analysis results
+   are ever transmitted to the Author or any remote server by this Software.
+
+4. MEDICAL & LEGAL DISCLAIMER
+   THE SOFTWARE AND ALL GENERATED REPORTS ARE PROVIDED "AS IS", STRICTLY FOR
+   INFORMATIONAL AND EDUCATIONAL PURPOSES ONLY. THEY ARE NOT MEDICALLY ACCURATE,
+   DO NOT CONSTITUTE A CLINICAL DIAGNOSIS OR MEDICAL ADVICE, AND CARRY NO
+   WARRANTY OR LEGAL LIABILITY OF ANY KIND. ALWAYS CONSULT A QUALIFIED PHYSICIAN
+   AND OBTAIN OFFICIAL CLINICAL LABORATORY CONFIRMATION BEFORE MAKING ANY
+   MEDICAL OR HEALTH DECISIONS.
+
+===============================================================================
+
+RustDNAauditPortable — ЛИЦЕНЗИОННОЕ СОГЛАШЕНИЕ FREEWARE (НЕКОММЕРЧЕСКОЕ)
+Тип лицензии: PolyForm Noncommercial License 1.0.0 (Freeware — только личное пользование)
+(c) 2026 Рустам О. Имамбаев (Rustam O. Imambayev). Все права защищены.
+
+1. ПОРЯДОК ИСПОЛЬЗОВАНИЯ (ТОЛЬКО ЛИЧНОЕ НЕКОММЕРЧЕСКОЕ ПРИМЕНЕНИЕ)
+   Программа RustDNAauditPortable («Программа») распространяется бесплатно
+   исключительно для личного, семейного, учебного и некоммерческого
+   информационно-ознакомительного использования на собственных устройствах
+   пользователя (Linux x64, Windows 10/11 x64, Android 15+ arm64-v8a).
+
+2. СТРОГИЙ ЗАПРЕТ НА КОММЕРЧЕСКОЕ ИСПОЛЬЗОВАНИЕ
+   Извлечение любой прямой или косвенной коммерческой выгоды строго запрещено.
+   Без предварительного письменного разрешения Автора ЗАПРЕЩАЕТСЯ:
+   а) использовать Программу, её базы данных (включая `panels_core.sqlite`),
+      промты или полученные отчёты для оказания платных, коммерческих,
+      клинических, консультационных или онлайн-услуг (SaaS) анализа ДНК
+      третьим лицам;
+   б) продавать, перепродавать, сдавать в аренду, сублицензировать,
+      монетизировать или включать Программу либо её базы в состав коммерческих
+      продуктов, платных курсов и сервисов;
+   в) изменять, патчить, декомпилировать, удалять или подменять указание
+      авторства, проверку криптографической подписи Ed25519, подписанный
+      манифест или реквизиты добровольной благодарности разработчику;
+   г) распространять модифицированные сборки или убирать данный текст лицензии.
+
+3. ПРИВАТНОСТЬ И 100% ЛОКАЛЬНАЯ РАБОТА
+   Все расчёты по ДНК (CSV/TXT/TSV/VCF/CRAM/BAM) выполняются на 100% локально
+   на устройстве пользователя. Программа не отправляет файлы ДНК, личные данные
+   или результаты анализа автору или сторонним серверам.
+
+4. МЕДИЦИНСКИЙ И ЮРИДИЧЕСКИЙ ДИСКЛЕЙМЕР
+   ПРОГРАММА И ВСЕ ФОРМИРУЕМЫЕ ЕЮ МАТЕРИАЛЫ ПРЕДОСТАВЛЯЮТСЯ «КАК ЕСТЬ»,
+   ИСКЛЮЧИТЕЛЬНО В ИНФОРМАЦИОННО-ОЗНАКОМИТЕЛЬНЫХ И ОБРАЗОВАТЕЛЬНЫХ ЦЕЛЯХ.
+   РЕЗУЛЬТАТЫ НЕ ЯВЛЯЮТСЯ МЕДИЦИНСКИМ ДИАГНОЗОМ, НЕ ЗАМЕНЯЮТ КОНСУЛЬТАЦИЮ
+   ВРАЧА И НЕ ВЛЕКУТ ЮРИДИЧЕСКОЙ ОТВЕТСТВЕННОСТИ. ДЛЯ ПОДТВЕРЖДЕНИЯ ЛЮБЫХ
+   МЕДИЦИНСКИХ НАХОДОК НЕОБХОДИМЫ ОФИЦИАЛЬНЫЕ КЛИНИЧЕСКИЕ АНАЛИЗЫ И
+   КОНСУЛЬТАЦИЯ КВАЛИФИЦИРОВАННОГО ВРАЧА.
