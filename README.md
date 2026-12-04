@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="assets/logo.png" alt="RustDNAauditPortable Logo" width="110" />
+  <img src="assets/logo.png" alt="RustDNAauditPortable Logo" width="108" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="assets/rustvibecoder_emblem.png" alt="RustVibeCoder Emblem" width="104" />
 </p>
 
 <h1 align="center">RustDNAauditPortable (v1.1)</h1>
@@ -25,9 +27,9 @@
 
 ## English
 
-**RustDNAauditPortable** is a fast, self-contained Rust application that analyzes your raw DNA data **100% locally** on your computer or smartphone — supporting microarray exports (`CSV`, `TXT`, `TSV`), `VCF`, and whole-genome sequencing (`CRAM` / `BAM`, automatically unpacking `.zip`, `.gz`, `.tar.gz`, and `.bz2` archives).
+**RustDNAauditPortable** is a fast, self-contained Rust application by **RustVibeCoder** that analyzes your raw DNA data **100% locally** on your computer or smartphone — supporting microarray exports (`CSV`, `TXT`, `TSV`), `VCF`, and whole-genome sequencing (`CRAM` / `BAM`, automatically unpacking `.zip`, `.gz`, `.tar.gz`, and `.bz2` archives).
 
-Your raw DNA files, name, and personal genetic results **never leave your device**. All 25 genealogical and medical screening modules run locally against 12 Ed25519-verified offline reference databases, producing a clean structured dataset (`DNA_Audit_Data_Source.md`) plus tailored prompts for deep AI interpretation, medical PDF generation, slide decks, and audio podcasts.
+Your raw DNA files, name, and personal genetic results **never leave your device**. All 25 genealogical and medical screening modules run locally against 12 Ed25519-verified offline reference databases, producing a clean structured dataset (`DNA_Audit_Data_Source-1.md`) plus ready-to-use universal prompts for deep AI interpretation, optional clinical medical PDFs for physicians, 30-slide presentations, 22–25 minute audio podcasts, and 9:16 smartphone infographics.
 
 <p align="center">
   <img src="assets/webui_en.png" alt="RustDNAauditPortable Web Interface" width="880" />
@@ -47,8 +49,8 @@ Your raw DNA files, name, and personal genetic results **never leave your device
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| **Linux x64 & Windows 10/11 x64** | `RustDNAauditPortable_v1.1_PC_Linux_Windows.zip` | Portable archive with both PC binaries (`RustDNAaudit_Linux` and `RustDNAaudit_Windows.exe`) and all 12 reference databases pre-bundled. |
-| **Android 15+ (arm64-v8a)** | `RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk` | Lightweight standalone APK without bundled databases; downloads databases once on first launch, then runs 100% offline. |
+| **Linux x64 & Windows 10/11 x64** | `RustDNAauditPortable_v1.1_PC_Linux_Windows.zip` | Portable archive with both PC binaries (`RustDNAaudit_Linux` and `RustDNAaudit_Windows.exe`), all 12 reference databases, and all 27 PDF User Guides. |
+| **Android 15+ (arm64-v8a)** | `RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk` | Lightweight standalone APK (`dev.rustvibecoder.dnaaudit`) without bundled databases; downloads databases once on first launch, then runs 100% offline. |
 
 ### Quick Start
 
@@ -56,29 +58,32 @@ Your raw DNA files, name, and personal genetic results **never leave your device
 2. **Windows 10/11 (x64):** Unzip into any folder (e.g. `C:\RustDNAauditPortable`) and double-click `RustDNAaudit_Windows.exe`. Your browser opens automatically and a Start Menu shortcut **`RustDNA audit Portable`** is created.
 3. **Android 15+ (arm64-v8a):** Install `RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`, open **`RustDNA audit Portable`**, tap **Database Update** once (or start a test to trigger automatic download), and choose your DNA file(s). Results default to `Documents/RustDNAauditPortable` (customizable via **Browse...**).
 
-### Output Files, Medical Report for Doctors & Two-Source AI / NotebookLM Workflow
+### Output Files & Two-Source AI Workflow
 
-After analysis finishes, a timestamped folder `<Nickname>_<YYYY-MM-DD_HH-MM-SS>/` is created containing all files already unpacked (plus an identical backup `.zip` archive):
+After analysis finishes, a clean timestamped folder `<Nickname>_<YYYY-MM-DD_HH-MM-SS>/` is created containing all ready-to-use files (no archive is generated — compress it yourself if needed):
 
-- `DNA_Audit_Data_Source.md` — **Source #1 (Raw Ground Truth):** exact genotypes, rsIDs, haplogroups, ancestry metrics, and clinical tables computed locally without speculation.
-- `01_Prompt_Medical_Specialist_PDF.txt` — **Medical Report PDF for Doctors & Specialists:** tailored clinical prompt (generated when Medicine modules are enabled). Optional First/Last Name and Date of Birth are placed **only** inside this prompt — never in `DNA_Audit_Data_Source.md`.
-- `02_Prompt_Full_DNA_Guide_MD.txt` — prompt for generating your comprehensive, plain-language full DNA report (`.md`).
-- `03_Prompt_NotebookLM_Presentation.txt` — prompt for a 24–30 slide visual presentation in NotebookLM.
-- `04_Prompt_NotebookLM_Audio_Podcast.txt` — prompt for an engaging 16–22 minute audio podcast in NotebookLM.
-- `logo.png` — project emblem for slides and visual styling.
+- `00_README_INSTRUCTIONS.txt` — step-by-step guide in your selected language.
+- `DNA_Audit_Data_Source-1.md` — **Source #1 (Raw Ground Truth):** exact genotypes, rsIDs, haplogroups, ancestry metrics, and clinical tables computed locally without speculation (Nickname only for privacy).
+- `Prompt_DNA_Guide_Source-2.txt` — **Step 1 prompt:** creates your full plain-language DNA guide strictly named **`DNA_Guide_Source-2.md`** (`.md` preferred; optional `.pdf` / `.docx`).
+- `Prompt_Medical_Specialist_PDF.txt` — *(optional, generated when Medicine is enabled)* clinical **Medical Report PDF for Doctors & Specialists** built strictly from **BOTH** sources (no web search required; optional Name/DOB appear only here).
+- `Prompt_Presentation.txt` — universal prompt (≤ 500 chars) for a **30-slide presentation** from **BOTH** sources.
+- `Prompt_Audio_Podcast.txt` — universal prompt (≤ 500 chars) for a **22–25 minute audio podcast** from **BOTH** sources.
+- `Prompt_Infographics.txt` — universal prompt (≤ 500 chars) for a **9:16 vertical smartphone infographic card** (ONLY Origin — paternal/maternal lineages if determined, ancient & modern ethnic composition in % — plus ONLY Blood Group from medicine if determined).
 
-#### Step-by-Step AI Report Creation
+#### Step-by-Step AI Workflow
 
-1. **Step A — Clinical Medical Report PDF for Doctors & Specialists (when Medicine is enabled):**
-   Open Gemini, ChatGPT, or Claude, attach `DNA_Audit_Data_Source.md`, and paste the full text of `01_Prompt_Medical_Specialist_PDF.txt`. The AI performs deep clinical verification across current databases (ClinVar, CPIC/PharmGKB, ACMG SF v3.2, extended blood groups, carrier screening, pharmacogenetics, hereditary oncology, and 19 organ/system panels) and produces a **structured clinical PDF report written in medical terminology specifically for doctors and healthcare specialists**.
-2. **Step B — Full Plain-Language DNA Report (`.md` + optional PDF):**
-   In a new AI chat, attach `DNA_Audit_Data_Source.md` and paste `02_Prompt_Full_DNA_Guide_MD.txt`. Download and save the comprehensive `.md` report the AI produces — **this file becomes your Source #2**.
-3. **Step C — Visual Presentation & Audio Podcast in [Google NotebookLM](https://notebooklm.google.com) (or Any Other AI Platform):**
-   Upload **BOTH `.md` files together** as paired sources (plus `logo.png`), then apply `03_Prompt_NotebookLM_Presentation.txt` (24–30 slides) and `04_Prompt_NotebookLM_Audio_Podcast.txt` (16–22 min audio podcast):
-   - **Source #1 (`DNA_Audit_Data_Source.md`):** supplies exact, verified raw numbers, SNPs, genotypes, and tables — preventing hallucinations.
-   - **Source #2 (your Step-B Full AI DNA Report `.md`):** supplies verified scientific research, plain-language explanations, historical narrative, and practical context.
-
-> **Why Both Sources Matter:** Combining **Source #1 (`DNA_Audit_Data_Source.md`) + Source #2 (your generated Full AI DNA Report `.md`)** gives NotebookLM — or any other AI platform you use for Q&A, slides, or podcasts — both exact raw measurements and rich human-readable interpretation, delivering far higher accuracy and depth than either file alone.
+1. **Step 1 — Create Source #2 (`DNA_Guide_Source-2.md` / `.pdf` / `.docx`):**
+   Open Gemini, ChatGPT, Claude, or Perplexity. **Strongly recommended:** manually turn on the special **"Deep Research"** mode/toggle in the chat before sending (it also works without Deep Research, though with less scientific and historical depth). Attach `DNA_Audit_Data_Source-1.md`, paste `Prompt_DNA_Guide_Source-2.txt`, and save the generated file strictly as **`DNA_Guide_Source-2.md`** (Markdown `.md` strongly preferred; optional `.pdf` / `.docx`).
+   > **Recommended Markdown (`.md`) Readers (direct official installer links):**
+   > - **Windows / Linux / macOS:** [Obsidian](https://obsidian.md/download) or [MarkText](https://github.com/marktext/marktext/releases/latest)
+   > - **Android:** [Markor](https://github.com/gsantner/markor/releases/latest) or [Obsidian](https://obsidian.md/download)
+   > - **iOS:** [Obsidian](https://obsidian.md/download)
+2. **Step 2 (Optional) — Medical Report PDF for Doctors & Specialists:**
+   If you enabled Medicine modules and want a physician-ready document, open a new AI chat, attach **BOTH sources** (`DNA_Audit_Data_Source-1.md` + `DNA_Guide_Source-2.md`/`.pdf`/`.docx`), and paste `Prompt_Medical_Specialist_PDF.txt`. No web search is needed — all clinical research is already in Source #2, and raw numbers are verified against Source #1.
+3. **Step 3 — 30-Slide Presentation, 22–25 Min Audio Podcast & 9:16 Smartphone Infographic:**
+   `Prompt_Presentation.txt`, `Prompt_Audio_Podcast.txt`, and `Prompt_Infographics.txt` (each ≤ 500 characters) are **universal prompts** usable on any AI platform, with **[Google NotebookLM](https://notebooklm.google.com) strongly recommended**:
+   - Open **[https://notebooklm.google.com](https://notebooklm.google.com)** → create a new notebook → upload **BOTH** `DNA_Audit_Data_Source-1.md` (**Source #1**: exact raw facts, zero hallucinations) and `DNA_Guide_Source-2.md` (or `.pdf`/`.docx` — **Source #2**: verified research & plain-language context) as **Sources**.
+   - Paste `Prompt_Presentation.txt` for a 30-slide deck, `Prompt_Audio_Podcast.txt` (under *Audio Overview → Customize*) for a 22–25 minute podcast, and `Prompt_Infographics.txt` for a 9:16 smartphone quick-reference infographic.
 
 ### Comments, Feedback & Bug Reports
 
@@ -104,26 +109,24 @@ RustDNAauditPortable directly supports raw DNA exports from **12 major consumer 
 
 ## Español
 
-**RustDNAauditPortable** es una aplicación portátil y rápida escrita en Rust que analiza sus archivos brutos de ADN **100 % en local** en su ordenador o teléfono móvil — compatible con microarrays (`CSV`, `TXT`, `TSV`), `VCF` y secuenciación de genoma completo WGS (`CRAM` / `BAM`, descomprimiendo automáticamente `.zip`, `.gz`, `.tar.gz` y `.bz2`).
+**RustDNAauditPortable** es una aplicación portátil y rápida escrita en Rust por **RustVibeCoder** que analiza sus archivos brutos de ADN **100 % en local** en su ordenador o teléfono móvil — compatible con microarrays (`CSV`, `TXT`, `TSV`), `VCF` y secuenciación de genoma completo WGS (`CRAM` / `BAM`, descomprimiendo automáticamente `.zip`, `.gz`, `.tar.gz` y `.bz2`).
 
-Sus datos de ADN y su información personal **nunca salen de su dispositivo**. Los 25 módulos genealógicos y médicos (6 de Origen + 19 de Medicina y Salud) se ejecutan localmente con 12 bases de datos de referencia verificadas mediante firma criptográfica Ed25519 y generan un archivo estructurado (`DNA_Audit_Data_Source.md`) junto con prompts listos para interpretación profunda con IA.
+Sus datos de ADN y su información personal **nunca salen de su dispositivo**. Los 25 módulos genealógicos y médicos (6 de Origen + 19 de Medicina y Salud) se ejecutan localmente con 12 bases de datos de referencia verificadas mediante firma criptográfica Ed25519.
 
 ### Descargas e inicio rápido ([Release v1.1](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1))
 
-- **Linux x64 y Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** archivo portátil con ambos ejecutables (`RustDNAaudit_Linux` y `RustDNAaudit_Windows.exe`) y las 12 bases de datos ya incluidas. Descomprima y abra el ejecutable; la interfaz web se abre automáticamente en su navegador y crea el acceso directo **`RustDNA audit Portable`**.
-- **Android 15+ (`RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`):** paquete ligero sin bases integradas. En el primer inicio pulse **Actualización de bases de datos** una sola vez (o inicie un análisis para descargarlas automáticamente); después funciona 100 % sin conexión. La carpeta de salida predeterminada es `Documents/RustDNAauditPortable` (modificable).
-- **Detección inteligente de idioma:** el valor inicial `Default` adopta el idioma del navegador automáticamente (27 idiomas de interfaz y prompts en cualquier idioma del navegador).
+- **Linux x64 y Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** archivo portátil con ambos ejecutables (`RustDNAaudit_Linux` y `RustDNAaudit_Windows.exe`), las 12 bases de datos y los 27 manuales PDF.
+- **Android 15+ (`RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`):** paquete ligero (`dev.rustvibecoder.dnaaudit`) sin bases integradas; descarga las bases una sola vez en el primer inicio y luego trabaja 100 % sin conexión.
+- **Detección inteligente de idioma:** el valor inicial `Default` adopta automáticamente el idioma del navegador (27 idiomas de interfaz).
 
-### Informes con IA: Informe médico para médicos y especialistas + flujo de 2 fuentes para NotebookLM
+### Flujo de informes con IA (2 fuentes, sin ZIP y sin logotipo como fuente)
 
-Tras el análisis, se crea la carpeta `<Apodo>_<AAAA-MM-DD_HH-MM-SS>/` con todos los archivos ya descomprimidos (más una copia `.zip`):
+Tras el análisis se crea la carpeta `<Apodo>_<AAAA-MM-DD_HH-MM-SS>/` con los archivos listos para usar:
 
-1. **Paso A — Informe médico PDF para médicos y especialistas (`01_Prompt_Medical_Specialist_PDF.txt`):** si activó módulos de Medicina, adjunte `DNA_Audit_Data_Source.md` en Gemini, ChatGPT o Claude y pegue el texto de `01_Prompt_Medical_Specialist_PDF.txt`. La IA verifica los hallazgos con bases clínicas actuales (ClinVar, CPIC/PharmGKB, ACMG SF v3.2, grupos sanguíneos, estado de portador, farmacogenética, oncología hereditaria y 19 paneles clínicos) y redacta un **informe clínico estructurado en PDF dirigido específicamente a médicos y especialistas**. Los datos opcionales (Nombre, Apellidos y Fecha de nacimiento) se incluyen **únicamente** en este prompt médico y nunca en `DNA_Audit_Data_Source.md`.
-2. **Paso B — Informe completo de ADN en lenguaje claro (`.md` — su Fuente n.º 2):** en un nuevo chat de IA, adjunte `DNA_Audit_Data_Source.md` (**Fuente n.º 1**, datos exactos y genotipos sin alucinaciones) y envíe `02_Prompt_Full_DNA_Guide_MD.txt`. **Guarde el archivo `.md` completo que genera la IA.**
-3. **Paso C — Subir AMBAS fuentes juntas a [Google NotebookLM](https://notebooklm.google.com) o a cualquier otra plataforma de IA:** cargue **tanto `DNA_Audit_Data_Source.md` (Fuente n.º 1) como el informe completo de IA `.md` del Paso B (Fuente n.º 2)** junto con `logo.png`.
-   - La **Fuente n.º 1** garantiza precisión numérica y genética exacta.
-   - La **Fuente n.º 2** aporta contexto científico verificado, explicación clara y narrativa humana.
-   - Usar **ambos archivos juntos** hace que las presentaciones (24–30 diapositivas con `03_Prompt_NotebookLM_Presentation.txt`), el pódcast de audio (16–22 min con `04_Prompt_NotebookLM_Audio_Podcast.txt`) y cualquier conversación posterior con la IA sean mucho más precisos, ricos y comprensibles.
+1. **Paso 1 — Crear la Fuente n.º 2 (`DNA_Guide_Source-2.md` / `.pdf` / `.docx`):** abra Gemini, ChatGPT, Claude o Perplexity. **Muy recomendable:** active manualmente la opción/modo especial **«Deep Research» (Búsqueda profunda)** antes de enviar (funciona también sin él, pero con menos detalle). Adjunte `DNA_Audit_Data_Source-1.md` (**Fuente n.º 1**), pegue `Prompt_DNA_Guide_Source-2.txt` y guarde el archivo estrictamente como **`DNA_Guide_Source-2.md`** (se prefiere `.md`; opcional `.pdf`/`.docx`).
+   - **Lectores recomendados para `.md` (descargas oficiales directas):** Windows/Linux/macOS — [Obsidian](https://obsidian.md/download) o [MarkText](https://github.com/marktext/marktext/releases/latest) · Android — [Markor](https://github.com/gsantner/markor/releases/latest) u [Obsidian](https://obsidian.md/download) · iOS — [Obsidian](https://obsidian.md/download).
+2. **Paso 2 (Opcional) — Informe médico PDF para médicos y especialistas:** si activó Medicina, en un nuevo chat adjunte **AMBAS fuentes** (`DNA_Audit_Data_Source-1.md` + `DNA_Guide_Source-2.md`/`.pdf`/`.docx`) y pegue `Prompt_Medical_Specialist_PDF.txt` (sin búsqueda web; los datos opcionales de Nombre y Fecha de nacimiento solo aparecen en este prompt).
+3. **Paso 3 — Prompts universales (≤ 500 caracteres) para presentación (30 diapositivas), pódcast (22–25 min) e infografía 9:16 para smartphone:** funcionan en cualquier plataforma de IA, aunque se recomienda **[Google NotebookLM](https://notebooklm.google.com)**. Cree un cuaderno, suba **AMBAS fuentes** (`DNA_Audit_Data_Source-1.md` + `DNA_Guide_Source-2.md`/`.pdf`/`.docx`) y use `Prompt_Presentation.txt` (30 diapositivas), `Prompt_Audio_Podcast.txt` (*Audio Overview → Customize*, 22–25 min) y `Prompt_Infographics.txt` (tarjeta vertical 9:16: solo Origen — líneas paterna/materna si se determinaron y porcentajes antiguos/modernos — más únicamente Grupo sanguíneo de Medicina si se determinó).
 
 ### Comentarios y reporte de problemas
 
@@ -132,14 +135,11 @@ Tras el análisis, se crea la carpeta `<Apodo>_<AAAA-MM-DD_HH-MM-SS>/` con todos
 
 ### Plataformas de ADN compatibles y aviso sobre recorte de datos
 
-RustDNAauditPortable admite exportaciones brutas de **12 plataformas principales**:
-**MyHeritage**, **23andMe**, **AncestryDNA**, **FamilyTreeDNA**, **Living DNA**, **Genotek**, **TellmeGen**, **WeGene / Atlas**, **Nebula Genomics / DNA Complete**, **Dante Labs**, **Sequencing.com** y **YSEQ** (además de admitir un **2.º archivo opcional** para combinar dos laboratorios).
+Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDNA**, **FamilyTreeDNA**, **Living DNA**, **Genotek**, **TellmeGen**, **WeGene / Atlas**, **Nebula Genomics / DNA Complete**, **Dante Labs**, **Sequencing.com** y **YSEQ** (con soporte de **2.º archivo opcional**).
 
-> **Aviso sobre el recorte de datos en archivos de ADN bruto:**
-> Algunas plataformas recortan o limitan la información que exportan: los chips solo leen ~0,02 %–0,1 % del genoma, **MyHeritage** (2x WGS 2025–2026) exporta solo autosomas `chr1–22` en CSV y elimina las lecturas de **Y-ADN y mtDNA** en su archivo CRAM, **AncestryDNA** no filtra SNP de Y en mujeres y **Living DNA / FamilyTreeDNA** separan autosomas+X, Y y mtDNA en descargas o productos distintos.
-> **Consulte el Capítulo 8 completo en el Manual de usuario en PDF (en español o cualquiera de los 27 idiomas más abajo) para ver la matriz comparativa detallada de las 12 plataformas, formatos WGS y consejos de copia de seguridad local.**
+> **Aviso sobre el recorte de datos en archivos de ADN bruto:** algunas plataformas recortan o separan datos (los chips solo leen ~0,02 %–0,1 % del genoma; **MyHeritage** 2x WGS exporta solo `chr1–22` en CSV y elimina **Y-ADN y mtDNA** en CRAM; **AncestryDNA** no filtra Y en mujeres; **Living DNA / FTDNA** separan descargas). **Consulte el Capítulo 8 completo en el Manual de usuario en PDF abajo.**
 
-*Aviso médico: los resultados tienen carácter estrictamente informativo y educativo, no constituyen un diagnóstico médico y no conllevan responsabilidad legal. Confirme siempre cualquier hallazgo clínico mediante pruebas certificadas y consulta con un médico cualificado.*
+*Aviso médico: los resultados tienen carácter estrictamente informativo y educativo, no constituyen un diagnóstico médico y no conllevan responsabilidad legal.*
 
 ---
 
@@ -147,41 +147,45 @@ RustDNAauditPortable admite exportaciones brutas de **12 plataformas principales
 
 ## Русский
 
-**RustDNAauditPortable** — это быстрая портативная программа на языке Rust, которая **на 100 % локально** (на вашем ПК или смартфоне) анализирует сырые файлы ДНК: выгрузки микрочипов (`CSV`, `TXT`, `TSV`), `VCF` и полногеномное секвенирование WGS (`CRAM` / `BAM`), автоматически распаковывая архивы `.zip`, `.gz`, `.tar.gz` и `.bz2`.
+**RustDNAauditPortable** — это быстрая портативная программа на языке Rust от **RustVibeCoder**, которая **на 100 % локально** (на вашем ПК или смартфоне) анализирует сырые файлы ДНК: выгрузки микрочипов (`CSV`, `TXT`, `TSV`), `VCF` и полногеномное секвенирование WGS (`CRAM` / `BAM`), автоматически распаковывая `.zip`, `.gz`, `.tar.gz` и `.bz2`.
 
-Ваши сырые файлы ДНК и личные данные **никогда не отправляются на сторонние серверы**. Все 25 модулей (6 модулей Происхождения + 19 модулей Медицины и здоровья) выполняются локально по 12 справочным базам данных с криптографической проверкой подписи Ed25519 и формируют единый структурированный файл (`DNA_Audit_Data_Source.md`) и готовые промты для глубокой расшифровки с помощью ИИ.
+Ваши сырые файлы ДНК и личные данные **никогда не отправляются на сторонние серверы**. Все 25 модулей (6 модулей Происхождения + 19 модулей Медицины и здоровья) выполняются локально по 12 справочным базам данных с проверкой криптографической подписи Ed25519.
 
 ### Скачивание и быстрый старт ([Релиз v1.1](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1))
 
-- **Linux x64 и Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** единый портативный архив с обоими исполняемыми файлами (`RustDNAaudit_Linux` и `RustDNAaudit_Windows.exe`) и всеми 12 локальными базами данных внутри. Распакуйте архив и запустите файл для вашей ОС — веб-интерфейс откроется в браузере, а в меню системы автоматически создастся ярлык **`RustDNA audit Portable`**.
-- **Android 15+ (`RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`):** компактный APK без встроенных баз. При первом запуске нажмите **«Обновление баз данных»** один раз (или сразу запустите тест — скачивание начнётся автоматически), после чего программа работает 100 % офлайн. Результаты по умолчанию сохраняются в `Documents/RustDNAauditPortable` (папку можно изменить кнопкой **«Обзор...»**).
-- **Умный выбор языка (`Default` + 27 языков):** при запуске программа автоматически подстраивается под язык вашего браузера (даже если его нет среди 27 языков интерфейса, интерфейс откроется на английском, но в промтах ИИ будет указано готовить отчёты на языке браузера).
+- **Linux x64 и Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** портативный архив с обоими бинарниками (`RustDNAaudit_Linux` и `RustDNAaudit_Windows.exe`), всеми 12 базами данных и 27 PDF-руководствами.
+- **Android 15+ (`RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`):** компактный APK (`dev.rustvibecoder.dnaaudit`) без встроенных баз; скачивает базы один раз при первом запуске, далее работает 100 % офлайн.
+- **Умный выбор языка (`Default` + 27 языков):** автоматически подстраивается под язык вашего браузера.
 
-### ИИ-отчёты: медицинский отчёт для врачей и специалистов + два источника для NotebookLM
+### Новая схема выходных файлов и работа с ИИ (2 источника, без архива и без логотипа)
 
-После анализа создаётся папка `<Никнейм>_<ГГГГ-ММ-ДД_ЧЧ-ММ-СС>/`, где все файлы уже распакованы (плюс резервный `.zip` с тем же именем):
+После анализа создаётся папка `<Никнейм>_<ГГГГ-ММ-ДД_ЧЧ-ММ-СС>/` с готовыми файлами (архив не создаётся — при необходимости папку легко сжать самостоятельно):
 
-1. **Шаг А — Медицинский PDF-отчёт для врачей и специалистов (`01_Prompt_Medical_Specialist_PDF.txt`):** если включены медицинские модули, прикрепите `DNA_Audit_Data_Source.md` в Gemini, ChatGPT или Claude и вставьте текст из `01_Prompt_Medical_Specialist_PDF.txt`. ИИ перепроверит находки по актуальным клиническим базам (ClinVar, CPIC/PharmGKB, ACMG SF v3.2, расширенные системы крови, статус носительства, фармакогенетика, наследственная онкология и 19 медицинских панелей) и сформирует **структурированный клинический PDF-отчёт в профессиональной терминологии специально для врачей и профильных специалистов**. Необязательные поля (Имя, Фамилия и Дата рождения) попадают **исключительно** в этот медицинский промт и никогда не записываются в `DNA_Audit_Data_Source.md`.
-2. **Шаг Б — Полный ИИ-отчёт по ДНК понятным языком (`.md` — ваш Источник №2):** в новом чате ИИ прикрепите `DNA_Audit_Data_Source.md` (**Источник №1** — база точных сырых генотипов, rsID, гаплогрупп и таблиц без галлюцинаций) и вставьте текст из `02_Prompt_Full_DNA_Guide_MD.txt`. **Сохраните готовый `.md`-файл с подробной расшифровкой**, который сформирует ИИ.
-3. **Шаг В — Загрузите ОБА файла вместе в [Google NotebookLM](https://notebooklm.google.com) или на любую другую ИИ-платформу:** добавьте в источники **сразу два документа — `DNA_Audit_Data_Source.md` (Источник №1) и ваш сохранённый полный ИИ-отчёт `.md` из Шага Б (Источник №2)**, а также `logo.png`.
-   - **Источник №1** даёт ИИ безупречные сырые цифры и маркеры без искажений.
-   - **Источник №2** даёт глубокий научный контекст, проверенные пояснения понятным языком и связную историю.
-   - Именно пара **Источник №1 + Источник №2** позволяет NotebookLM (или любой другой ИИ-платформе) создавать максимально точные и содержательные презентации (24–30 слайдов по промту `03_Prompt_NotebookLM_Presentation.txt`), аудиоподкасты (16–22 минуты по промту `04_Prompt_NotebookLM_Audio_Podcast.txt`) и отвечать на любые уточняющие вопросы по вашей ДНК.
+1. **Шаг 1 — Создание Источника №2 (`DNA_Guide_Source-2.md` / `.pdf` / `.docx`):**
+   Откройте Gemini, ChatGPT, Claude или Perplexity. **Желательно вручную включить спецрежим «Глубокий поиск» (Deep Research)** в окне чата перед отправкой запроса — это отдельная опция в интерфейсе ИИ (можно запускать и без неё, но тогда научных и исторических подробностей будет меньше). Прикрепите `DNA_Audit_Data_Source-1.md` (**Источник №1** — точные сырые данные, только Никнейм), вставьте `Prompt_DNA_Guide_Source-2.txt` и сохраните итоговый файл строго с именем **`DNA_Guide_Source-2.md`** (предпочтительно именно `.md`, дополнительно можно `.pdf` или `.docx`).
+   > **Чем удобно читать файл `DNA_Guide_Source-2.md` (прямые ссылки на официальные установщики):**
+   > - **Windows / Linux / macOS:** [Obsidian](https://obsidian.md/download) или [MarkText](https://github.com/marktext/marktext/releases/latest)
+   > - **Android:** [Markor](https://github.com/gsantner/markor/releases/latest) или [Obsidian](https://obsidian.md/download)
+   > - **iOS:** [Obsidian](https://obsidian.md/download)
+2. **Шаг 2 (по желанию) — Медицинский PDF-отчёт для врачей и специалистов:**
+   Если вы включали медицинские модули и хотите получить клинический отчёт для врача, в новом чате ИИ прикрепите **ОБА источника** (`DNA_Audit_Data_Source-1.md` + `DNA_Guide_Source-2.md`/`.pdf`/`.docx`) и вставьте `Prompt_Medical_Specialist_PDF.txt`. Поиск в интернете уже не нужен — ИИ строит отчёт строго по двум загруженным файлам (необязательные Имя, Фамилия и Дата рождения попадают только в этот промт).
+3. **Шаг 3 — Универсальные промты (до 500 символов) для презентации (30 слайдов), аудиоподкаста (22–25 мин) и инфографики 9:16 на смартфон:**
+   Промты подходят для разных ИИ-платформ, но **предпочтительна [Google NotebookLM](https://notebooklm.google.com)**:
+   - Откройте **[https://notebooklm.google.com](https://notebooklm.google.com)** → создайте новый блокнот → загрузите как источники (**Sources**) **ОБА файла**: `DNA_Audit_Data_Source-1.md` (**Источник №1**: точные факты и генотипы без галлюцинаций) и `DNA_Guide_Source-2.md` (или `.pdf`/`.docx` — **Источник №2**: проверенная научная расшифровка понятным языком).
+   - Используйте `Prompt_Presentation.txt` (30 слайдов), `Prompt_Audio_Podcast.txt` (*Audio Overview → Customize*, 22–25 мин) и `Prompt_Infographics.txt` (вертикальная карточка-памятка 9:16 на экран смартфона: **только происхождение** — отцовская и материнская линии, если определились, древний и современный этнический состав в % — и **из медицины только группа крови**, если определилась).
 
 ### Комментарии, отзывы и сообщения о проблемах
 
-Оставить отзыв, задать вопрос или сообщить об ошибке в программе можно напрямую на GitHub:
 - **Комментарии, вопросы и обсуждения:** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **Сообщить о проблеме или ошибке:** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
 
 ### Поддерживаемые платформы ДНК-тестирования и важное замечание об урезании данных
 
-RustDNAauditPortable поддерживает сырые выгрузки **12 ведущих ДНК-платформ**:
-**MyHeritage**, **23andMe**, **AncestryDNA**, **FamilyTreeDNA**, **Living DNA**, **Genotek**, **TellmeGen**, **WeGene / Atlas**, **Nebula Genomics / DNA Complete**, **Dante Labs**, **Sequencing.com** и **YSEQ** (плюс предусмотрено поле **второго файла** для перекрёстного анализа и восполнения недостающих хромосом).
+Поддерживаются сырые выгрузки **12 ведущих ДНК-платформ**: **MyHeritage**, **23andMe**, **AncestryDNA**, **FamilyTreeDNA**, **Living DNA**, **Genotek**, **TellmeGen**, **WeGene / Atlas**, **Nebula Genomics / DNA Complete**, **Dante Labs**, **Sequencing.com** и **YSEQ** (плюс поле **второго файла** для перекрёстного анализа).
 
 > **Важно: некоторые платформы урезают сырые данные ДНК при выгрузке**
-> Объём информации в скачиваемых файлах сильно различается: обычные микрочипы считывают лишь ~0,02 %–0,1 % генома, а ряд сервисов намеренно урезает или разделяет половые хромосомы и mtDNA. Например, в новых выгрузках **MyHeritage** 2x WGS (2025–2026) файл CSV содержит только аутосомы `chr1–22`, а в CRAM вырезаны прочтения **Y-ДНК и mtDNA**; **AncestryDNA** не фильтрует Y-SNP у женщин и кодирует хромосомы индексами `23–26`; **Living DNA** и **FamilyTreeDNA** разносят аутосомы+X, Y и mtDNA по разным файлам или продуктам.
-> **Подробный разбор всех 12 платформ, сравнительная таблица, отличия форматов `FASTQ` / `BAM` / `CRAM` / `gVCF` / `VCF` и рекомендации по локальному бэкапу приведены в отдельной Главе 8 руководства пользователя (PDF ниже).**
+> Обычные микрочипы считывают лишь ~0,02 %–0,1 % генома; в выгрузках **MyHeritage** 2x WGS (2025–2026) файл CSV содержит только аутосомы `chr1–22`, а в CRAM вырезаны **Y-ДНК и mtDNA**; **AncestryDNA** не фильтрует Y-SNP у женщин и кодирует хромосомы индексами `23–26`; **Living DNA** и **FamilyTreeDNA** разносят аутосомы+X, Y и mtDNA по разным файлам или продуктам.
+> **Подробный разбор всех 12 платформ, сравнительная матрица, отличия `FASTQ` / `BAM` / `CRAM` / `gVCF` / `VCF` и советы по локальному бэкапу приведены в Главе 8 руководства пользователя (PDF ниже).**
 
 *Дисклеймер: все результаты носят исключительно информационно-ознакомительный и образовательный характер, не являются медицинским диагнозом и не влекут юридической ответственности. Для подтверждения любых медицинских находок обратитесь к квалифицированному врачу и пройдите сертифицированные клинические исследования.*
 
@@ -191,7 +195,7 @@ RustDNAauditPortable поддерживает сырые выгрузки **12 �
 
 ## User Guides / Manuales de usuario / Руководства пользователя (27 PDFs)
 
-Select your language tab below to open the complete **User Guide (PDF)** — including installation, step-by-step AI/NotebookLM instructions, and **Chapter 8** on raw DNA export formats & platform data truncation:
+Select your language tab below to open the complete **User Guide (PDF)** — including installation, step-by-step Two-Source AI & NotebookLM instructions, Markdown reader links, and **Chapter 8** on raw DNA export formats & platform data truncation:
 
 <p align="center">
   <a href="docs/manuals/RustDNAauditPortable_v1.1_User_Guide_ENG.pdf"><img src="https://img.shields.io/static/v1?label=ENG&message=English&color=0D3549&style=for-the-badge" alt="English User Guide PDF" /></a>
