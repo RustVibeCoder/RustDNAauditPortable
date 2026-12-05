@@ -99,7 +99,7 @@ Have a question, suggestion, or comment, or encountered a problem with the progr
 - **Link:** [https://dalink.to/rustvibecoder](https://dalink.to/rustvibecoder)
 
 <p align="left">
-  <a href="https://dalink.to/rustvibecoder"><img src="assets/donate_qr.png" alt="DonationAlerts QR — RustVibeCoder" width="136" /></a>
+  <a href="https://dalink.to/rustvibecoder"><img src="https://raw.githubusercontent.com/RustVibeCoder/.github/main/donate/donate_qr.png" alt="DonationAlerts QR — RustVibeCoder" width="136" /></a>
 </p>
 
 ### Supported DNA Testing Platforms
