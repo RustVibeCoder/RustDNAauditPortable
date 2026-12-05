@@ -18,7 +18,7 @@
   <a href="#user-guides-27-languages"><strong>User Guides (27 PDFs)</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/discussions"><strong>Comments &amp; Discussions</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/issues"><strong>Report a Problem</strong></a> &nbsp;|&nbsp;
-  <a href="https://dalink.to/rustvibecoder"><strong>Voluntary Support</strong></a> &nbsp;|&nbsp;
+  <a href="https://github.com/RustVibeCoder/.github?sponsor=1"><strong>♥ Voluntary Support</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1"><strong>Download v1.1</strong></a>
 </p>
 
@@ -94,12 +94,12 @@ Have a question, suggestion, or comment, or encountered a problem with the progr
 
 ### Free Software & Voluntary Support
 
-**RustDNAauditPortable** is **100% free for personal, non-commercial use** — every module and feature works without limits or paywalls. Donations are strictly a **voluntary decision of the user**. If you find the software helpful and would like to thank developer **RustVibeCoder**, you can do so via **DonationAlerts**:
+**RustDNAauditPortable** is **100% free for personal, non-commercial use** — every module and feature works without limits or paywalls. Donations are strictly a **voluntary decision of the user**. If you find the software helpful and would like to thank developer **RustVibeCoder**, visit the official voluntary sponsorship page (all active platforms are maintained in `RustVibeCoder/.github/.github/FUNDING.yml`):
 
-- **Link:** [https://dalink.to/rustvibecoder](https://dalink.to/rustvibecoder)
+- **Voluntary Support Page:** [https://github.com/RustVibeCoder/.github?sponsor=1](https://github.com/RustVibeCoder/.github?sponsor=1)
 
 <p align="left">
-  <a href="https://dalink.to/rustvibecoder"><img src="https://raw.githubusercontent.com/RustVibeCoder/.github/main/donate/donate_qr.png" alt="DonationAlerts QR — RustVibeCoder" width="136" /></a>
+  <a href="https://github.com/RustVibeCoder/.github?sponsor=1"><img src="https://raw.githubusercontent.com/RustVibeCoder/.github/main/donate/donate_qr.png" alt="RustVibeCoder Voluntary Support QR" width="136" /></a>
 </p>
 
 ### Supported DNA Testing Platforms
@@ -146,7 +146,7 @@ Tras el análisis se crea la carpeta `<Apodo>_<AAAA-MM-DD_HH-MM-SS>/` con los ar
 
 ### Software gratuito y apoyo voluntario
 
-**RustDNAauditPortable** es **100 % gratuito para uso personal no comercial** sin límites ni funciones bloqueadas. Las donaciones son una decisión **estrictamente voluntaria del usuario**. Si desea agradecer al desarrollador **RustVibeCoder**, puede hacerlo mediante **DonationAlerts**: [https://dalink.to/rustvibecoder](https://dalink.to/rustvibecoder) (o escaneando el código QR superior).
+**RustDNAauditPortable** es **100 % gratuito para uso personal no comercial** sin límites ni funciones bloqueadas. Las donaciones son una decisión **estrictamente voluntaria del usuario**. Si desea agradecer al desarrollador **RustVibeCoder**, visite la página oficial de apoyo voluntario: [https://github.com/RustVibeCoder/.github?sponsor=1](https://github.com/RustVibeCoder/.github?sponsor=1) (o escanee el código QR superior).
 
 ### Plataformas de ADN compatibles y aviso sobre recorte de datos
 
@@ -196,7 +196,7 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 ### Бесплатное ПО и добровольная поддержка
 
-**RustDNAauditPortable** полностью **бесплатна для личного некоммерческого использования** — все функции доступны без ограничений. Донаты являются исключительно **добровольным решением самого пользователя**. Если вы хотите отблагодарить разработчика **RustVibeCoder**, это можно сделать через **DonationAlerts**: [https://dalink.to/rustvibecoder](https://dalink.to/rustvibecoder) (или по QR-коду выше / внутри программы).
+**RustDNAauditPortable** полностью **бесплатна для личного некоммерческого использования** — все функции доступны без ограничений. Донаты являются исключительно **добровольным решением самого пользователя**. Если вы хотите отблагодарить разработчика **RustVibeCoder**, откройте единую страницу добровольной поддержки (все актуальные площадки указаны в `RustVibeCoder/.github`): [https://github.com/RustVibeCoder/.github?sponsor=1](https://github.com/RustVibeCoder/.github?sponsor=1) (или отсканируйте QR-код выше / внутри программы).
 
 ### Поддерживаемые платформы ДНК-тестирования и важное замечание об урезании данных
 
