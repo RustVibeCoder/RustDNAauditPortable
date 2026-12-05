@@ -16,6 +16,8 @@
   <a href="#español"><strong>Español</strong></a> &nbsp;|&nbsp;
   <a href="#русский"><strong>Русский</strong></a> &nbsp;|&nbsp;
   <a href="#user-guides-27-languages"><strong>User Guides (27 PDFs)</strong></a> &nbsp;|&nbsp;
+  <a href="https://youtu.be/-9f8WcyxAWA"><strong>▶ Video Guide (EN, 27 subs)</strong></a> &nbsp;|&nbsp;
+  <a href="https://youtu.be/nu57Ub5y69Y"><strong>▶ Видео (RU)</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/discussions"><strong>Comments &amp; Discussions</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/issues"><strong>Report a Problem</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/.github?sponsor=1"><strong>♥ Voluntary Support</strong></a> &nbsp;|&nbsp;
@@ -35,6 +37,8 @@ Your raw DNA files, name, and personal genetic results **never leave your device
 <p align="center">
   <img src="assets/webui_en.png" alt="RustDNAauditPortable Web Interface" width="880" />
 </p>
+
+> **▶ Video User Guide (English, with subtitles in all 27 languages):** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
 
 ### Key Features
 
@@ -65,25 +69,24 @@ After analysis finishes, a clean timestamped folder `<Nickname>_<YYYY-MM-DD_HH-M
 
 - `00_README_INSTRUCTIONS.txt` — step-by-step guide in your selected language.
 - `DNA_Audit_Data_Source-1.md` — **Source #1 (Raw Ground Truth):** exact genotypes, rsIDs, haplogroups, ancestry metrics, and clinical tables computed locally without speculation (Nickname only for privacy).
-- `Prompt_DNA_Guide_Source-2.txt` — **Step 1 prompt:** creates your full plain-language DNA guide strictly named **`DNA_Guide_Source-2.md`** (`.md` preferred; optional `.pdf` / `.docx`).
-- `Prompt_Medical_Specialist_PDF.txt` — *(optional, generated when Medicine is enabled)* clinical **Medical Report PDF for Doctors & Specialists** built strictly from **BOTH** sources (no web search required; optional Name/DOB appear only here).
-- `Prompt_Presentation.txt` — universal prompt (≤ 500 chars) for a **30-slide presentation** from **BOTH** sources.
-- `Prompt_Audio_Podcast.txt` — universal prompt (≤ 500 chars) for a **22–25 minute audio podcast** from **BOTH** sources.
+- `Prompt_DNA_Guide_Source-2.txt` — **Step 1 prompt:** creates your full plain-language DNA guide (recommended filename: **`DNA_Guide_Source-2.md`**, `.md` preferred, optional `.pdf` / `.docx` — naming is optional; the key is to attach it alongside Source #1 in subsequent AI chats).
+- `Prompt_Medical_Specialist_PDF.txt` — *(optional, generated when Medicine is enabled)* clinical **Medical Report PDF for Doctors & Specialists** using **ALL attached source files** (no web search required; optional Name/DOB appear only here).
+- `Prompt_Presentation.txt` — universal prompt (≤ 500 chars) for a **30-slide presentation** using **ALL attached source files**.
+- `Prompt_Audio_Podcast.txt` — universal prompt (≤ 500 chars) for a **22–25 minute audio podcast** using **ALL attached source files**.
 - `Prompt_Infographics.txt` — universal prompt (≤ 500 chars) for a **9:16 vertical smartphone infographic card** (ONLY Origin — paternal/maternal lineages if determined, ancient & modern ethnic composition in % — plus ONLY Blood Group from medicine if determined).
 
 #### Step-by-Step AI Workflow
 
-1. **Step 1 — Create Source #2 (`DNA_Guide_Source-2.md` / `.pdf` / `.docx`):**
-   Open Gemini, ChatGPT, Claude, or Perplexity. **Strongly recommended:** manually turn on the special **"Deep Research"** mode/toggle in the chat before sending (it also works without Deep Research, though with less scientific and historical depth). Attach `DNA_Audit_Data_Source-1.md`, paste `Prompt_DNA_Guide_Source-2.txt`, and save the generated file strictly as **`DNA_Guide_Source-2.md`** (Markdown `.md` strongly preferred; optional `.pdf` / `.docx`).
+1. **Step 1 — Create Source #2 (Expanded DNA Guide, `.md` / `.pdf` / `.docx`):**
+   Open Gemini, ChatGPT, Claude, or Perplexity. **Strongly recommended:** manually turn on the special **"Deep Research"** mode/toggle in the chat before sending (it also works without Deep Research, though with less scientific and historical depth). Attach `DNA_Audit_Data_Source-1.md`, paste `Prompt_DNA_Guide_Source-2.txt`, and save the generated file (preferably named **`DNA_Guide_Source-2.md`** — Markdown `.md` preferred, optional `.pdf` / `.docx`; the exact filename is not mandatory, just make sure you attach it together with `DNA_Audit_Data_Source-1.md` in the next steps).
    > **Recommended Markdown (`.md`) Readers (direct official installer links):**
    > - **Windows / Linux / macOS:** [Obsidian](https://obsidian.md/download) or [MarkText](https://github.com/marktext/marktext/releases/latest)
    > - **Android:** [Markor](https://github.com/gsantner/markor/releases/latest) or [Obsidian](https://obsidian.md/download)
-   > - **iOS:** [Obsidian](https://obsidian.md/download)
 2. **Step 2 (Optional) — Medical Report PDF for Doctors & Specialists:**
-   If you enabled Medicine modules and want a physician-ready document, open a new AI chat, attach **BOTH sources** (`DNA_Audit_Data_Source-1.md` + `DNA_Guide_Source-2.md`/`.pdf`/`.docx`), and paste `Prompt_Medical_Specialist_PDF.txt`. No web search is needed — all clinical research is already in Source #2, and raw numbers are verified against Source #1.
+   If you enabled Medicine modules and want a physician-ready document, open a new AI chat, attach **BOTH sources** (`DNA_Audit_Data_Source-1.md` + your expanded DNA guide file), and paste `Prompt_Medical_Specialist_PDF.txt`. No web search is needed — all prompts account for all attached source files automatically.
 3. **Step 3 — 30-Slide Presentation, 22–25 Min Audio Podcast & 9:16 Smartphone Infographic:**
    `Prompt_Presentation.txt`, `Prompt_Audio_Podcast.txt`, and `Prompt_Infographics.txt` (each ≤ 500 characters) are **universal prompts** usable on any AI platform, with **[Google NotebookLM](https://notebooklm.google.com) strongly recommended**:
-   - Open **[https://notebooklm.google.com](https://notebooklm.google.com)** → create a new notebook → upload **BOTH** `DNA_Audit_Data_Source-1.md` (**Source #1**: exact raw facts, zero hallucinations) and `DNA_Guide_Source-2.md` (or `.pdf`/`.docx` — **Source #2**: verified research & plain-language context) as **Sources**.
+   - Open **[https://notebooklm.google.com](https://notebooklm.google.com)** → create a new notebook → upload **BOTH** `DNA_Audit_Data_Source-1.md` (**Source #1**: exact raw facts, zero hallucinations) and your expanded DNA guide file (recommended name: `DNA_Guide_Source-2.md` / `.pdf` / `.docx` — **Source #2**: verified research & plain-language context) as **Sources**.
    - Paste `Prompt_Presentation.txt` for a 30-slide deck, `Prompt_Audio_Podcast.txt` (under *Audio Overview → Customize*) for a 22–25 minute podcast, and `Prompt_Infographics.txt` for a 9:16 smartphone quick-reference infographic.
 
 ### Comments, Feedback & Bug Reports
@@ -124,6 +127,8 @@ RustDNAauditPortable directly supports raw DNA exports from **12 major consumer 
 
 Sus datos de ADN y su información personal **nunca salen de su dispositivo**. Los 25 módulos genealógicos y médicos (6 de Origen + 19 de Medicina y Salud) se ejecutan localmente con 12 bases de datos de referencia verificadas mediante firma criptográfica Ed25519.
 
+> **▶ Videotutorial completo (inglés, con subtítulos en español y 26 idiomas más):** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
+
 ### Descargas e inicio rápido ([Release v1.1](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1))
 
 - **Linux x64 y Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** archivo portátil con ambos ejecutables (`RustDNAaudit_Linux` y `RustDNAaudit_Windows.exe`), las 12 bases de datos y los 27 manuales PDF.
@@ -134,10 +139,10 @@ Sus datos de ADN y su información personal **nunca salen de su dispositivo**. L
 
 Tras el análisis se crea la carpeta `<Apodo>_<AAAA-MM-DD_HH-MM-SS>/` con los archivos listos para usar:
 
-1. **Paso 1 — Crear la Fuente n.º 2 (`DNA_Guide_Source-2.md` / `.pdf` / `.docx`):** abra Gemini, ChatGPT, Claude o Perplexity. **Muy recomendable:** active manualmente la opción/modo especial **«Deep Research» (Búsqueda profunda)** antes de enviar (funciona también sin él, pero con menos detalle). Adjunte `DNA_Audit_Data_Source-1.md` (**Fuente n.º 1**), pegue `Prompt_DNA_Guide_Source-2.txt` y guarde el archivo estrictamente como **`DNA_Guide_Source-2.md`** (se prefiere `.md`; opcional `.pdf`/`.docx`).
-   - **Lectores recomendados para `.md` (descargas oficiales directas):** Windows/Linux/macOS — [Obsidian](https://obsidian.md/download) o [MarkText](https://github.com/marktext/marktext/releases/latest) · Android — [Markor](https://github.com/gsantner/markor/releases/latest) u [Obsidian](https://obsidian.md/download) · iOS — [Obsidian](https://obsidian.md/download).
-2. **Paso 2 (Opcional) — Informe médico PDF para médicos y especialistas:** si activó Medicina, en un nuevo chat adjunte **AMBAS fuentes** (`DNA_Audit_Data_Source-1.md` + `DNA_Guide_Source-2.md`/`.pdf`/`.docx`) y pegue `Prompt_Medical_Specialist_PDF.txt` (sin búsqueda web; los datos opcionales de Nombre y Fecha de nacimiento solo aparecen en este prompt).
-3. **Paso 3 — Prompts universales (≤ 500 caracteres) para presentación (30 diapositivas), pódcast (22–25 min) e infografía 9:16 para smartphone:** funcionan en cualquier plataforma de IA, aunque se recomienda **[Google NotebookLM](https://notebooklm.google.com)**. Cree un cuaderno, suba **AMBAS fuentes** (`DNA_Audit_Data_Source-1.md` + `DNA_Guide_Source-2.md`/`.pdf`/`.docx`) y use `Prompt_Presentation.txt` (30 diapositivas), `Prompt_Audio_Podcast.txt` (*Audio Overview → Customize*, 22–25 min) y `Prompt_Infographics.txt` (tarjeta vertical 9:16: solo Origen — líneas paterna/materna si se determinaron y porcentajes antiguos/modernos — más únicamente Grupo sanguíneo de Medicina si se determinó).
+1. **Paso 1 — Crear la Fuente n.º 2 (guía ampliada, `.md` / `.pdf` / `.docx`):** abra Gemini, ChatGPT, Claude o Perplexity. **Muy recomendable:** active manualmente la opción/modo especial **«Deep Research» (Búsqueda profunda)** antes de enviar (funciona también sin él, pero con menos detalle). Adjunte `DNA_Audit_Data_Source-1.md` (**Fuente n.º 1**), pegue `Prompt_DNA_Guide_Source-2.txt` y guarde el archivo generado (nombre recomendado: **`DNA_Guide_Source-2.md`** — se prefiere `.md`, opcional `.pdf`/`.docx`; el nombre no es obligatorio, lo importante es no olvidar adjuntarlo junto con `DNA_Audit_Data_Source-1.md` en los siguientes chats).
+   - **Lectores recomendados para `.md` (descargas oficiales directas):** Windows/Linux/macOS — [Obsidian](https://obsidian.md/download) o [MarkText](https://github.com/marktext/marktext/releases/latest) · Android — [Markor](https://github.com/gsantner/markor/releases/latest) u [Obsidian](https://obsidian.md/download).
+2. **Paso 2 (Opcional) — Informe médico PDF para médicos y especialistas:** si activó Medicina, en un nuevo chat adjunte **AMBAS fuentes** (`DNA_Audit_Data_Source-1.md` + su archivo de guía ampliada) y pegue `Prompt_Medical_Specialist_PDF.txt` (sin búsqueda web; los prompts tienen en cuenta todos los archivos adjuntos).
+3. **Paso 3 — Prompts universales (≤ 500 caracteres) para presentación (30 diapositivas), pódcast (22–25 min) e infografía 9:16 para smartphone:** funcionan en cualquier plataforma de IA, aunque se recomienda **[Google NotebookLM](https://notebooklm.google.com)**. Cree un cuaderno, suba **AMBAS fuentes** (`DNA_Audit_Data_Source-1.md` + su guía ampliada) y use `Prompt_Presentation.txt` (30 diapositivas), `Prompt_Audio_Podcast.txt` (*Audio Overview → Customize*, 22–25 min) y `Prompt_Infographics.txt` (tarjeta vertical 9:16: solo Origen — líneas paterna/materna si se determinaron y porcentajes antiguos/modernos — más únicamente Grupo sanguíneo de Medicina si se determinó).
 
 ### Comentarios y reporte de problemas
 
@@ -166,6 +171,10 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 Ваши сырые файлы ДНК и личные данные **никогда не отправляются на сторонние серверы**. Все 25 модулей (6 модулей Происхождения + 19 модулей Медицины и здоровья) выполняются локально по 12 справочным базам данных с проверкой криптографической подписи Ed25519.
 
+> **▶ Видео-руководства на YouTube:**
+> - **На русском языке** (субтитры RU / KK / UK): [https://youtu.be/nu57Ub5y69Y](https://youtu.be/nu57Ub5y69Y)
+> - **На английском языке** (субтитры на всех 27 языках): [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
+
 ### Скачивание и быстрый старт ([Релиз v1.1](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1))
 
 - **Linux x64 и Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** портативный архив с обоими бинарниками (`RustDNAaudit_Linux` и `RustDNAaudit_Windows.exe`), всеми 12 базами данных и 27 PDF-руководствами.
@@ -176,17 +185,16 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 После анализа создаётся папка `<Никнейм>_<ГГГГ-ММ-ДД_ЧЧ-ММ-СС>/` с готовыми файлами (архив не создаётся — при необходимости папку легко сжать самостоятельно):
 
-1. **Шаг 1 — Создание Источника №2 (`DNA_Guide_Source-2.md` / `.pdf` / `.docx`):**
-   Откройте Gemini, ChatGPT, Claude или Perplexity. **Желательно вручную включить спецрежим «Глубокий поиск» (Deep Research)** в окне чата перед отправкой запроса — это отдельная опция в интерфейсе ИИ (можно запускать и без неё, но тогда научных и исторических подробностей будет меньше). Прикрепите `DNA_Audit_Data_Source-1.md` (**Источник №1** — точные сырые данные, только Никнейм), вставьте `Prompt_DNA_Guide_Source-2.txt` и сохраните итоговый файл строго с именем **`DNA_Guide_Source-2.md`** (предпочтительно именно `.md`, дополнительно можно `.pdf` или `.docx`).
+1. **Шаг 1 — Создание Источника №2 (подробное руководство в `.md` / `.pdf` / `.docx`):**
+   Откройте Gemini, ChatGPT, Claude или Perplexity. **Желательно вручную включить спецрежим «Глубокий поиск» (Deep Research)** в окне чата перед отправкой запроса — это отдельная опция в интерфейсе ИИ (можно запускать и без неё, но тогда научных и исторических подробностей будет меньше). Прикрепите `DNA_Audit_Data_Source-1.md` (**Источник №1** — точные сырые данные, только Никнейм), вставьте `Prompt_DNA_Guide_Source-2.txt` и сохраните итоговый файл (желательно назвать **`DNA_Guide_Source-2.md`** — предпочтительно `.md`, дополнительно можно `.pdf` или `.docx`; точное имя не обязательно, главное — не забудьте прикрепить этот файл вместе с `DNA_Audit_Data_Source-1.md` в следующих чатах).
    > **Чем удобно читать файл `DNA_Guide_Source-2.md` (прямые ссылки на официальные установщики):**
    > - **Windows / Linux / macOS:** [Obsidian](https://obsidian.md/download) или [MarkText](https://github.com/marktext/marktext/releases/latest)
    > - **Android:** [Markor](https://github.com/gsantner/markor/releases/latest) или [Obsidian](https://obsidian.md/download)
-   > - **iOS:** [Obsidian](https://obsidian.md/download)
 2. **Шаг 2 (по желанию) — Медицинский PDF-отчёт для врачей и специалистов:**
-   Если вы включали медицинские модули и хотите получить клинический отчёт для врача, в новом чате ИИ прикрепите **ОБА источника** (`DNA_Audit_Data_Source-1.md` + `DNA_Guide_Source-2.md`/`.pdf`/`.docx`) и вставьте `Prompt_Medical_Specialist_PDF.txt`. Поиск в интернете уже не нужен — ИИ строит отчёт строго по двум загруженным файлам (необязательные Имя, Фамилия и Дата рождения попадают только в этот промт).
+   Если вы включали медицинские модули и хотите получить клинический отчёт для врача, в новом чате ИИ прикрепите **ОБА источника** (`DNA_Audit_Data_Source-1.md` + ваш сохранённый второй файл-руководство) и вставьте `Prompt_Medical_Specialist_PDF.txt`. Поиск в интернете уже не нужен — промты автоматически учитывают все прикреплённые файлы (необязательные Имя, Фамилия и Дата рождения попадают только в этот промт).
 3. **Шаг 3 — Универсальные промты (до 500 символов) для презентации (30 слайдов), аудиоподкаста (22–25 мин) и инфографики 9:16 на смартфон:**
    Промты подходят для разных ИИ-платформ, но **предпочтительна [Google NotebookLM](https://notebooklm.google.com)**:
-   - Откройте **[https://notebooklm.google.com](https://notebooklm.google.com)** → создайте новый блокнот → загрузите как источники (**Sources**) **ОБА файла**: `DNA_Audit_Data_Source-1.md` (**Источник №1**: точные факты и генотипы без галлюцинаций) и `DNA_Guide_Source-2.md` (или `.pdf`/`.docx` — **Источник №2**: проверенная научная расшифровка понятным языком).
+   - Откройте **[https://notebooklm.google.com](https://notebooklm.google.com)** → создайте новый блокнот → загрузите как источники (**Sources**) **ОБА файла**: `DNA_Audit_Data_Source-1.md` (**Источник №1**: точные факты и генотипы без галлюцинаций) и ваш второй файл-руководство (желательно `DNA_Guide_Source-2.md` / `.pdf` / `.docx` — **Источник №2**: проверенная научная расшифровка понятным языком).
    - Используйте `Prompt_Presentation.txt` (30 слайдов), `Prompt_Audio_Podcast.txt` (*Audio Overview → Customize*, 22–25 мин) и `Prompt_Infographics.txt` (вертикальная карточка-памятка 9:16 на экран смартфона: **только происхождение** — отцовская и материнская линии, если определились, древний и современный этнический состав в % — и **из медицины только группа крови**, если определилась).
 
 ### Комментарии, отзывы и сообщения о проблемах
