@@ -18,6 +18,7 @@
   <a href="#user-guides-27-languages"><strong>User Guides (27 PDFs)</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/discussions"><strong>Comments &amp; Discussions</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/issues"><strong>Report a Problem</strong></a> &nbsp;|&nbsp;
+  <a href="https://dalink.to/rustvibecoder"><strong>Voluntary Support</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1"><strong>Download v1.1</strong></a>
 </p>
 
@@ -91,6 +92,16 @@ Have a question, suggestion, or comment, or encountered a problem with the progr
 - **Comments, reviews & questions:** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **Report a bug or technical issue:** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
 
+### Free Software & Voluntary Support
+
+**RustDNAauditPortable** is **100% free for personal, non-commercial use** — every module and feature works without limits or paywalls. Donations are strictly a **voluntary decision of the user**. If you find the software helpful and would like to thank developer **RustVibeCoder**, you can do so via **DonationAlerts**:
+
+- **Link:** [https://dalink.to/rustvibecoder](https://dalink.to/rustvibecoder)
+
+<p align="left">
+  <a href="https://dalink.to/rustvibecoder"><img src="assets/donate_qr.png" alt="DonationAlerts QR — RustVibeCoder" width="136" /></a>
+</p>
+
 ### Supported DNA Testing Platforms
 
 RustDNAauditPortable directly supports raw DNA exports from **12 major consumer & WGS platforms** (microarrays `CSV`/`TXT`/`TSV`, `VCF`/`gVCF`, and `CRAM`/`BAM`):
@@ -132,6 +143,10 @@ Tras el análisis se crea la carpeta `<Apodo>_<AAAA-MM-DD_HH-MM-SS>/` con los ar
 
 - **Comentarios, sugerencias y preguntas:** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **Informar de errores o problemas técnicos:** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
+
+### Software gratuito y apoyo voluntario
+
+**RustDNAauditPortable** es **100 % gratuito para uso personal no comercial** sin límites ni funciones bloqueadas. Las donaciones son una decisión **estrictamente voluntaria del usuario**. Si desea agradecer al desarrollador **RustVibeCoder**, puede hacerlo mediante **DonationAlerts**: [https://dalink.to/rustvibecoder](https://dalink.to/rustvibecoder) (o escaneando el código QR superior).
 
 ### Plataformas de ADN compatibles y aviso sobre recorte de datos
 
@@ -178,6 +193,10 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 - **Комментарии, вопросы и обсуждения:** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **Сообщить о проблеме или ошибке:** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
+
+### Бесплатное ПО и добровольная поддержка
+
+**RustDNAauditPortable** полностью **бесплатна для личного некоммерческого использования** — все функции доступны без ограничений. Донаты являются исключительно **добровольным решением самого пользователя**. Если вы хотите отблагодарить разработчика **RustVibeCoder**, это можно сделать через **DonationAlerts**: [https://dalink.to/rustvibecoder](https://dalink.to/rustvibecoder) (или по QR-коду выше / внутри программы).
 
 ### Поддерживаемые платформы ДНК-тестирования и важное замечание об урезании данных
 
