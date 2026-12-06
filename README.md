@@ -44,7 +44,8 @@ Your raw DNA files, name, and personal genetic results **never leave your device
 
 - **100% Private & Offline-Capable:** Zero external uploads of your genome. On PC all 12 local databases are pre-bundled; on Android they download once and work offline afterward.
 - **25 Built-In Analysis Modules:**
-  - **Origin & Genealogy (6 modules):** Paternal Y-DNA Lineage (ISOGG / Y-Chromosome), Maternal mtDNA Lineage (PhyloTree), Ancient Ancestral Components (Admixture), Archaeological Cultures & Ancient Migrations, Regional Genetic Models (G25 / Global Coordinates), and Modern Ethnic Composition.
+  - **Origin & Genealogy (6 modules):** Paternal Y-DNA Lineage (YFull YTree / ISOGG), Maternal mtDNA Lineage (YFull MTree / rCRS-RSRS with full-genome private coding mutation & novel subclade candidate detection), non-PAR X-Chromosome (`chrX`, 1000 Genomes Phase 3 AIMs) ancestry audit & Sex-Chromosome × Autosomal Cross-Analysis (first-generation F1 parental deconvolution & Single-Population Oracle Midpoint-Effect detection), Ancient Ancestral Components (Admixture), Archaeological Cultures & Ancient Migrations (balanced Y-DNA + mtDNA AADR v66.p1), Regional Genetic Models, and Modern Ethnic Oracle (Top-10 & 2-Way Mixtures).
+  - **Self-Contained WGS CRAM Engine (Linux, Windows & Android):** Bundled HTSlib (`samtools`), offline embedded rCRS mitochondrial reference, and automatic on-demand EBI ENA RefGet per-chromosome reference caching (`references/chrom_cache/`) — decodes CRAM v2.1/v3.0 (including Ultima Genomics UG 100) cleanly out of the box without manual 900 MB FASTA installation.
   - **Medicine & Health (19 modules):** Blood Group & Extended Systems (ABO, Rh, Kell, Duffy, Kidd, MNS, Lutheran, Diego, Colton), Quality Control (QC) & Artifact Filtering, ClinVar Pathogenic / Likely Pathogenic Screening, Hereditary Diseases & Family Planning (Carrier / Partner Check), Hereditary Oncology & Cancer Risk Genes, ACMG SF v3.2 Secondary Findings, Allergies / Drug Hypersensitivity & Autoimmune, Pharmacogenetics (CPIC / PharmGKB) & Thrombophilia, Cardiometabolic (APOE, Lipids, Blood Pressure), Diabetes (T2D + T1D/LADA) & Weight Control, Joints / Urate / Gout & Iron Metabolism, Nutrigenetics / Immunity & Neuro/Sport, Neurological & Psychiatric Diseases, Vision & All Types of Color Blindness, Gastrointestinal (GI) & Liver, Musculoskeletal System, Reproductive System & Hormones, Respiratory System (Lungs, Asthma, COPD), and Hereditary Immunity & Lymphatic System.
 - **Hybrid 2-File Cross-Check:** Optionally select a second DNA file (for example, combining a microarray file with a second lab or WGS CRAM/BAM) to cross-verify SNPs and automatically fill in chromosomes omitted by one platform.
 - **Smart Language Detection (`Default` + 27 Languages):** Defaults to your browser's language automatically. If your browser language is not among the 27 UI languages, the interface displays in English while AI prompts automatically request reports in your browser's language.
@@ -131,8 +132,9 @@ Sus datos de ADN y su información personal **nunca salen de su dispositivo**. L
 
 ### Descargas e inicio rápido ([Release v1.1](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1))
 
-- **Linux x64 y Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** archivo portátil con ambos ejecutables (`RustDNAaudit_Linux` y `RustDNAaudit_Windows.exe`), las 12 bases de datos y los 27 manuales PDF.
-- **Android 15+ (`RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`):** paquete ligero (`dev.rustvibecoder.dnaaudit`) sin bases integradas; descarga las bases una sola vez en el primer inicio y luego trabaja 100 % sin conexión.
+- **Linux x64 y Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** archivo portátil con ambos ejecutables (`RustDNAaudit_Linux` y `RustDNAaudit_Windows.exe`), motor CRAM integrado (`bin/samtools` + caché automático EBI RefGet + rCRS sin conexión), las 12 bases de datos y los 27 manuales PDF.
+- **Android 15+ (`RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`):** paquete ligero (`dev.rustvibecoder.dnaaudit`) con motor CRAM nativo integrado (`libsamtools.so`) sin bases integradas; descarga las bases una sola vez en el primer inicio y luego trabaja 100 % sin conexión.
+- **Nuevas funciones científicas de linaje y cromosomas sexuales:** detección de mutaciones privadas de mtDNA y candidatos a nuevas subramas en YFull MTree, auditoría del cromosoma X (`chrX`, 1000 Genomes Phase 3) y análisis cruzado cromosomas sexuales × autosomas (detección del efecto de punto medio / híbridos F1 y desconvolución parental).
 - **Detección inteligente de idioma:** el valor inicial `Default` adopta automáticamente el idioma del navegador (27 idiomas de interfaz).
 
 ### Flujo de informes con IA (2 fuentes, sin ZIP y sin logotipo como fuente)
@@ -177,8 +179,9 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 ### Скачивание и быстрый старт ([Релиз v1.1](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1))
 
-- **Linux x64 и Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** портативный архив с обоими бинарниками (`RustDNAaudit_Linux` и `RustDNAaudit_Windows.exe`), всеми 12 базами данных и 27 PDF-руководствами.
-- **Android 15+ (`RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`):** компактный APK (`dev.rustvibecoder.dnaaudit`) без встроенных баз; скачивает базы один раз при первом запуске, далее работает 100 % офлайн.
+- **Linux x64 и Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** портативный архив с обоими бинарниками (`RustDNAaudit_Linux` и `RustDNAaudit_Windows.exe`), встроенным CRAM-движком (`bin/samtools` + автокэш EBI RefGet + офлайн rCRS), всеми 12 базами данных и 27 PDF-руководствами.
+- **Android 15+ (`RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`):** компактный APK (`dev.rustvibecoder.dnaaudit`) со встроенным нативным CRAM-движком (`libsamtools.so`) без встроенных баз; скачивает базы один раз при первом запуске, далее работает 100 % офлайн.
+- **Расширенный научный анализ линий и половых хромосом:** поиск частных кодирующих мутаций мтДНК и кандидатов новых субкладов YFull MTree, аудит X-хромосомы (`chrX` по 483 AIM-маркерам 1000 Genomes Phase 3), перекрёстный анализ половых и аутосомных хромосом (диагностика эффекта средней точки у гибридов первых поколений F1 и расчёт родительского вклада), сбалансированный поиск древних геномов AADR (Y-ДНК + мтДНК).
 - **Умный выбор языка (`Default` + 27 языков):** автоматически подстраивается под язык вашего браузера.
 
 ### Новая схема выходных файлов и работа с ИИ (2 источника, без архива и без логотипа)
