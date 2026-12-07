@@ -21,7 +21,7 @@
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/discussions"><strong>Comments &amp; Discussions</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/issues"><strong>Report a Problem</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/.github?sponsor=1"><strong>♥ Voluntary Support</strong></a> &nbsp;|&nbsp;
-  <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1"><strong>Download v1.1</strong></a>
+  <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest"><strong>Download Latest</strong></a>
 </p>
 
 ---
@@ -51,18 +51,18 @@ Your raw DNA files, name, and personal genetic results **never leave your device
 - **Smart Language Detection (`Default` + 27 Languages):** Defaults to your browser's language automatically. If your browser language is not among the 27 UI languages, the interface displays in English while AI prompts automatically request reports in your browser's language.
 - **Pre-Run Database Integrity Guard:** Checks all 12 Ed25519-verified databases before starting; automatically downloads them if none are present, or offers **Download** / **Test without them** if any are missing.
 
-### Downloads ([Release v1.1](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1))
+### Downloads ([Latest Release](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest))
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| **Linux x64 & Windows 10/11 x64** | `RustDNAauditPortable_v1.1_PC_Linux_Windows.zip` | Portable archive with both PC binaries (`RustDNAaudit_Linux` and `RustDNAaudit_Windows.exe`), all 12 reference databases, and all 27 PDF User Guides. |
-| **Android 15+ (arm64-v8a)** | `RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk` | Lightweight standalone APK (`dev.rustvibecoder.dnaaudit`) without bundled databases; downloads databases once on first launch, then runs 100% offline. |
+| **Linux x64 & Windows 10/11 x64** | [`RustDNAauditPortable_PC_Linux_Windows.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows.zip) | Portable archive with both PC binaries (`RustDNAaudit_Linux` and `RustDNAaudit_Windows.exe`), all 12 reference databases, and all 27 PDF User Guides. |
+| **Android 15+ (arm64-v8a)** | [`RustDNAauditPortable_Android15_arm64-v8a.apk`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_Android15_arm64-v8a.apk) | Lightweight standalone APK (`dev.rustvibecoder.dnaaudit`) without bundled databases; downloads databases once on first launch, then runs 100% offline. |
 
 ### Quick Start
 
-1. **Linux (any x86_64 distro):** Unzip `RustDNAauditPortable_v1.1_PC_Linux_Windows.zip` and double-click `RustDNAaudit_Linux` (or run `chmod +x RustDNAaudit_Linux && ./RustDNAaudit_Linux`). Your browser opens automatically and an app-menu shortcut **`RustDNA audit Portable`** is created.
+1. **Linux (any x86_64 distro):** Unzip `RustDNAauditPortable_PC_Linux_Windows.zip` and double-click `RustDNAaudit_Linux` (or run `chmod +x RustDNAaudit_Linux && ./RustDNAaudit_Linux`). Your browser opens automatically and an app-menu shortcut **`RustDNA audit Portable`** is created.
 2. **Windows 10/11 (x64):** Unzip into any folder (e.g. `C:\RustDNAauditPortable`) and double-click `RustDNAaudit_Windows.exe`. Your browser opens automatically and a Start Menu shortcut **`RustDNA audit Portable`** is created.
-3. **Android 15+ (arm64-v8a):** Install `RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`, open **`RustDNA audit Portable`**, tap **Database Update** once (or start a test to trigger automatic download), and choose your DNA file(s). Results default to `Documents/RustDNAauditPortable` (customizable via **Browse...**).
+3. **Android 15+ (arm64-v8a):** Install `RustDNAauditPortable_Android15_arm64-v8a.apk`, open **`RustDNA audit Portable`**, tap **Database Update** once (or start a test to trigger automatic download), and choose your DNA file(s). Results default to `Documents/RustDNAauditPortable` (customizable via **Browse...**).
 
 ### Output Files & Two-Source AI Workflow
 
@@ -130,10 +130,10 @@ Sus datos de ADN y su información personal **nunca salen de su dispositivo**. L
 
 > **▶ Videotutorial completo (inglés, con subtítulos en español y 26 idiomas más):** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
 
-### Descargas e inicio rápido ([Release v1.1](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1))
+### Descargas e inicio rápido ([Último lanzamiento](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest))
 
-- **Linux x64 y Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** archivo portátil con ambos ejecutables (`RustDNAaudit_Linux` y `RustDNAaudit_Windows.exe`), motor CRAM integrado (`bin/samtools` + caché automático EBI RefGet + rCRS sin conexión), las 12 bases de datos y los 27 manuales PDF.
-- **Android 15+ (`RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`):** paquete ligero (`dev.rustvibecoder.dnaaudit`) con motor CRAM nativo integrado (`libsamtools.so`) sin bases integradas; descarga las bases una sola vez en el primer inicio y luego trabaja 100 % sin conexión.
+- **Linux x64 y Windows 10/11 x64 (`RustDNAauditPortable_PC_Linux_Windows.zip`):** archivo portátil con ambos ejecutables (`RustDNAaudit_Linux` y `RustDNAaudit_Windows.exe`), motor CRAM integrado (`bin/samtools` + caché automático EBI RefGet + rCRS sin conexión), las 12 bases de datos y los 27 manuales PDF.
+- **Android 15+ (`RustDNAauditPortable_Android15_arm64-v8a.apk`):** paquete ligero (`dev.rustvibecoder.dnaaudit`) con motor CRAM nativo integrado (`libsamtools.so`) sin bases integradas; descarga las bases una sola vez en el primer inicio y luego trabaja 100 % sin conexión.
 - **Nuevas funciones científicas y clínicas v1.1:** detección de mutaciones privadas de mtDNA y candidatos a nuevas subramas en YFull MTree; auditoría del cromosoma X (`chrX`, 1000 Genomes Phase 3) y análisis cruzado cromosomas sexuales × autosomas (efecto de punto medio F1 y desconvolución parental); **perfil sanguíneo completo de 12 sistemas ISBT** (`ABO` con 5 marcadores B del exón 7 + `c.261delG`, `RHD` en 4 pasos, **factor Kell `K/k`, `Kp`, `Js`**, `RhCE`, `Kidd`, `Duffy`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `Secretor FUT2` y `Lewis FUT3`); y **cribado ClinVar P/LP y oncología directo en CRAM** (en paralelo sobre ~4,6 M de registros, también en modo CRAM puro e híbrido, con filtro `Q>=13/15` y distinción `OK_LOW_DP_DROPOUT`).
 - **Detección inteligente de idioma:** el valor inicial `Default` adopta automáticamente el idioma del navegador (27 idiomas de interfaz).
 
@@ -177,10 +177,10 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 > - **На русском языке** (субтитры RU / KK / UK): [https://youtu.be/nu57Ub5y69Y](https://youtu.be/nu57Ub5y69Y)
 > - **На английском языке** (субтитры на всех 27 языках): [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
 
-### Скачивание и быстрый старт ([Релиз v1.1](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/v1.1))
+### Скачивание и быстрый старт ([Последний релиз](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest))
 
-- **Linux x64 и Windows 10/11 x64 (`RustDNAauditPortable_v1.1_PC_Linux_Windows.zip`):** портативный архив с обоими бинарниками (`RustDNAaudit_Linux` и `RustDNAaudit_Windows.exe`), встроенным CRAM-движком (`bin/samtools` + автокэш EBI RefGet + офлайн rCRS), всеми 12 базами данных и 27 PDF-руководствами.
-- **Android 15+ (`RustDNAauditPortable_v1.1_Android15_arm64-v8a.apk`):** компактный APK (`dev.rustvibecoder.dnaaudit`) со встроенным нативным CRAM-движком (`libsamtools.so`) без встроенных баз; скачивает базы один раз при первом запуске, далее работает 100 % офлайн.
+- **Linux x64 и Windows 10/11 x64 (`RustDNAauditPortable_PC_Linux_Windows.zip`):** портативный архив с обоими бинарниками (`RustDNAaudit_Linux` и `RustDNAaudit_Windows.exe`), встроенным CRAM-движком (`bin/samtools` + автокэш EBI RefGet + офлайн rCRS), всеми 12 базами данных и 27 PDF-руководствами.
+- **Android 15+ (`RustDNAauditPortable_Android15_arm64-v8a.apk`):** компактный APK (`dev.rustvibecoder.dnaaudit`) со встроенным нативным CRAM-движком (`libsamtools.so`) без встроенных баз; скачивает базы один раз при первом запуске, далее работает 100 % офлайн.
 - **Расширенные научные и клинические возможности v1.1:**
   - Поиск частных кодирующих мутаций мтДНК и кандидатов новых субкладов YFull MTree; аудит X-хромосомы (`chrX` по 483 AIM-маркерам 1000 Genomes Phase 3) и перекрёстный анализ половых × аутосомных хромосом (диагностика эффекта средней точки у гибридов F1 и расчёт родительского вклада); сбалансированный поиск древних геномов AADR (Y-ДНК + мтДНК).
   - **Полная расшифровка всех 12 систем крови ISBT:** `ABO` (все 5 B-маркеров экзона 7 + индел `c.261delG`), 4-шаговый WGS `RHD`, **фактор Келл (`Kell` `K/k` KEL1/2, `Kp`, `Js`)**, `RhCE` (`E/e`, `C/c`), `Kidd`, `Duffy` + `Fy-null`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `ABH-секреторство (FUT2)` и `Lewis (FUT3)`.
