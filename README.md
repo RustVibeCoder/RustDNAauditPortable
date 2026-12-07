@@ -15,6 +15,7 @@
   <a href="#english"><strong>English</strong></a> &nbsp;|&nbsp;
   <a href="#español"><strong>Español</strong></a> &nbsp;|&nbsp;
   <a href="#русский"><strong>Русский</strong></a> &nbsp;|&nbsp;
+  <a href="#简体中文"><strong>简体中文</strong></a> &nbsp;|&nbsp;
   <a href="#user-guides-27-languages"><strong>User Guides (27 PDFs)</strong></a> &nbsp;|&nbsp;
   <a href="https://youtu.be/-9f8WcyxAWA"><strong>▶ Video Guide (EN, 27 subs)</strong></a> &nbsp;|&nbsp;
   <a href="https://youtu.be/nu57Ub5y69Y"><strong>▶ Видео (RU)</strong></a> &nbsp;|&nbsp;
@@ -66,7 +67,7 @@ Your raw DNA files, name, and personal genetic results **never leave your device
 
 > **Note on Download & Processing Time:** Initial database download on Android (~650 MB across 12 databases) may take a long time — **do not interrupt or close the app** until it completes. Analyzing a whole-genome sequencing (**CRAM / BAM**) file takes noticeably longer than a microarray chip file alone (several minutes, especially on the first run); this is normal.
 
-### Output Files & Two-Source AI Workflow
+### Output Files & AI Workflow (2 Source Files + Prompts)
 
 After analysis finishes, a clean timestamped folder `<Nickname>_<YYYY-MM-DD_HH-MM-SS>/` is created containing all ready-to-use files (no archive is generated — compress it yourself if needed):
 
@@ -140,7 +141,7 @@ Sus datos de ADN y su información personal **nunca salen de su dispositivo**. L
 - **Nuevas funciones científicas y clínicas v1.1:** detección de mutaciones privadas de mtDNA y candidatos a nuevas subramas en YFull MTree; auditoría del cromosoma X (`chrX`, 1000 Genomes Phase 3) y análisis cruzado cromosomas sexuales × autosomas (efecto de punto medio F1 y desconvolución parental); **perfil sanguíneo completo de 12 sistemas ISBT** (`ABO` con 5 marcadores B del exón 7 + `c.261delG`, `RHD` en 4 pasos, **factor Kell `K/k`, `Kp`, `Js`**, `RhCE`, `Kidd`, `Duffy`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `Secretor FUT2` y `Lewis FUT3`); y **cribado ClinVar P/LP y oncología directo en CRAM** (en paralelo sobre ~4,6 M de registros, también en modo CRAM puro e híbrido, con filtro `Q>=13/15` y distinción `OK_LOW_DP_DROPOUT`).
 - **Detección inteligente de idioma:** el valor inicial `Default` adopta automáticamente el idioma del navegador (27 idiomas de interfaz).
 
-### Flujo de informes con IA (2 fuentes, sin ZIP y sin logotipo como fuente)
+### Flujo de archivos de salida e informes con IA (2 archivos fuente + prompts)
 
 Tras el análisis se crea la carpeta `<Apodo>_<AAAA-MM-DD_HH-MM-SS>/` con los archivos listos para usar:
 
@@ -191,7 +192,7 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
   - **Прямое многопоточное сканирование `ClinVar P/LP & Oncology` по CRAM:** проверяет ~4,6 млн записей ClinVar не только на CSV/TXT, но и напрямую на одном WGS CRAM-файле (`alt>=2x`, `VAF>=20%`, `Q>=15`, `MAPQ>=20`), а в гибридном режиме объединяет находки CSV и CRAM без потерь; фильтр качества баз `Q>=13` и честное разделение низкопокрытого выпадения аллеля (`OK_LOW_DP_DROPOUT`) от реальных конфликтов.
 - **Умный выбор языка (`Default` + 27 языков):** автоматически подстраивается под язык вашего браузера.
 
-### Новая схема выходных файлов и работа с ИИ (2 источника, без архива и без логотипа)
+### Схема выходных файлов и работа с ИИ (2 файла источника + промты)
 
 После анализа создаётся папка `<Никнейм>_<ГГГГ-ММ-ДД_ЧЧ-ММ-СС>/` с готовыми файлами (архив не создаётся — при необходимости папку легко сжать самостоятельно):
 
@@ -228,9 +229,64 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 ---
 
+<a id="简体中文"></a>
+
+## 简体中文
+
+**RustDNAauditPortable** 是一款由 **RustVibeCoder** 使用 Rust 编写的轻量级便携式本地 DNA 分析工具，可在您的电脑或智能手机上 **100% 本地离线** 分析原始基因数据——支持主流基因芯片导出文件（`CSV`、`TXT`、`TSV`）、`VCF` 以及全基因组测序 WGS（`CRAM` / `BAM`，自动解压 `.zip`、`.gz`、`.tar.gz` 和 `.bz2` 压缩包）。
+
+您的原始 DNA 文件、姓名及个人基因结果 **绝不会上传到任何外部服务器**。全部 **25 个祖源与医学健康分析模块**（6 个祖源与家谱模块 + 19 个医学与健康模块）均基于 12 个经 Ed25519 数字签名校验的本地离线参考数据库运行，生成结构化数据文件（`DNA_Audit_Data_Source-1.md`）与可直接使用的 AI 提示词，支持深度报告、医生版临床医学 PDF、30 页演示文稿、22–25 分钟双人音频播客以及 9:16 手机竖版信息图。
+
+> **▶ 视频使用指南（英语，含简体中文在内的全部 27 种语言字幕）：** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
+
+### 下载与快速开始（[最新正式版](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest)）
+
+- **Linux x64 与 Windows 10/11 x64（[`RustDNAauditPortable_PC_Linux_Windows.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows.zip)）：** 便携压缩包内置双平台可执行程序（`RustDNAaudit_Linux` 与 `RustDNAaudit_Windows.exe`）、内置全基因组 CRAM 解码引擎（`bin/samtools` + 离线 rCRS + EBI ENA RefGet 按染色体自动缓存）、全部 12 个参考数据库以及 27 种语言 PDF 使用指南。
+- **Android 15+（[`RustDNAauditPortable_Android15_arm64-v8a.apk`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_Android15_arm64-v8a.apk)）：** 轻量化独立安装包（`dev.rustvibecoder.dnaaudit`），内置原生 CRAM 引擎（`libsamtools.so`），不含预装数据库；首次启动时一次性下载 12 个参考数据库，之后可 100% 离线运行。
+- **关于下载与处理时长的重要提示：** 在 Android 上首次下载全部 12 个数据库（约 650 MB）可能需要较长时间——请保持应用开启，**切勿中断下载或关闭应用**。如果选择了全基因组测序文件（**CRAM / BAM**），分析耗时也会明显长于普通基因芯片文件（通常需数分钟，首次运行时尤为明显），属于正常现象。
+- **核心科研与临床分析能力：**
+  - **深度单亲支系与性染色体交叉分析：** 父系 Y-DNA（YFull YTree）、母系 mtDNA（基于 RSRS 的全线粒体私有编码区突变与新支系候选检测）、非 PAR 区 X 染色体祖源审计（`chrX`，1000 Genomes Phase 3 共 483 个 AIM 位点）及性染色体 × 常染色体交叉分析（识别一代混血 F1 的中点效应与父母双方祖源占比），搭配平衡的 AADR 古基因组匹配（Y-DNA + mtDNA）与 27 个祖源计算器/现代人群 Oracle（Top-10 与双向混合）。
+  - **完整 12 大 ISBT 血型系统：** `ABO`（覆盖第 7 外显子全部 5 个 B 型位点 + `c.261delG` 缺失）、4 步法全基因组 `RHD` 拷贝数审计、**Kell 因子（`K/k` KEL1/2、`Kp`、`Js`）**、`RhCE`（`E/e`、`C/c`）、`Kidd`、`Duffy`（含 `Fy-null`）、`MNS`、`Lutheran`、`Diego`、`Colton`、`Dombrock`、`ABH 分泌型（FUT2）` 与 `Lewis（FUT3）`。
+  - **CRAM 直接全基因组 `ClinVar P/LP` 与肿瘤基因筛查：** 不仅支持芯片 CSV/TXT，还可直接在纯 CRAM 文件上按染色体并行扫描约 460 万条 ClinVar 记录（`alt>=2x`、`VAF>=20%`、`Q>=15`、`MAPQ>=20`），混合模式严格合并两者发现；具备 `Q>=13` 碱基质量过滤及低深度等位基因脱扣识别（`OK_LOW_DP_DROPOUT`）。
+  - **智能语言识别（`Default` + 27 种界面语言）：** 默认自动匹配浏览器语言，内置简体中文界面与简体中文 PDF 手册。
+
+### 输出文件方案与 AI 协作流程（2 份源文件 + 提示词）
+
+分析完成后，程序会生成一个带时间戳的结果文件夹 `<昵称>_<YYYY-MM-DD_HH-MM-SS>/`，包含全部可直接使用的文件：
+
+1. **第 1 步 — 生成源文件 #2（通俗易懂的完整基因解读指南，`.md` / `.pdf` / `.docx`）：**
+   打开 Gemini、ChatGPT、Claude 或 Perplexity。**强烈建议**在发送前手动开启对话界面中的 **「深度研究 / Deep Research」** 模式（不开启也可运行，但科研与历史背景会较简略）。上传 `DNA_Audit_Data_Source-1.md`（**源文件 #1**：本地计算的精确原始数据，仅含昵称），粘贴 `Prompt_DNA_Guide_Source-2.txt`，并将生成的文件保存（推荐命名为 **`DNA_Guide_Source-2.md`**，优先 `.md`，可选 `.pdf`/`.docx`；文件名非强制，关键是在后续对话中与源文件 #1 一同上传）。
+   > **推荐的 Markdown（`.md`）阅读器（官方直链）：**
+   > - **Windows / Linux / macOS：** [Obsidian](https://obsidian.md/download) 或 [MarkText](https://github.com/marktext/marktext/releases/latest)
+   > - **Android：** [Markor](https://github.com/gsantner/markor/releases/latest) 或 [Obsidian](https://obsidian.md/download)
+2. **第 2 步（可选）— 面向医生与临床专家的医学 PDF 报告：**
+   如果启用了医学模块，新建 AI 对话，同时上传 **两份源文件**（`DNA_Audit_Data_Source-1.md` + 您的完整基因解读指南），粘贴 `Prompt_Medical_Specialist_PDF.txt`（无需联网搜索；含完整 12 大血型免疫血液学汇总表及 Kell 因子；可选姓名与出生日期仅出现在此提示词中）。
+3. **第 3 步 — 通用短提示词（≤ 500 字符）：30 页演示文稿、22–25 分钟播客与 9:16 手机信息图：**
+   适用于各大 AI 平台，**强烈推荐使用 [Google NotebookLM](https://notebooklm.google.com)**：新建笔记本，将 **两份源文件** 一同上传为来源（Sources），分别使用 `Prompt_Presentation.txt`（30 页幻灯片，含 `chrX` 与综合祖源计算器）、`Prompt_Audio_Podcast.txt`（*Audio Overview → Customize*，22–25 分钟双人播客，含 `chrX` 与性/常染色体交叉分析）及 `Prompt_Infographics.txt`（9:16 手机竖版信息图：仅包含祖源 Y/mt/`chrX` 及综合民族占比 + 医学部分仅保留血型 `ABO/Rh/Kell`）。
+
+### 意见反馈与问题报告
+
+- **评论、交流与功能建议：** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
+- **提交 Bug 或技术问题：** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
+
+### 免费软件与自愿赞助
+
+**RustDNAauditPortable** 对个人非商业用途 **100% 免费**，全部功能无限制开放。赞助完全出于用户自愿；如您希望支持开发者 **RustVibeCoder**，可访问统一自愿支持页面：[https://github.com/RustVibeCoder/.github?sponsor=1](https://github.com/RustVibeCoder/.github?sponsor=1)（或扫描上方/程序内二维码）。
+
+### 支持的基因检测平台与原始数据截断说明
+
+支持 **12 家主流消费级与全基因组检测平台** 的原始数据导出（微阵列芯片 `CSV`/`TXT`/`TSV`、`VCF`/`gVCF` 与 `CRAM`/`BAM`，并支持可选的第 2 个文件进行双平台交叉核验）：
+**WeGene（微基因）/ Atlas** | **MyHeritage** | **23andMe** | **AncestryDNA** | **FamilyTreeDNA** | **Living DNA** | **Genotek** | **TellmeGen** | **Nebula Genomics / DNA Complete** | **Dante Labs** | **Sequencing.com** | **YSEQ**
+
+> **关于部分平台截断原始 DNA 数据的提示：** 普通基因芯片仅读取约 0.02%–0.1% 的基因组；**MyHeritage** 2x WGS 导出的 CSV 仅包含常染色体 `chr1–22`，且其默认 CRAM 文件通常也会剔除 `chrX`、**Y-DNA 与 mtDNA**（通常需主动联系客服要求才可获取完整未截断 CRAM）；**AncestryDNA** 以数字 `23–26` 编码染色体且不对女性过滤 Y-SNP；**Living DNA / FTDNA** 将不同染色体拆分为多个文件。**完整的 12 平台对比矩阵、WGS 格式说明及本地备份建议请查阅下方简体中文 PDF 使用指南第 8 章。**
+
+*免责声明：本程序的所有分析结果仅供信息参考与科普教育，不具备临床医疗准确性，不构成医疗诊断，也不承担任何法律责任。任何医学发现均须通过正规临床实验室检测并咨询执业医师确认。*
+
+---
+
 <a id="user-guides-27-languages"></a>
 
-## User Guides / Manuales de usuario / Руководства пользователя (27 PDFs)
+## User Guides / Manuales de usuario / Руководства пользователя / 使用指南 (27 PDFs)
 
 Select your language tab below to open the complete **User Guide (PDF)** — including installation, step-by-step Two-Source AI & NotebookLM instructions, Markdown reader links, and **Chapter 8** on raw DNA export formats & platform data truncation:
 
