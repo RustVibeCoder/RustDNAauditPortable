@@ -22,6 +22,7 @@
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/discussions"><strong>Comments &amp; Discussions</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/issues"><strong>Report a Problem</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/.github?sponsor=1"><strong>♥ Voluntary Support</strong></a> &nbsp;|&nbsp;
+  <a href="CHANGELOG.md"><strong>Changelog (v1.2)</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest"><strong>Download Latest</strong></a>
 </p>
 
@@ -40,6 +41,12 @@ Your raw DNA files, name, and personal genetic results **never leave your device
 </p>
 
 > **▶ Video User Guide (English, with subtitles in all 27 languages):** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
+
+### What's New in v1.2 — Issues in v1.1 Fixed ([Full Changelog](CHANGELOG.md))
+
+- **Fixed v1.1 hang at `20% — Checking CRAM chr1 baseline depth`:** v1.1 downloaded uncompressed `chr1` (249 MB) from EBI RefGet in 1 stream (~35–70 KB/s, 1–2 hours) with no UI indicator. **v1.2** switches to fast gzipped **UCSC / Ensembl `.fa.gz`** mirrors (3–5 MB/s) with streaming **MD5 (`@SQ M5`)** verification + 8-way parallel EBI Range fallback (**~17–25 sec** for `chr1`) and **live UI download progress (`MB` + `MB/s`)**.
+- **Fixed GRCh37/GRCh38 local FASTA mismatch:** `find_reference_fasta` no longer cross-substitutes an incompatible local genome build.
+- **Updated bundled PC databases (2026-12-10):** includes the latest **NCBI ClinVar GRCh37 & GRCh38 (2026-12-09)**, YFull YTree/MTree, AADR, and refreshed `update_manifest.json` so fresh PC installs do not need to re-download databases on startup.
 
 ### Key Features
 
@@ -133,6 +140,12 @@ Sus datos de ADN y su información personal **nunca salen de su dispositivo**. L
 
 > **▶ Videotutorial completo (inglés, con subtítulos en español y 26 idiomas más):** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
 
+### Novedades en v1.2 — Problemas de v1.1 corregidos ([Historial completo](CHANGELOG.md))
+
+- **Corregido el bloqueo de v1.1 en `20% — Checking CRAM chr1 baseline depth`:** v1.1 descargaba `chr1` sin comprimir (249 MB) desde EBI RefGet a ~35–70 KB/s (1–2 horas) sin aviso en pantalla. **v1.2** usa espejos comprimidos rápidos **UCSC / Ensembl `.fa.gz`** (3–5 MB/s) con verificación **MD5 (`@SQ M5`)** + respaldo EBI en 8 flujos paralelos (**~17–25 s** para `chr1`) y **progreso en vivo (`MB` y `MB/s`)**.
+- **Separación estricta GRCh37 / GRCh38:** ya no sustituye un FASTA local de un ensamblaje por el otro.
+- **Bases de datos actualizadas en el ZIP de PC (2026-12-10):** incluye el último **NCBI ClinVar GRCh37/GRCh38 (2026-12-09)** y `update_manifest.json` actualizado para evitar descargas inmediatas al iniciar.
+
 ### Descargas e inicio rápido ([Último lanzamiento](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest))
 
 - **Linux x64 y Windows 10/11 x64 (`RustDNAauditPortable_PC_Linux_Windows.zip`):** archivo portátil con ambos ejecutables (`RustDNAaudit_Linux` y `RustDNAaudit_Windows.exe`), motor CRAM integrado (`bin/samtools` + caché rápido UCSC/Ensembl/RefGet + rCRS sin conexión), las 12 bases de datos y los 27 manuales PDF.
@@ -180,6 +193,12 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 > **▶ Видео-руководства на YouTube:**
 > - **На русском языке** (субтитры RU / KK / UK): [https://youtu.be/nu57Ub5y69Y](https://youtu.be/nu57Ub5y69Y)
 > - **На английском языке** (субтитры на всех 27 языках): [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
+
+### Что изменилось в v1.2 — какие проблемы v1.1 исправлены ([Полная история версий](CHANGELOG.md))
+
+- **Исправлено долгое зависание v1.1 на `20% — Checking CRAM chr1 baseline depth`:** при отсутствии локального `hs37/hs38.fa.gz` версия v1.1 молча качала несжатую `chr1` (249 MB) с EBI RefGet в 1 поток (~35–70 KB/s, 1–2 часа). В **v1.2** добавлены быстрые сжатые зеркала **UCSC / Ensembl `.fa.gz` (3–5 MB/s)** со строгой потоковой проверкой **MD5 (`@SQ M5`)**, поддержкой PAR-маскированного `chrY` и 8-поточным резервом EBI (**~17–25 сек** вместо 1–2 часов) + **живой прогресс-бар в UI (`MB` и `MB/s`)**.
+- **Исправлен ошибочный подбор локального референса GRCh37 / GRCh38:** поиск FASTA больше не подменяет несовместимую сборку.
+- **Обновлены все 12 баз в PC-архиве (на 10–11 декабря 2026):** включены свежие **NCBI ClinVar GRCh37 и GRCh38 (от 9 декабря 2026)**, актуальные YFull YTree/MTree, AADR и обновлённый `update_manifest.json` — после распаковки повторная докачка баз при старте не требуется.
 
 ### Скачивание и быстрый старт ([Последний релиз](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest))
 
@@ -238,6 +257,12 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 您的原始 DNA 文件、姓名及个人基因结果 **绝不会上传到任何外部服务器**。全部 **25 个祖源与医学健康分析模块**（6 个祖源与家谱模块 + 19 个医学与健康模块）均基于 12 个经 Ed25519 数字签名校验的本地离线参考数据库运行，生成结构化数据文件（`DNA_Audit_Data_Source-1.md`）与可直接使用的 AI 提示词，支持深度报告、医生版临床医学 PDF、30 页演示文稿、22–25 分钟双人音频播客以及 9:16 手机竖版信息图。
 
 > **▶ 视频使用指南（英语，含简体中文在内的全部 27 种语言字幕）：** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
+
+### v1.2 更新日志 — 修复 v1.1 问题（[完整版本记录](CHANGELOG.md)）
+
+- **修复 v1.1 卡在 `20% — Checking CRAM chr1 baseline depth`：** v1.1 从 EBI RefGet 单线程下载未压缩 `chr1`（249 MB，35–70 KB/s 需 1–2 小时且无界面提示）。**v1.2** 改用高速压缩镜像 **UCSC / Ensembl `.fa.gz`（3–5 MB/s）** 配合流式 **MD5 (`@SQ M5`)** 校验、GRCh37/GRCh38 PAR 掩码 `chrY` 与 8 线程 EBI 并行回退（`chr1` 仅需 **~17–25 秒**），并在界面实时显示下载进度与速度（`MB/s`）。
+- **修复 GRCh37 / GRCh38 本地参考基因组误匹配问题。**
+- **更新 PC 压缩包离线数据库（2026-12-10）：** 内置最新 **NCBI ClinVar GRCh37 & GRCh38（2026-12-09）** 及 `update_manifest.json`，解压即用无需立即重下。
 
 ### 下载与快速开始（[最新正式版](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest)）
 
