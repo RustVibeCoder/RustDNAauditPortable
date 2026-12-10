@@ -18,7 +18,8 @@ Permanent Latest Release: https://github.com/RustVibeCoder/RustDNAauditPortable/
 2. **8-way parallel HTTP Range fallback on EBI RefGet:** for non-standard contigs or assemblies not served by UCSC/Ensembl, EBI RefGet now runs in 8 parallel streams (~8× faster).
 3. **Live reference download progress in UI:** progress bar now displays the active chromosome, mirror name, downloaded MB / total MB, and speed (`MB/s`).
 4. **Strict GRCh37 vs GRCh38 local FASTA matching:** eliminated cross-build substitution in `find_reference_fasta`.
-5. **Updated offline databases (2026-12-10):** `RustDNAauditPortable_PC_Linux_Windows.zip` now bundles the latest **NCBI ClinVar GRCh37 & GRCh38 (2026-12-09)**, **YFull YTree/MTree**, **AADR**, and a refreshed `update_manifest.json` so no immediate re-download occurs after extraction.
+5. **Fixed Linux & Windows desktop/menu shortcuts with icons:** Linux now refreshes `rustdnaaudit.png` (`gtk-update-icon-cache`), uses an absolute `Icon=` path, sets `0755` permissions, and creates/updates both the application-menu entry and the Desktop shortcut (`xdg-user-dir DESKTOP` + `gio metadata::trusted=true`); Windows explicitly sets `IconLocation` and refreshes the Start Menu shortcut.
+6. **Updated offline databases (2026-12-10):** `RustDNAauditPortable_PC_Linux_Windows.zip` now bundles the latest **NCBI ClinVar GRCh37 & GRCh38 (2026-12-09)**, **YFull YTree/MTree**, **AADR**, and a refreshed `update_manifest.json` so no immediate re-download occurs after extraction.
 
 ---
 
@@ -34,7 +35,8 @@ Permanent Latest Release: https://github.com/RustVibeCoder/RustDNAauditPortable/
 2. **8-поточный HTTP Range-загрузчик EBI RefGet (резерв):** для нестандартных сборок/контигов резервная загрузка с EBI работает в 8 параллельных потоков (~8× быстрее).
 3. **Живой прогресс-бар загрузки референса в UI:** интерфейс в реальном времени показывает хромосому, зеркало, скачанные мегабайты и скорость (`MB/s`).
 4. **Строгое разделение GRCh37 и GRCh38:** локальный поиск FASTA больше никогда не подменяет одну сборку другой.
-5. **Актуальные базы данных в PC-архиве (на 10–11 декабря 2026):** включены свежие **NCBI ClinVar GRCh37 и GRCh38 (от 9 декабря 2026)**, актуальные **YFull YTree/MTree**, **AADR** и обновлённый `update_manifest.json` — после распаковки повторная загрузка баз не требуется.
+5. **Исправлены ярлыки с иконкой на Linux и Windows:** на Linux иконка `rustdnaaudit.png` автоматически обновляется (`gtk-update-icon-cache`), в `.desktop` прописывается абсолютный путь `Icon=...` и права `0755`, создаются и обновляются оба ярлыка — в меню приложений и на Рабочем столе (`xdg-user-dir DESKTOP` + `gio metadata::trusted=true`); на Windows явно задаётся `IconLocation` и обновляется ярлык в меню «Пуск».
+6. **Актуальные базы данных в PC-архиве (на 10–11 декабря 2026):** включены свежие **NCBI ClinVar GRCh37 и GRCh38 (от 9 декабря 2026)**, актуальные **YFull YTree/MTree**, **AADR** и обновлённый `update_manifest.json` — после распаковки повторная загрузка баз не требуется.
 
 ---
 
