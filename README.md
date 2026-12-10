@@ -47,6 +47,7 @@ Your raw DNA files, name, and personal genetic results **never leave your device
 - **Fixed v1.1 hang at `20% — Checking CRAM chr1 baseline depth`:** v1.1 downloaded uncompressed `chr1` (249 MB) from EBI RefGet in 1 stream (~35–70 KB/s, 1–2 hours) with no UI indicator. **v1.2** switches to fast gzipped **UCSC / Ensembl `.fa.gz`** mirrors (3–5 MB/s) with streaming **MD5 (`@SQ M5`)** verification + 8-way parallel EBI Range fallback (**~17–25 sec** for `chr1`) and **live UI download progress (`MB` + `MB/s`)**.
 - **Fixed GRCh37/GRCh38 local FASTA mismatch:** `find_reference_fasta` no longer cross-substitutes an incompatible local genome build.
 - **Fixed Linux & Windows shortcuts with icons:** Linux now uses an absolute `Icon=` path, refreshes the icon cache, and creates/updates both the app-menu and Desktop (`xdg-user-dir DESKTOP`) shortcuts (`0755` + `gio trusted`); Windows sets explicit `IconLocation`.
+- **Pre-bundled GRCh37 WGS reference (`references/hs37.fa.gz` + `.fai` + `.gzi`):** included directly in the PC ZIP (~1.44 GB) for instant 100% offline GRCh37 CRAM analysis without downloading chromosomes.
 - **Updated bundled PC databases (2026-12-10):** includes the latest **NCBI ClinVar GRCh37 & GRCh38 (2026-12-09)**, YFull YTree/MTree, AADR, and refreshed `update_manifest.json` so fresh PC installs do not need to re-download databases on startup.
 
 ### Key Features
@@ -200,6 +201,7 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 - **Исправлено долгое зависание v1.1 на `20% — Checking CRAM chr1 baseline depth`:** при отсутствии локального `hs37/hs38.fa.gz` версия v1.1 молча качала несжатую `chr1` (249 MB) с EBI RefGet в 1 поток (~35–70 KB/s, 1–2 часа). В **v1.2** добавлены быстрые сжатые зеркала **UCSC / Ensembl `.fa.gz` (3–5 MB/s)** со строгой потоковой проверкой **MD5 (`@SQ M5`)**, поддержкой PAR-маскированного `chrY` и 8-поточным резервом EBI (**~17–25 сек** вместо 1–2 часов) + **живой прогресс-бар в UI (`MB` и `MB/s`)**.
 - **Исправлен ошибочный подбор локального референса GRCh37 / GRCh38:** поиск FASTA больше не подменяет несовместимую сборку.
 - **Исправлены ярлыки с иконкой на Linux и Windows:** на Linux теперь используется абсолютный путь `Icon=...`, обновляется кэш иконок, создаются оба ярлыка (в меню приложений и на Рабочем столе с правами `0755` и `gio trusted`); на Windows задаётся явный `IconLocation`.
+- **В PC-архив сразу упакован референс-геном GRCh37 (`references/hs37.fa.gz` + `.fai` + `.gzi`, итого ~1.44 ГБ):** полногеномный GRCh37 CRAM работает 100 % офлайн без скачивания хромосом (для GRCh38 действует быстрый автокэш UCSC/Ensembl).
 - **Обновлены все 12 баз в PC-архиве (на 10–11 декабря 2026):** включены свежие **NCBI ClinVar GRCh37 и GRCh38 (от 9 декабря 2026)**, актуальные YFull YTree/MTree, AADR и обновлённый `update_manifest.json` — после распаковки повторная докачка баз при старте не требуется.
 
 ### Скачивание и быстрый старт ([Последний релиз](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest))
