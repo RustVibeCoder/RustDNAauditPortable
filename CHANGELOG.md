@@ -4,6 +4,28 @@ Permanent Latest Release: https://github.com/RustVibeCoder/RustDNAauditPortable/
 
 ---
 
+## v1.3 (2026-12-11)
+
+### English
+- **Permanent shared WGS reference hosting (`releases/tag/references`):** immutable pre-indexed `hs37.fa.gz` (GRCh37, ~842 MiB) and `hs38.fa.gz` (GRCh38, ~755 MiB) + `.fai` / `.gzi` are hosted once for all future releases instead of bloating every program release.
+- **Automatic one-time reference download for WGS CRAM/BAM (Linux, Windows & Android):** on the first whole-genome CRAM run, the app downloads the required `.fa.gz` reference once from this GitHub repository with live **`%` progress, MB & speed (`MB/s`)**; ordinary microarray/VCF files do **not** download any references.
+- **Seamless external fallback:** if this repository is unreachable/closed or the CRAM uses a non-standard naming scheme, the app automatically falls back to **UCSC `.fa.gz` → Ensembl `.fa.gz` → 8-way parallel EBI RefGet** with MD5 verification.
+- **Compact unified PC archive (~605 MiB):** includes Linux + Windows binaries, `samtools`, all 12 fresh DBs, and 27 PDFs. Linux/Windows users who want full offline WGS files immediately can download `hs37.fa.gz*` / `hs38.fa.gz*` manually from [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) into `RustDNAauditPortable/references/`.
+
+### Русский
+- **Постоянное хранилище референсов в проекте (`releases/tag/references`):** неизменяемые проиндексированные `hs37.fa.gz` (GRCh37, ~842 MiB) и `hs38.fa.gz` (GRCh38, ~755 MiB) + `.fai` / `.gzi` выложены один раз для всех будущих релизов программы.
+- **Автоматическая одноразовая загрузка референса для полногеномных CRAM/BAM (Linux, Windows и Android):** при первом анализе CRAM программа сама один раз скачивает нужный файл с нашего GitHub с живым **`%` загрузки, объёмом и скоростью (`MB/s`)**; для обычных файлов микрочипов/VCF загрузка референса не требуется.
+- **Автоматический резерв:** если файл не найден в проекте (или репозиторий недоступен/закрыт), программа автоматически переключается на внешние зеркала **UCSC → Ensembl → 8-поточный EBI RefGet** с проверкой MD5.
+- **Единый лёгкий PC-архив (~605 MiB):** Linux + Windows бинарники, `samtools`, все 12 свежих БД и 27 PDF. Желающие иметь все файлы локально сразу на Linux/Windows могут скачать 3 файла нужной сборки со страницы [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) и положить в `RustDNAauditPortable/references/`.
+
+### Español
+- **Referencias WGS permanentes compartidas (`releases/tag/references`):** `hs37.fa.gz` (GRCh37) y `hs38.fa.gz` (GRCh38) alojados una sola vez para todas las versiones; descarga automática única con **`%` en vivo** al primer análisis CRAM (y respaldo automático a UCSC/Ensembl/EBI si el repositorio no está disponible). Los chips microarrays/VCF no descargan referencias.
+
+### 简体中文
+- **项目永久共享参考基因组（`releases/tag/references`）：** 一次性托管 `hs37.fa.gz`（GRCh37）与 `hs38.fa.gz`（GRCh38）；首次分析全基因组 CRAM 时自动一次性高速下载并实时显示 **`%` 进度与速度**，若项目不可用则自动回退至 UCSC/Ensembl/EBI RefGet。普通芯片与 VCF 无需下载。
+
+---
+
 ## v1.2 (2026-12-10)
 
 ### English — Issues in v1.1 & Changes in v1.2

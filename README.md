@@ -4,7 +4,7 @@
   <img src="assets/rustvibecoder_emblem.png" alt="RustVibeCoder Emblem" width="104" />
 </p>
 
-<h1 align="center">RustDNAauditPortable (v1.2)</h1>
+<h1 align="center">RustDNAauditPortable (v1.3)</h1>
 
 <p align="center">
   <strong>100% Local, Portable Genealogical &amp; Medical DNA Audit Utility for Linux, Windows &amp; Android</strong><br/>
@@ -22,7 +22,8 @@
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/discussions"><strong>Comments &amp; Discussions</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/issues"><strong>Report a Problem</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/.github?sponsor=1"><strong>♥ Voluntary Support</strong></a> &nbsp;|&nbsp;
-  <a href="CHANGELOG.md"><strong>Changelog (v1.2)</strong></a> &nbsp;|&nbsp;
+  <a href="CHANGELOG.md"><strong>Changelog (v1.3)</strong></a> &nbsp;|&nbsp;
+  <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references"><strong>WGS References (GRCh37/38)</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest"><strong>Download Latest</strong></a>
 </p>
 
@@ -42,13 +43,11 @@ Your raw DNA files, name, and personal genetic results **never leave your device
 
 > **▶ Video User Guide (English, with subtitles in all 27 languages):** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
 
-### What's New in v1.2 — Issues in v1.1 Fixed ([Full Changelog](CHANGELOG.md))
+### What's New in v1.3 ([Full Changelog](CHANGELOG.md))
 
-- **Fixed v1.1 hang at `20% — Checking CRAM chr1 baseline depth`:** v1.1 downloaded uncompressed `chr1` (249 MB) from EBI RefGet in 1 stream (~35–70 KB/s, 1–2 hours) with no UI indicator. **v1.2** switches to fast gzipped **UCSC / Ensembl `.fa.gz`** mirrors (3–5 MB/s) with streaming **MD5 (`@SQ M5`)** verification + 8-way parallel EBI Range fallback (**~17–25 sec** for `chr1`) and **live UI download progress (`MB` + `MB/s`)**.
-- **Fixed GRCh37/GRCh38 local FASTA mismatch:** `find_reference_fasta` no longer cross-substitutes an incompatible local genome build.
-- **Fixed Linux & Windows shortcuts with icons:** Linux now uses an absolute `Icon=` path, refreshes the icon cache, and creates/updates both the app-menu and Desktop (`xdg-user-dir DESKTOP`) shortcuts (`0755` + `gio trusted`); Windows sets explicit `IconLocation`.
-- **Pre-bundled GRCh37 WGS reference (`references/hs37.fa.gz` + `.fai` + `.gzi`):** included directly in the PC ZIP (~1.44 GB) for instant 100% offline GRCh37 CRAM analysis without downloading chromosomes.
-- **Updated bundled PC databases (2026-12-10):** includes the latest **NCBI ClinVar GRCh37 & GRCh38 (2026-12-09)**, YFull YTree/MTree, AADR, and refreshed `update_manifest.json` so fresh PC installs do not need to re-download databases on startup.
+- **One-time project-hosted WGS references (`hs37.fa.gz` & `hs38.fa.gz`) + seamless fallback:** immutable GRCh37/GRCh38 references are hosted once for all releases at [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references). On the **first** WGS CRAM analysis (Linux, Windows & Android), the app downloads the required reference once with **live `%` progress, MB & speed (`MB/s`)**; if GitHub is unavailable, it automatically falls back to **UCSC → Ensembl → 8× EBI RefGet** with MD5 verification.
+- **Zero reference downloads for microarrays/VCF** — ordinary DNA chip files run 100% offline immediately.
+- **Compact unified PC archive (~605 MiB)** with all 12 fresh DBs (including ClinVar 2026-12-09), 27 PDFs, and fixed Linux/Windows shortcuts with icons.
 
 ### Key Features
 
@@ -65,10 +64,16 @@ Your raw DNA files, name, and personal genetic results **never leave your device
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| **Linux x64 & Windows 10/11 x64 — Lite (Microarrays / VCF)** | [`RustDNAauditPortable_PC_Linux_Windows_Lite.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows_Lite.zip) | Lightweight PC archive (~602 MiB): both PC binaries, `samtools`, all 12 updated DBs, and 27 PDF User Guides — **without** bundled WGS reference genomes (if you later open a CRAM, reference chromosomes will download on demand). |
-| **Linux x64 & Windows 10/11 x64 — Full (Part 1 + GRCh37)** | [`RustDNAauditPortable_PC_Linux_Windows.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows.zip) | Main portable archive (~1.41 GiB): both PC binaries (`RustDNAaudit_Linux` & `RustDNAaudit_Windows.exe`), `samtools`, all 12 DBs, indexed GRCh37 WGS reference (`references/hs37.fa.gz`), and 27 PDF User Guides. |
-| **Optional Part 2 — Offline GRCh38 WGS Reference** | [`RustDNAauditPortable_GRCh38_Reference.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_GRCh38_Reference.zip) | Indexed NCBI GRCh38/hs38 reference (`references/hs38.fa.gz` + `.fai` + `.gzi`, ~756 MiB). Unzip into the same folder for 100% offline GRCh38 CRAM analysis with zero internet downloads. |
-| **Android 15+ (arm64-v8a)** | [`RustDNAauditPortable_Android15_arm64-v8a.apk`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_Android15_arm64-v8a.apk) | Lightweight standalone APK (`dev.rustvibecoder.dnaaudit`) without bundled databases; downloads databases once on first launch, then runs 100% offline. |
+| **Linux x64 & Windows 10/11 x64** | [`RustDNAauditPortable_PC_Linux_Windows.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows.zip) | Compact portable archive (~605 MiB): both PC binaries (`RustDNAaudit_Linux` & `RustDNAaudit_Windows.exe`), `samtools`, all 12 updated reference databases, and all 27 PDF User Guides. |
+| **Android 15+ (arm64-v8a)** | [`RustDNAauditPortable_Android15_arm64-v8a.apk`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_Android15_arm64-v8a.apk) | Lightweight standalone APK (`dev.rustvibecoder.dnaaudit`, ~13.9 MiB) with native `libsamtools.so`; downloads the 12 databases once on first launch, then runs 100% offline. |
+| **Permanent WGS References (Optional Manual Pre-Install)** | [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) | Immutable pre-indexed **`hs37.fa.gz`** (GRCh37, ~842 MiB) & **`hs38.fa.gz`** (GRCh38, ~755 MiB) + `.fai` / `.gzi` shared across all releases. |
+
+> **Important Notice for Whole-Genome (`CRAM` / `BAM`) vs. Microarray Users:**
+> - **Ordinary microarray files (`23andMe`, `AncestryDNA`, `MyHeritage CSV`, `FTDNA`, `WeGene`, `23mofang`, etc.) & `VCF`:** **no reference download is required** — analysis runs 100% offline immediately.
+> - **Whole-genome (`CRAM` / `BAM`) files:** on your **first** WGS analysis (Linux, Windows, or Android), the app will automatically download one large reference genome file (**~842 MiB** for GRCh37 or **~755 MiB** for GRCh38) from this repository. This takes a few minutes — **you will see live `%` progress, downloaded MB, and speed (`MB/s`)**; please do not interrupt it. Afterwards it is cached locally and never downloaded again. If this repository is unavailable, the app automatically falls back to UCSC / Ensembl / 8× EBI RefGet.
+> - **Manual pre-installation for Linux & Windows (optional):** if you want everything offline right away, download the 3 files for your build and place them directly into **`RustDNAauditPortable/references/`**:
+>   - **GRCh37 (`MyHeritage WGS`, `hs37`):** [`hs37.fa.gz`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs37.fa.gz), [`hs37.fa.gz.fai`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs37.fa.gz.fai), [`hs37.fa.gz.gzi`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs37.fa.gz.gzi)
+>   - **GRCh38 (`Nebula`, `Dante GRCh38`, `BGI`, clinical WGS):** [`hs38.fa.gz`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs38.fa.gz), [`hs38.fa.gz.fai`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs38.fa.gz.fai), [`hs38.fa.gz.gzi`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs38.fa.gz.gzi)
 
 ### Quick Start
 
@@ -144,20 +149,18 @@ Sus datos de ADN y su información personal **nunca salen de su dispositivo**. L
 
 > **▶ Videotutorial completo (inglés, con subtítulos en español y 26 idiomas más):** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
 
-### Novedades en v1.2 — Problemas de v1.1 corregidos ([Historial completo](CHANGELOG.md))
+### Novedades en v1.3 ([Historial completo](CHANGELOG.md))
 
-- **Corregido el bloqueo de v1.1 en `20% — Checking CRAM chr1 baseline depth`:** v1.1 descargaba `chr1` sin comprimir (249 MB) desde EBI RefGet a ~35–70 KB/s (1–2 horas) sin aviso en pantalla. **v1.2** usa espejos comprimidos rápidos **UCSC / Ensembl `.fa.gz`** (3–5 MB/s) con verificación **MD5 (`@SQ M5`)** + respaldo EBI en 8 flujos paralelos (**~17–25 s** para `chr1`) y **progreso en vivo (`MB` y `MB/s`)**.
-- **Separación estricta GRCh37 / GRCh38:** ya no sustituye un FASTA local de un ensamblaje por el otro.
-- **Bases de datos actualizadas en el ZIP de PC (2026-12-10):** incluye el último **NCBI ClinVar GRCh37/GRCh38 (2026-12-09)** y `update_manifest.json` actualizado para evitar descargas inmediatas al iniciar.
+- **Referencias WGS permanentes en GitHub (`hs37.fa.gz` y `hs38.fa.gz`) + respaldo automático:** los genomas de referencia inmutables se alojan una sola vez para todas las versiones en [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references). En el **primer** análisis de un archivo WGS CRAM (Linux, Windows o Android), la app descarga automáticamente el archivo grande (**~842 MiB** para GRCh37 o **~755 MiB** para GRCh38) mostrando el **porcentaje `%`, MB y velocidad (`MB/s`)** en vivo; si el repositorio no está disponible, cambia automáticamente a **UCSC → Ensembl → EBI RefGet 8×**. **Para chips microarrays y VCF no se descarga ninguna referencia.**
+- **Preinstalación manual (Linux y Windows):** si desea tener todo sin conexión desde el inicio, descargue los 3 archivos desde [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) (`hs37.fa.gz` + `.fai` + `.gzi` y/o `hs38.fa.gz` + `.fai` + `.gzi`) y colóquelos en la carpeta **`RustDNAauditPortable/references/`**.
 
 ### Descargas e inicio rápido ([Último lanzamiento](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest))
 
-- **Linux x64 y Windows 10/11 x64 — Versión ligera Lite (~602 MiB, [`RustDNAauditPortable_PC_Linux_Windows_Lite.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows_Lite.zip)):** ejecutables Linux/Windows, `samtools`, las 12 bases de datos y 27 PDF **sin** genomas de referencia WGS (ideal para microarrays/VCF; si luego abre un CRAM, descargará las referencias bajo demanda).
-- **Linux x64 y Windows 10/11 x64 — Completo Parte 1 (`RustDNAauditPortable_PC_Linux_Windows.zip`):** archivo portátil con ambos ejecutables (`RustDNAaudit_Linux` y `RustDNAaudit_Windows.exe`), motor CRAM integrado (`bin/samtools` + caché rápido UCSC/Ensembl/RefGet + rCRS sin conexión), las 12 bases de datos, el genoma de referencia **GRCh37 (`references/hs37.fa.gz`)** y los 27 manuales PDF (~1.41 GiB).
-- **Parte 2 opcional — Referencia WGS GRCh38 sin conexión ([`RustDNAauditPortable_GRCh38_Reference.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_GRCh38_Reference.zip), ~756 MiB):** referencia oficial indexada **GRCh38 (`references/hs38.fa.gz` + `.fai` + `.gzi`)**; descomprímala en la misma carpeta para analizar CRAM GRCh38 100 % sin conexión.
-- **Android 15+ (`RustDNAauditPortable_Android15_arm64-v8a.apk`):** paquete ligero (`dev.rustvibecoder.dnaaudit`) con motor CRAM nativo integrado (`libsamtools.so`) sin bases integradas; descarga las bases una sola vez en el primer inicio y luego trabaja 100 % sin conexión.
-- **Nota sobre tiempos de carga y análisis:** la descarga inicial de las 12 bases en Android (~650 MB) puede tardar bastante tiempo — **no la interrumpa ni cierre la app**. Además, procesar un archivo de genoma completo (**CRAM / BAM**) lleva más tiempo que un archivo de chip microarray (varios minutos).
-- **Funciones científicas y clínicas (v1.2):** detección de mutaciones privadas de mtDNA y candidatos a nuevas subramas en YFull MTree; auditoría del cromosoma X (`chrX`, 1000 Genomes Phase 3) y análisis cruzado cromosomas sexuales × autosomas (efecto de punto medio F1 y desconvolución parental); **perfil sanguíneo completo de 12 sistemas ISBT** (`ABO` con 5 marcadores B del exón 7 + `c.261delG`, `RHD` en 4 pasos, **factor Kell `K/k`, `Kp`, `Js`**, `RhCE`, `Kidd`, `Duffy`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `Secretor FUT2` y `Lewis FUT3`); y **cribado ClinVar P/LP y oncología directo en CRAM** (en paralelo sobre ~4,6 M de registros, también en modo CRAM puro e híbrido, con filtro `Q>=13/15` y distinción `OK_LOW_DP_DROPOUT`).
+- **Linux x64 y Windows 10/11 x64 ([`RustDNAauditPortable_PC_Linux_Windows.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows.zip), ~605 MiB):** archivo portátil compacto con ambos ejecutables (`RustDNAaudit_Linux` y `RustDNAaudit_Windows.exe`), `samtools`, las 12 bases de datos actualizadas y los 27 manuales PDF.
+- **Android 15+ ([`RustDNAauditPortable_Android15_arm64-v8a.apk`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_Android15_arm64-v8a.apk), ~13.9 MiB):** paquete ligero con motor CRAM nativo (`libsamtools.so`); descarga las 12 bases una vez al inicio y luego funciona 100 % sin conexión.
+- **Referencias WGS manuales opcionales (GRCh37 / GRCh38):** [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) → colocar en **`RustDNAauditPortable/references/`**.
+- **Nota sobre tiempos de carga y análisis:** la descarga inicial de las 12 bases en Android (~650 MB) puede tardar — **no la interrumpa**. Al analizar un genoma completo (**CRAM / BAM**) por primera vez, se descargará un archivo de referencia grande (~755–842 MiB) mostrando su **`%` de progreso**; para chips normales no se requiere descarga adicional.
+- **Funciones científicas y clínicas (v1.3):** detección de mutaciones privadas de mtDNA y candidatos a nuevas subramas en YFull MTree; auditoría del cromosoma X (`chrX`, 1000 Genomes Phase 3) y análisis cruzado cromosomas sexuales × autosomas (efecto de punto medio F1 y desconvolución parental); **perfil sanguíneo completo de 12 sistemas ISBT** (`ABO` con 5 marcadores B del exón 7 + `c.261delG`, `RHD` en 4 pasos, **factor Kell `K/k`, `Kp`, `Js`**, `RhCE`, `Kidd`, `Duffy`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `Secretor FUT2` y `Lewis FUT3`); y **cribado ClinVar P/LP y oncología directo en CRAM** (en paralelo sobre ~4,6 M de registros, también en modo CRAM puro e híbrido, con filtro `Q>=13/15` y distinción `OK_LOW_DP_DROPOUT`).
 - **Detección inteligente de idioma:** el valor inicial `Default` adopta automáticamente el idioma del navegador (27 idiomas de interfaz).
 
 ### Flujo de archivos de salida e informes con IA (2 archivos fuente + prompts)
@@ -200,22 +203,23 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 > - **На русском языке** (субтитры RU / KK / UK): [https://youtu.be/nu57Ub5y69Y](https://youtu.be/nu57Ub5y69Y)
 > - **На английском языке** (субтитры на всех 27 языках): [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
 
-### Что изменилось в v1.2 — какие проблемы v1.1 исправлены ([Полная история версий](CHANGELOG.md))
+### Что изменилось в v1.3 ([Полная история версий](CHANGELOG.md))
 
-- **Исправлено долгое зависание v1.1 на `20% — Checking CRAM chr1 baseline depth`:** при отсутствии локального `hs37/hs38.fa.gz` версия v1.1 молча качала несжатую `chr1` (249 MB) с EBI RefGet в 1 поток (~35–70 KB/s, 1–2 часа). В **v1.2** добавлены быстрые сжатые зеркала **UCSC / Ensembl `.fa.gz` (3–5 MB/s)** со строгой потоковой проверкой **MD5 (`@SQ M5`)**, поддержкой PAR-маскированного `chrY` и 8-поточным резервом EBI (**~17–25 сек** вместо 1–2 часов) + **живой прогресс-бар в UI (`MB` и `MB/s`)**.
-- **Исправлен ошибочный подбор локального референса GRCh37 / GRCh38:** поиск FASTA больше не подменяет несовместимую сборку.
-- **Исправлены ярлыки с иконкой на Linux и Windows:** на Linux теперь используется абсолютный путь `Icon=...`, обновляется кэш иконок, создаются оба ярлыка (в меню приложений и на Рабочем столе с правами `0755` и `gio trusted`); на Windows задаётся явный `IconLocation`.
-- **В PC-архив сразу упакован референс-геном GRCh37 (`references/hs37.fa.gz` + `.fai` + `.gzi`, итого ~1.44 ГБ):** полногеномный GRCh37 CRAM работает 100 % офлайн без скачивания хромосом (для GRCh38 действует быстрый автокэш UCSC/Ensembl).
-- **Обновлены все 12 баз в PC-архиве (на 10–11 декабря 2026):** включены свежие **NCBI ClinVar GRCh37 и GRCh38 (от 9 декабря 2026)**, актуальные YFull YTree/MTree, AADR и обновлённый `update_manifest.json` — после распаковки повторная докачка баз при старте не требуется.
+- **Постоянное хранилище референсов в проекте (`hs37.fa.gz` и `hs38.fa.gz`) + авторезерв:** неизменяемые проиндексированные референс-геномы GRCh37 и GRCh38 выложены **один раз для всех будущих релизов** на [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references). При первом анализе полногеномного CRAM (Linux, Windows и Android) программа сама один раз скачает нужный референс с нашего проекта с отображением **`%`, МБ и скорости (`MB/s`)**, а если проект недоступен/закрыт — автоматически перейдёт на резервные зеркала **UCSC → Ensembl → 8-поточный EBI RefGet** с проверкой MD5.
+- **Для обычных файлов микрочипов (`CSV`/`TXT`/`TSV`) и `VCF` загрузка референсов НЕ требуется** — всё работает 100 % офлайн сразу.
+- **Компактный единый PC-архив (~605 MiB):** свежие базы ClinVar (от 9 декабря 2026), 27 PDF и исправленные ярлыки с иконкой на Linux и Windows.
 
 ### Скачивание и быстрый старт ([Последний релиз](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest))
 
-- **Linux x64 и Windows 10/11 x64 — Облегчённая версия Lite (~602 MiB, [`RustDNAauditPortable_PC_Linux_Windows_Lite.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows_Lite.zip)):** оба бинарника (Linux + Windows), `samtools`, все 12 свежих баз данных и 27 PDF **без** тяжёлых полногеномных референсов GRCh37/GRCh38 — оптимально для микрочипов и VCF (если позже открыть CRAM, программа докачает референс из сети, что займёт дополнительное время).
-- **Linux x64 и Windows 10/11 x64 — Полный архив 1 (основной + GRCh37, ~1.41 GiB, [`RustDNAauditPortable_PC_Linux_Windows.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows.zip)):** портативный архив с обоими бинарниками (`RustDNAaudit_Linux` и `RustDNAaudit_Windows.exe`), встроенным CRAM-движком (`bin/samtools` + быстрый автокэш UCSC/Ensembl/RefGet с проверкой MD5 + офлайн rCRS), всеми 12 базами данных, полным референсом **GRCh37 (`references/hs37.fa.gz`)** и 27 PDF-руководствами.
-- **Архив 2 (дополнительный, для 100 % офлайн GRCh38 CRAM, ~756 MiB, [`RustDNAauditPortable_GRCh38_Reference.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_GRCh38_Reference.zip)):** официальный проиндексированный референс **GRCh38 (`references/hs38.fa.gz` + `.fai` + `.gzi`)** — просто распакуйте в ту же папку поверх первого архива.
-- **Android 15+ (`RustDNAauditPortable_Android15_arm64-v8a.apk`):** компактный APK (`dev.rustvibecoder.dnaaudit`) со встроенным нативным CRAM-движком (`libsamtools.so`) без встроенных баз; скачивает базы один раз при первом запуске, далее работает 100 % офлайн.
-- **Важно о времени загрузки и анализа:** при первоначальном скачивании 12 баз в Android (~650 МБ) загрузка может занимать продолжительное время — **не прерывайте её и не закрывайте приложение**. Если указан полногеномный файл (**CRAM / BAM**), обработка также будет длительнее, чем у обычного файла микрочипа (несколько минут, особенно при первом запуске) — это нормально.
-- **Расширенные научные и клинические возможности (v1.2):**
+- **Linux x64 и Windows 10/11 x64 ([`RustDNAauditPortable_PC_Linux_Windows.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows.zip), ~605 MiB):** единый портативный архив с обоими бинарниками (`RustDNAaudit_Linux` и `RustDNAaudit_Windows.exe`), встроенным `samtools`, всеми 12 свежими базами данных и 27 PDF-руководствами.
+- **Android 15+ ([`RustDNAauditPortable_Android15_arm64-v8a.apk`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_Android15_arm64-v8a.apk), ~13.9 MiB):** компактный APK (`dev.rustvibecoder.dnaaudit`) со встроенным нативным CRAM-движком (`libsamtools.so`); скачивает 12 баз один раз при первом запуске, далее работает 100 % офлайн.
+- **Важно о загрузке при первом анализе полного генома (CRAM / BAM):**
+  - Для обычных файлов микрочипов загрузка референса **не требуется**.
+  - При **первом** запуске анализа полногеномного файла (**CRAM / BAM**) будет автоматически скачан большой файл референс-генома (**~842 MiB** для GRCh37 или **~755 MiB** для GRCh38) — это займёт некоторое время, **в интерфейсе будет виден живой `%` его загрузки, объём и скорость (`MB/s`)**, не прерывайте процесс. После загрузки файл остаётся локально и больше не скачивается. (На Android первичная загрузка 12 баз ~650 МБ тоже требует времени — не закрывайте приложение.)
+- **Если вы хотите иметь все референсы локально сразу (Linux и Windows):** скачайте 3 файла нужной сборки со страницы [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) и положите их в папку **`RustDNAauditPortable/references/`**:
+  - **GRCh37 (`MyHeritage WGS`, `hs37`/`b37`):** [`hs37.fa.gz`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs37.fa.gz), [`hs37.fa.gz.fai`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs37.fa.gz.fai), [`hs37.fa.gz.gzi`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs37.fa.gz.gzi)
+  - **GRCh38 (`Nebula`, `Dante GRCh38`, `BGI`, клинические WGS):** [`hs38.fa.gz`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs38.fa.gz), [`hs38.fa.gz.fai`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs38.fa.gz.fai), [`hs38.fa.gz.gzi`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs38.fa.gz.gzi)
+- **Расширенные научные и клинические возможности (v1.3):**
   - Поиск частных кодирующих мутаций мтДНК и кандидатов новых субкладов YFull MTree; аудит X-хромосомы (`chrX` по 483 AIM-маркерам 1000 Genomes Phase 3) и перекрёстный анализ половых × аутосомных хромосом (диагностика эффекта средней точки у гибридов F1 и расчёт родительского вклада); сбалансированный поиск древних геномов AADR (Y-ДНК + мтДНК).
   - **Полная расшифровка всех 12 систем крови ISBT:** `ABO` (все 5 B-маркеров экзона 7 + индел `c.261delG`), 4-шаговый WGS `RHD`, **фактор Келл (`Kell` `K/k` KEL1/2, `Kp`, `Js`)**, `RhCE` (`E/e`, `C/c`), `Kidd`, `Duffy` + `Fy-null`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `ABH-секреторство (FUT2)` и `Lewis (FUT3)`.
   - **Прямое многопоточное сканирование `ClinVar P/LP & Oncology` по CRAM:** проверяет ~4,6 млн записей ClinVar не только на CSV/TXT, но и напрямую на одном WGS CRAM-файле (`alt>=2x`, `VAF>=20%`, `Q>=15`, `MAPQ>=20`), а в гибридном режиме объединяет находки CSV и CRAM без потерь; фильтр качества баз `Q>=13` и честное разделение низкопокрытого выпадения аллеля (`OK_LOW_DP_DROPOUT`) от реальных конфликтов.
@@ -268,19 +272,19 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 > **▶ 视频使用指南（英语，含简体中文在内的全部 27 种语言字幕）：** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
 
-### v1.2 更新日志 — 修复 v1.1 问题（[完整版本记录](CHANGELOG.md)）
+### v1.3 更新日志（[完整版本记录](CHANGELOG.md)）
 
-- **修复 v1.1 卡在 `20% — Checking CRAM chr1 baseline depth`：** v1.1 从 EBI RefGet 单线程下载未压缩 `chr1`（249 MB，35–70 KB/s 需 1–2 小时且无界面提示）。**v1.2** 改用高速压缩镜像 **UCSC / Ensembl `.fa.gz`（3–5 MB/s）** 配合流式 **MD5 (`@SQ M5`)** 校验、GRCh37/GRCh38 PAR 掩码 `chrY` 与 8 线程 EBI 并行回退（`chr1` 仅需 **~17–25 秒**），并在界面实时显示下载进度与速度（`MB/s`）。
-- **修复 GRCh37 / GRCh38 本地参考基因组误匹配问题。**
-- **更新 PC 压缩包离线数据库（2026-12-10）：** 内置最新 **NCBI ClinVar GRCh37 & GRCh38（2026-12-09）** 及 `update_manifest.json`，解压即用无需立即重下。
+- **项目永久托管全基因组参考文件（`hs37.fa.gz` 与 `hs38.fa.gz`）+ 自动回退：** 不可变的索引参考基因组已一次性托管在 [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) 供所有未来版本共享。首次分析全基因组 CRAM（Linux、Windows、Android）时自动一次性高速下载并实时显示 **下载百分比 `%`、MB 与速度（`MB/s`）**；若本项目不可用则自动回退到 **UCSC → Ensembl → 8 线程 EBI RefGet** 并校验 MD5。
+- **普通芯片（`23andMe`、`WeGene`、`23mofang` 等）与 `VCF` 无需下载参考基因组**，解压即可 100% 离线分析。
 
 ### 下载与快速开始（[最新正式版](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest)）
 
-- **Linux x64 与 Windows 10/11 x64 — 轻量版 Lite（[`RustDNAauditPortable_PC_Linux_Windows_Lite.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows_Lite.zip)，约 602 MiB）：** 内置双平台程序、全部 12 个最新数据库与 27 种语言 PDF，**不含**全基因组参考序列（适合仅分析芯片/VCF 用户；若后续打开 CRAM 将按需联网下载参考染色体）。
-- **Linux x64 与 Windows 10/11 x64 — 完整版第 1 部分（[`RustDNAauditPortable_PC_Linux_Windows.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows.zip)）：** 便携压缩包内置双平台可执行程序（`RustDNAaudit_Linux` 与 `RustDNAaudit_Windows.exe`）、内置全基因组 CRAM 解码引擎（`bin/samtools` + 离线 rCRS + UCSC/Ensembl 压缩高速镜像 MD5 校验与 8 线程 EBI RefGet 回退自动缓存）、全部 12 个参考数据库、完整预置 **GRCh37 参考基因组（`references/hs37.fa.gz`）** 以及 27 种语言 PDF 使用指南（约 1.41 GiB）。
-- **可选第 2 部分 — 离线 GRCh38 全基因组参考包（[`RustDNAauditPortable_GRCh38_Reference.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_GRCh38_Reference.zip)，约 756 MiB）：** 内含官方索引版 **GRCh38（`references/hs38.fa.gz` + `.fai` + `.gzi`）**，解压至同一目录即可 100% 离线分析 GRCh38 CRAM，无需联网下载参考染色体。
-- **Android 15+（[`RustDNAauditPortable_Android15_arm64-v8a.apk`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_Android15_arm64-v8a.apk)）：** 轻量化独立安装包（`dev.rustvibecoder.dnaaudit`），内置原生 CRAM 引擎（`libsamtools.so`），不含预装数据库；首次启动时一次性下载 12 个参考数据库，之后可 100% 离线运行。
-- **关于下载与处理时长的重要提示：** 在 Android 上首次下载全部 12 个数据库（约 650 MB）可能需要较长时间——请保持应用开启，**切勿中断下载或关闭应用**。如果选择了全基因组测序文件（**CRAM / BAM**），分析耗时也会明显长于普通基因芯片文件（通常需数分钟，首次运行时尤为明显），属于正常现象。
+- **Linux x64 与 Windows 10/11 x64（[`RustDNAauditPortable_PC_Linux_Windows.zip`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_PC_Linux_Windows.zip)，约 605 MiB）：** 统一便携压缩包，内置双平台程序、`samtools`、全部 12 个最新数据库（含 ClinVar 2026-12-09）与 27 种语言 PDF 指南。
+- **Android 15+（[`RustDNAauditPortable_Android15_arm64-v8a.apk`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAauditPortable_Android15_arm64-v8a.apk)，约 13.9 MiB）：** 轻量化独立安装包，内置原生 `libsamtools.so`，首次启动下载 12 个数据库后即可 100% 离线使用。
+- **关于下载与处理时长的重要提示：** 普通基因芯片无需下载参考基因组；首次分析全基因组 **CRAM / BAM** 文件时，程序会自动下载较大的参考基因组文件（GRCh37 约 **842 MiB**，GRCh38 约 **755 MiB**），界面会实时显示 **下载百分比 `%` 与速度**，请耐心等待不要中断（完成后永久离线缓存）。Android 首次下载 12 个数据库（约 650 MB）也请勿中断。
+- **Linux / Windows 手动预置参考基因组（可选）：** 如希望提前全部离线就绪，可从 [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) 下载对应 3 个文件放入 **`RustDNAauditPortable/references/`** 目录：
+  - **GRCh37：** [`hs37.fa.gz`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs37.fa.gz)、[`hs37.fa.gz.fai`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs37.fa.gz.fai)、[`hs37.fa.gz.gzi`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs37.fa.gz.gzi)
+  - **GRCh38：** [`hs38.fa.gz`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs38.fa.gz)、[`hs38.fa.gz.fai`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs38.fa.gz.fai)、[`hs38.fa.gz.gzi`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/download/references/hs38.fa.gz.gzi)
 - **核心科研与临床分析能力：**
   - **深度单亲支系与性染色体交叉分析：** 父系 Y-DNA（YFull YTree）、母系 mtDNA（基于 RSRS 的全线粒体私有编码区突变与新支系候选检测）、非 PAR 区 X 染色体祖源审计（`chrX`，1000 Genomes Phase 3 共 483 个 AIM 位点）及性染色体 × 常染色体交叉分析（识别一代混血 F1 的中点效应与父母双方祖源占比），搭配平衡的 AADR 古基因组匹配（Y-DNA + mtDNA）与 27 个祖源计算器/现代人群 Oracle（Top-10 与双向混合）。
   - **完整 12 大 ISBT 血型系统：** `ABO`（覆盖第 7 外显子全部 5 个 B 型位点 + `c.261delG` 缺失）、4 步法全基因组 `RHD` 拷贝数审计、**Kell 因子（`K/k` KEL1/2、`Kp`、`Js`）**、`RhCE`（`E/e`、`C/c`）、`Kidd`、`Duffy`（含 `Fy-null`）、`MNS`、`Lutheran`、`Diego`、`Colton`、`Dombrock`、`ABH 分泌型（FUT2）` 与 `Lewis（FUT3）`。
