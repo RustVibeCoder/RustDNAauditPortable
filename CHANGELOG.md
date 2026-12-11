@@ -1,107 +1,174 @@
-# Changelog / История версий / Historial de cambios / 更新日志
+# Changelog / Historial de cambios / История версий / 更新日志
 
-Permanent Latest Release: https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest
-
----
-
-## v1.3 (2026-12-11)
-
-### English
-- **Permanent shared WGS reference hosting (`releases/tag/references`):** immutable pre-indexed `hs37.fa.gz` (GRCh37, ~842 MiB) and `hs38.fa.gz` (GRCh38, ~755 MiB) + `.fai` / `.gzi` are hosted once for all future releases instead of bloating every program release.
-- **Automatic one-time reference download for WGS CRAM/BAM (Linux, Windows & Android):** on the first whole-genome CRAM run, the app downloads the required `.fa.gz` reference once from this GitHub repository with live **`%` progress, MB & speed (`MB/s`)**; ordinary microarray/VCF files do **not** download any references.
-- **Seamless external fallback:** if this repository is unreachable/closed or the CRAM uses a non-standard naming scheme, the app automatically falls back to **UCSC `.fa.gz` → Ensembl `.fa.gz` → 8-way parallel EBI RefGet** with MD5 verification.
-- **Compact unified PC archive (~605 MiB):** includes Linux + Windows binaries, `samtools`, all 12 fresh DBs, and 27 PDFs. Linux/Windows users who want full offline WGS files immediately can download `hs37.fa.gz*` / `hs38.fa.gz*` manually from [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) into `RustDNAauditPortable/references/`.
-
-### Русский
-- **Постоянное хранилище референсов в проекте (`releases/tag/references`):** неизменяемые проиндексированные `hs37.fa.gz` (GRCh37, ~842 MiB) и `hs38.fa.gz` (GRCh38, ~755 MiB) + `.fai` / `.gzi` выложены один раз для всех будущих релизов программы.
-- **Автоматическая одноразовая загрузка референса для полногеномных CRAM/BAM (Linux, Windows и Android):** при первом анализе CRAM программа сама один раз скачивает нужный файл с нашего GitHub с живым **`%` загрузки, объёмом и скоростью (`MB/s`)**; для обычных файлов микрочипов/VCF загрузка референса не требуется.
-- **Автоматический резерв:** если файл не найден в проекте (или репозиторий недоступен/закрыт), программа автоматически переключается на внешние зеркала **UCSC → Ensembl → 8-поточный EBI RefGet** с проверкой MD5.
-- **Единый лёгкий PC-архив (~605 MiB):** Linux + Windows бинарники, `samtools`, все 12 свежих БД и 27 PDF. Желающие иметь все файлы локально сразу на Linux/Windows могут скачать 3 файла нужной сборки со страницы [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) и положить в `RustDNAauditPortable/references/`.
-
-### Español
-- **Referencias WGS permanentes compartidas (`releases/tag/references`):** `hs37.fa.gz` (GRCh37) y `hs38.fa.gz` (GRCh38) alojados una sola vez para todas las versiones; descarga automática única con **`%` en vivo** al primer análisis CRAM (y respaldo automático a UCSC/Ensembl/EBI si el repositorio no está disponible). Los chips microarrays/VCF no descargan referencias.
-
-### 简体中文
-- **项目永久共享参考基因组（`releases/tag/references`）：** 一次性托管 `hs37.fa.gz`（GRCh37）与 `hs38.fa.gz`（GRCh38）；首次分析全基因组 CRAM 时自动一次性高速下载并实时显示 **`%` 进度与速度**，若项目不可用则自动回退至 UCSC/Ensembl/EBI RefGet。普通芯片与 VCF 无需下载。
+<p align="center">
+  <a href="#english"><strong>English</strong></a> &nbsp;|&nbsp;
+  <a href="#español"><strong>Español</strong></a> &nbsp;|&nbsp;
+  <a href="#русский"><strong>Русский</strong></a> &nbsp;|&nbsp;
+  <a href="#简体中文"><strong>简体中文</strong></a> &nbsp;|&nbsp;
+  <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest"><strong>Latest Release</strong></a> &nbsp;|&nbsp;
+  <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references"><strong>Permanent WGS References (GRCh37 / GRCh38)</strong></a>
+</p>
 
 ---
 
-## v1.2 (2026-12-10)
+<a id="english"></a>
 
-### English — Issues in v1.1 & Changes in v1.2
+## English
 
-#### Problems in Previous Version (v1.1)
-1. **Severe hang at `20% — Checking CRAM chr1 baseline depth (20 kb window)...`:** when no local full-genome reference (`hs37.fa.gz` / `hs38.fa.gz`) was present (typical on Android and fresh PC installs), v1.1 downloaded uncompressed `chr1` (249 MB) from EBI ENA RefGet over a single stream. At ~35–70 KB/s, downloading just `chr1` took **1–2 hours** with no download status shown in the UI.
-2. **Cross-build local FASTA fallback:** when only one reference build existed locally (e.g., `hs37.fa.gz`), opening a `GRCh38` CRAM (or vice versa) could pick the incompatible local FASTA instead of fetching the matching build.
-3. **Outdated bundled databases in PC archive:** external **NCBI ClinVar (GRCh37 & GRCh38)** released updates on **2026-12-09**, causing fresh PC installs of v1.1 to immediately trigger database downloads on launch.
+### v1.3 (2026-12-11) — Permanent WGS Reference Hosting, Fast CRAM Engine, Shortcut Fixes & Updated Databases
 
-#### What Changed in v1.2
-1. **100–200× faster CRAM reference auto-caching:** switched per-chromosome reference caching to fast gzipped mirrors (**UCSC `hg19`/`hg38` `.fa.gz` at 3–5 MB/s → Ensembl GRCh37/GRCh38 `.fa.gz`**) with strict streaming **MD5 (`@SQ M5`) & length verification** in `O(1)` RAM and automatic PAR1/PAR2 masking for `GRCh38 chrY`. Downloading `chr1` now takes **~17–25 seconds** instead of 1–2 hours.
-2. **8-way parallel HTTP Range fallback on EBI RefGet:** for non-standard contigs or assemblies not served by UCSC/Ensembl, EBI RefGet now runs in 8 parallel streams (~8× faster).
-3. **Live reference download progress in UI:** progress bar now displays the active chromosome, mirror name, downloaded MB / total MB, and speed (`MB/s`).
-4. **Strict GRCh37 vs GRCh38 local FASTA matching:** eliminated cross-build substitution in `find_reference_fasta`.
-5. **Fixed Linux & Windows desktop/menu shortcuts with icons:** Linux now refreshes `rustdnaaudit.png` (`gtk-update-icon-cache`), uses an absolute `Icon=` path, sets `0755` permissions, and creates/updates both the application-menu entry and the Desktop shortcut (`xdg-user-dir DESKTOP` + `gio metadata::trusted=true`); Windows explicitly sets `IconLocation` and refreshes the Start Menu shortcut.
-6. **Pre-bundled GRCh37 WGS reference genome (`references/hs37.fa.gz` + `.fai` + `.gzi`):** the PC archive (~1.44 GB, well under GitHub's 2 GB limit) now includes the indexed full-genome GRCh37/hs37 reference out of the box for 100% instant offline CRAM analysis with zero chromosome downloads + companion **Part 2 archive `RustDNAauditPortable_GRCh38_Reference.zip`** (~756 MiB) with indexed NCBI **GRCh38 (`references/hs38.fa.gz` + `.fai` + `.gzi`)** — unzip both into the same folder for 100% offline GRCh37 & GRCh38 CRAM analysis.
-7. **Added PC Lite archive (`RustDNAauditPortable_PC_Linux_Windows_Lite.zip`, ~602 MiB):** includes all 12 DBs & 27 PDFs without bundled WGS reference genomes for microarray/VCF users who do not need offline CRAM.
-8. **Updated offline databases (2026-12-10):** `RustDNAauditPortable_PC_Linux_Windows.zip` now bundles the latest **NCBI ClinVar GRCh37 & GRCh38 (2026-12-09)**, **YFull YTree/MTree**, **AADR**, and a refreshed `update_manifest.json` so no immediate re-download occurs after extraction.
+> *Note: Version `v1.2` was an internal intermediate release (used to test multi-part bundled archives) and has been removed from GitHub Releases; all its fixes and improvements are consolidated and superseded in `v1.3`.*
 
----
+#### Problems Fixed from v1.1
+1. **Severe hang at `20% — Checking CRAM chr1 baseline depth (20 kb window)...`:** when no local full-genome reference FASTA (`hs37.fa.gz` / `hs38.fa.gz`) existed (typical on Android and fresh PC installs), `v1.1` downloaded uncompressed `chr1` (249 MB) from EBI ENA RefGet over a single stream. At ~35–70 KB/s this stalled for **1–2 hours per chromosome** with no download indicator in the UI.
+2. **Cross-build local FASTA fallback (`GRCh37` vs `GRCh38`):** when only one reference build existed locally, opening a CRAM aligned to the other build could fall back to the incompatible local FASTA instead of downloading the matching build.
+3. **Outdated bundled databases in the PC archive:** external **NCBI ClinVar (GRCh37 & GRCh38)** published updates on **2026-12-09**, causing fresh `v1.1` PC installs to trigger immediate database downloads on first launch.
+4. **Desktop & application-menu shortcuts missing icon on some Linux/Windows setups:** on Linux, desktop/menu launchers could fail to refresh the cached icon or omit the Desktop shortcut; on Windows, the Start Menu shortcut did not always bind an explicit icon location.
 
-### Русский — Какие проблемы были в v1.1 и что изменено в v1.2
-
-#### Проблемы в прошлой версии (v1.1)
-1. **Долгое зависание на `20% — Checking CRAM chr1 baseline depth (20 kb window)...`:** если рядом с программой не было локального референс-генома (`hs37.fa.gz` / `hs38.fa.gz` — стандартная ситуация на Android и при чистой установке на ПК), v1.1 скачивала несжатую `chr1` (249 MB) с сервера EBI ENA RefGet в 1 поток. При скорости ~35–70 KB/s загрузка одной только `chr1` растягивалась на **1–2 часа**, а прогресс-бар в интерфейсе оставался застывшим на `20%`.
-2. **Ошибочный выбор локального референса при несовпадении сборки:** если на диске лежал только `hs37.fa.gz`, а пользователь открывал `GRCh38` CRAM (или наоборот), поиск мог подставить несовместимую сборку.
-3. **Устаревшие базы в PC-архиве:** **9 декабря 2026** вышли свежие обновления **NCBI ClinVar (GRCh37 и GRCh38)**, из-за чего после скачивания архива v1.1 программа начинала заново докачивать базы при старте.
-
-#### Что изменилось в новой версии (v1.2)
-1. **Ускорение автозагрузки референсов для CRAM в 100–200 раз:** загрузка хромосом переведена на быстрые сжатые зеркала **UCSC `.fa.gz` (3–5 MB/s) → Ensembl `.fa.gz`** со строгой потоковой проверкой точного **MD5 (`@SQ M5`)** и длины в `O(1)` памяти, включая автоматическое PAR1/PAR2-маскирование `chrY` для GRCh38 (`chr1` теперь кэшируется за **~17–25 секунд** вместо 1–2 часов).
-2. **8-поточный HTTP Range-загрузчик EBI RefGet (резерв):** для нестандартных сборок/контигов резервная загрузка с EBI работает в 8 параллельных потоков (~8× быстрее).
-3. **Живой прогресс-бар загрузки референса в UI:** интерфейс в реальном времени показывает хромосому, зеркало, скачанные мегабайты и скорость (`MB/s`).
-4. **Строгое разделение GRCh37 и GRCh38:** локальный поиск FASTA больше никогда не подменяет одну сборку другой.
-5. **Исправлены ярлыки с иконкой на Linux и Windows:** на Linux иконка `rustdnaaudit.png` автоматически обновляется (`gtk-update-icon-cache`), в `.desktop` прописывается абсолютный путь `Icon=...` и права `0755`, создаются и обновляются оба ярлыка — в меню приложений и на Рабочем столе (`xdg-user-dir DESKTOP` + `gio metadata::trusted=true`); на Windows явно задаётся `IconLocation` и обновляется ярлык в меню «Пуск».
-6. **Встроенный референс-геном GRCh37 (`references/hs37.fa.gz` + `.fai` + `.gzi`):** в PC-архив (~1.44 ГБ, с запасом в лимите GitHub 2 ГБ) сразу упакован проиндексированный полногеномный референс GRCh37/hs37 — анализ GRCh37 CRAM работает 100 % офлайн сразу без скачивания хромосом + добавлен **второй архив `RustDNAauditPortable_GRCh38_Reference.zip`** (~756 MiB) с проиндексированным эталонным **GRCh38 (`references/hs38.fa.gz` + `.fai` + `.gzi`)** — распакуйте оба архива в одну папку для 100 % офлайн-анализа и GRCh37, и GRCh38 CRAM.
-7. **Добавлена облегчённая PC-версия (`RustDNAauditPortable_PC_Linux_Windows_Lite.zip`, ~602 MiB):** содержит оба бинарника, все 12 свежих БД и 27 PDF без тяжёлых полногеномных референсов — для тех, кому не нужен офлайн-анализ CRAM.
-8. **Актуальные базы данных в PC-архиве (на 10–11 декабря 2026):** включены свежие **NCBI ClinVar GRCh37 и GRCh38 (от 9 декабря 2026)**, актуальные **YFull YTree/MTree**, **AADR** и обновлённый `update_manifest.json` — после распаковки повторная загрузка баз не требуется.
+#### What's New in v1.3
+1. **Permanent shared WGS reference release ([`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references)):** immutable pre-indexed BGZF reference genomes **`hs37.fa.gz`** (GRCh37, ~842 MiB) and **`hs38.fa.gz`** (GRCh38, ~755 MiB) with `.fai` and `.gzi` indexes are hosted **once for all future program releases**, keeping every program release fast and compact.
+2. **Automatic one-time WGS reference download with live `%` progress (Linux, Windows & Android):**
+   - **Ordinary microarray files (`CSV`, `TXT`, `TSV`) and `VCF` require NO reference download** — they run 100% offline immediately.
+   - On the **first** whole-genome **`CRAM` / `BAM`** analysis, the app automatically downloads the required `.fa.gz` (+ `.fai` + `.gzi`) once from this repository with **live `%`, downloaded MB / total MB, and speed (`MB/s`)** displayed in the UI, then caches it permanently for offline reuse.
+3. **Automatic multi-tier external fallback + MD5 verification:** if this repository is unreachable or closed, or if a CRAM uses non-standard contigs, the engine seamlessly falls back to fast gzipped **UCSC `.fa.gz` → Ensembl `.fa.gz` → 8-way parallel HTTP Range EBI RefGet**, with strict streaming `O(1)`-RAM **`@SQ M5` MD5 & length verification** and automatic PAR1/PAR2 masking for `GRCh38 chrY`.
+4. **Strict `GRCh37` vs `GRCh38` local FASTA separation:** eliminated cross-build substitution in `find_reference_fasta`.
+5. **Fixed Linux & Windows shortcuts with icons:** Linux refreshes `rustdnaaudit.png` (`gtk-update-icon-cache`), writes an absolute `Icon=` path with `0755` permissions, and creates/updates both the application-menu entry and Desktop launcher (`xdg-user-dir DESKTOP` + `gio metadata::trusted=true`); Windows explicitly sets `IconLocation` on the Start Menu shortcut.
+6. **Compact unified PC archive (~605 MiB) + optional manual offline pre-install:** `RustDNAauditPortable_PC_Linux_Windows.zip` bundles both Linux & Windows binaries, `samtools`, all 12 updated databases, and all 27 PDF User Guides. Users who want full offline WGS files ready immediately on Linux/Windows can download the 3 files per build from [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) directly into `RustDNAauditPortable/references/`.
+7. **Fresh offline databases (2026-12-10):** bundles latest **NCBI ClinVar GRCh37 & GRCh38 (2026-12-09)**, **YFull YTree/MTree**, **AADR**, and refreshed `update_manifest.json` so no immediate re-download happens after extraction.
 
 ---
 
-### Español — Problemas en v1.1 y cambios en v1.2
-
-#### Problemas de la versión anterior (v1.1)
-1. **Bloqueo prolongado en `20% — Checking CRAM chr1 baseline depth`:** sin un FASTA local (`hs37.fa.gz` / `hs38.fa.gz`), v1.1 descargaba `chr1` sin comprimir (249 MB) desde EBI RefGet en un solo flujo (~35–70 KB/s, 1–2 horas) sin mostrar progreso de descarga en la interfaz.
-2. **Sustitución cruzada de ensamblaje local GRCh37/GRCh38:** si solo existía un ensamblaje local, podía seleccionarse para un CRAM del otro ensamblaje.
-3. **Bases de datos desactualizadas en el ZIP de PC:** NCBI ClinVar (GRCh37/GRCh38) se actualizó el **2026-12-09**, provocando descargas tras instalar v1.1.
-
-#### Novedades en v1.2
-1. **Caché de referencias CRAM 100–200× más rápido:** espejos comprimidos **UCSC `.fa.gz` (3–5 MB/s) → Ensembl `.fa.gz`** con verificación **MD5 (`@SQ M5`)** en tiempo real y soporte PAR para `chrY` (`chr1` en **~17–25 segundos**).
-2. **Respaldo EBI RefGet en 8 flujos HTTP Range paralelos** para ensamblajes no estándar.
-3. **Progreso de descarga de referencia en vivo en la interfaz** (cromosoma, espejo, MB y `MB/s`).
-4. **Separación estricta de FASTA locales GRCh37 y GRCh38.**
-5. **Bases de datos actualizadas (2026-12-10):** ClinVar GRCh37/GRCh38 (2026-12-09), YFull YTree/MTree, AADR y `update_manifest.json` incluidos en el ZIP.
+### v1.2 (2026-12-10 — Intermediate Release, Removed)
+- Internal intermediate release used to test multi-part reference archive packaging; removed from GitHub Releases and fully superseded by **`v1.3`** and the permanent **`references`** release.
 
 ---
 
-### 简体中文 — v1.1 存在的问题与 v1.2 更新内容
-
-#### v1.1 存在的问题
-1. **CRAM 分析长时间卡在 `20% — Checking CRAM chr1 baseline depth`：** 本地缺少完整 FASTA 参考基因组时，v1.1 从 EBI RefGet 单线程下载未压缩的 `chr1`（249 MB），35–70 KB/s 下需 **1–2 小时**且界面无下载进度显示。
-2. **GRCh37 / GRCh38 本地参考基因组误回退：** 仅存在单一版本时可能误用于另一版本 CRAM。
-3. **PC 压缩包数据库更新滞后：** NCBI ClinVar（GRCh37/GRCh38）于 **2026-12-09** 更新，导致安装后立即触发重新下载。
-
-#### v1.2 改进内容
-1. **CRAM 参考染色体自动缓存提速 100–200 倍：** 改用高速压缩镜像 **UCSC `.fa.gz`（3–5 MB/s）→ Ensembl `.fa.gz`**，流式精确校验 **MD5 (`@SQ M5`)** 与长度，支持 GRCh37/GRCh38 的 PAR 掩码 `chrY`（`chr1` 仅需 **~17–25 秒**）。
-2. **EBI RefGet 8 线程并行 HTTP Range 回退**（用于非标准基因组）。
-3. **界面实时显示参考染色体下载进度**（染色体、镜像、已下载 MB 与 `MB/s`）。
-4. **严格区分 GRCh37 与 GRCh38 本地 FASTA。**
-5. **同步最新离线数据库（2026-12-10）：** PC 压缩包内置最新 ClinVar GRCh37/GRCh38（2026-12-09）、YFull、AADR 及 `update_manifest.json`，解压即用。
-
----
-
-## v1.1 (2026-12-07)
-
+### v1.1 (2026-12-07 — Initial Public Release)
 - Bundled cross-platform HTSlib (`samtools` / `samtools.exe` / Android `libsamtools.so`) + offline embedded rCRS mitochondrial reference.
-- Complete 12-system ISBT Extended Blood Group decoding (including ABO 5 exon 7 B-markers + `c.261delG`, 4-step RHD, Kell `K/k`, `Kp`, `Js`, RhCE, Kidd, Duffy/Fy-null, MNS, Lutheran, Diego, Colton, Dombrock, Secretor/Lewis).
-- Direct parallel per-chromosome ClinVar P/LP & Oncology screening on WGS CRAM-only (~4.6M records) and Hybrid superset merge.
+- Complete 12-system ISBT Extended Blood Group decoding (`ABO` with 5 exon 7 B-markers + `c.261delG`, 4-step WGS `RHD`, **Kell factor `K/k`, `Kp`, `Js`**, `RhCE`, `Kidd`, `Duffy`/`Fy-null`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `Secretor FUT2`, `Lewis FUT3`).
+- Direct parallel per-chromosome **ClinVar P/LP & Oncology screening** on WGS CRAM-only (~4.6M records) and Hybrid superset merge, plus `Q>=13` quality filtering and `OK_LOW_DP_DROPOUT` distinction.
 - `chrX` (483-SNP 1000 Genomes Phase 3 AIMs) & Sex-Chromosome × Autosomal F1 cross-analysis; mtDNA private coding mutations & novel YFull MTree subclade candidates.
-- 27 UI languages, 27 versionless PDF User Guides, 4-language README (EN / ES / RU / 简体中文), and universal Ed25519-verified support hub.
+- 27 UI languages, 27 versionless PDF User Guides, 4-language README, and Ed25519-verified offline databases & support hub.
+
+---
+
+<a id="español"></a>
+
+## Español
+
+### v1.3 (2026-12-11) — Alojamiento permanente de referencias WGS, motor CRAM rápido, corrección de accesos directos y bases actualizadas
+
+> *Nota: La versión `v1.2` fue una versión intermedia interna (empleada para probar archivos divididos) y ha sido eliminada de GitHub Releases; todas sus correcciones y mejoras se consolidaron y superaron en `v1.3`.*
+
+#### Problemas corregidos respecto a v1.1
+1. **Bloqueo grave en `20% — Checking CRAM chr1 baseline depth (20 kb window)...`:** cuando no había un genoma de referencia FASTA local (`hs37.fa.gz` / `hs38.fa.gz`, habitual en Android y nuevas instalaciones de PC), `v1.1` descargaba `chr1` sin comprimir (249 MB) desde EBI ENA RefGet en un solo flujo. A ~35–70 KB/s tardaba **1–2 horas por cromosoma** sin indicador de progreso de descarga.
+2. **Sustitución errónea entre ensamblajes `GRCh37` y `GRCh38`:** si solo existía un ensamblaje local, un archivo CRAM del otro ensamblaje podía usar el FASTA incompatible en lugar de descargar el correcto.
+3. **Bases de datos desactualizadas en el archivo de PC:** **NCBI ClinVar (GRCh37 y GRCh38)** publicó actualizaciones el **2026-12-09**, provocando descargas inmediatas tras extraer `v1.1`.
+4. **Accesos directos sin icono en algunos sistemas Linux/Windows:** en Linux la caché de iconos no siempre se actualizaba ni se creaba el lanzador en el Escritorio; en Windows el acceso directo del menú Inicio no siempre fijaba `IconLocation`.
+
+#### Novedades en v1.3
+1. **Alojamiento permanente y compartido de referencias WGS ([`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references)):** los genomas BGZF preindexados e inmutables **`hs37.fa.gz`** (GRCh37, ~842 MiB) y **`hs38.fa.gz`** (GRCh38, ~755 MiB) con índices `.fai` y `.gzi` se alojan **una sola vez para todas las versiones futuras**.
+2. **Descarga automática única con porcentaje `%` en vivo para WGS (Linux, Windows y Android):**
+   - **Los archivos de chips microarrays (`CSV`, `TXT`, `TSV`) y `VCF` NO requieren descarga de referencias** — funcionan 100 % sin conexión de inmediato.
+   - En el **primer** análisis de un genoma completo **`CRAM` / `BAM`**, la aplicación descarga automáticamente el `.fa.gz` (+ `.fai` + `.gzi`) correspondiente una sola vez desde este repositorio mostrando **`%`, MB descargados y velocidad (`MB/s`)** en vivo, y lo guarda en caché para uso futuro sin conexión.
+3. **Respaldo automático multinivel + verificación MD5:** si este repositorio no está disponible o cerrado, o si el CRAM usa nombres no estándar, el motor cambia automáticamente a **UCSC `.fa.gz` → Ensembl `.fa.gz` → EBI RefGet en 8 flujos HTTP Range paralelos**, con verificación estricta **`@SQ M5` MD5** en `O(1)` de RAM y enmascaramiento PAR1/PAR2 de `GRCh38 chrY`.
+4. **Separación estricta entre `GRCh37` y `GRCh38`** en la detección de FASTA locales.
+5. **Accesos directos con icono corregidos en Linux y Windows:** Linux actualiza `rustdnaaudit.png` (`gtk-update-icon-cache`), usa ruta absoluta `Icon=`, permisos `0755` y crea/actualiza tanto el menú de aplicaciones como el Escritorio (`xdg-user-dir DESKTOP` + `gio metadata::trusted=true`); Windows configura explícitamente `IconLocation` en el menú Inicio.
+6. **Archivo PC unificado y compacto (~605 MiB) + preinstalación manual opcional:** `RustDNAauditPortable_PC_Linux_Windows.zip` incluye binarios Linux y Windows, `samtools`, las 12 bases actualizadas y los 27 manuales PDF. Quienes deseen tener los archivos WGS sin conexión desde el principio en Linux/Windows pueden descargar los 3 archivos desde [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) y colocarlos en `RustDNAauditPortable/references/`.
+7. **Bases de datos sin conexión actualizadas (2026-12-10):** incluye **NCBI ClinVar GRCh37 y GRCh38 (2026-12-09)**, **YFull YTree/MTree**, **AADR** y `update_manifest.json` actualizado.
+
+---
+
+### v1.2 (2026-12-10 — Versión intermedia, eliminada)
+- Versión intermedia interna utilizada para probar paquetes divididos de referencias; eliminada de GitHub Releases y sustituida por completo por **`v1.3`** y el lanzamiento permanente **`references`**.
+
+---
+
+### v1.1 (2026-12-07 — Lanzamiento público inicial)
+- Motor HTSlib multiplataforma integrado (`samtools` / `samtools.exe` / Android `libsamtools.so`) + referencia mitocondrial rCRS sin conexión.
+- Decodificación completa de los 12 sistemas de grupos sanguíneos ISBT (`ABO`, `RHD` en 4 pasos, **factor Kell `K/k`, `Kp`, `Js`**, `RhCE`, `Kidd`, `Duffy`/`Fy-null`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `Secretor FUT2`, `Lewis FUT3`).
+- Cribado directo paralelo por cromosoma de **ClinVar P/LP y oncología** en CRAM puro (~4,6 M registros) y modo híbrido, filtro `Q>=13` y distinción `OK_LOW_DP_DROPOUT`.
+- Auditoría de `chrX` (483 AIMs de 1000 Genomes Phase 3), análisis cruzado cromosomas sexuales × autosomas (F1), mutaciones privadas de mtDNA y candidatos a nuevas subramas YFull MTree.
+- 27 idiomas de interfaz, 27 manuales PDF sin número de versión, README en 4 idiomas y bases de datos verificadas con Ed25519.
+
+---
+
+<a id="русский"></a>
+
+## Русский
+
+### v1.3 (2026-12-11) — Постоянное хранилище WGS-референсов, быстрый движок CRAM, исправление ярлыков и свежие базы
+
+> *Примечание: Версия `v1.2` была внутренним промежуточным релизом (эксперимент с разбиением тяжёлых архивов) и полностью удалена из GitHub Releases; все её исправления и улучшения объединены и доведены до совершенства в `v1.3`.*
+
+#### Какие проблемы были в v1.1 и исправлены в v1.3
+1. **Долгое зависание на `20% — Checking CRAM chr1 baseline depth (20 kb window)...`:** если рядом с программой не было локального полногеномного референса (`hs37.fa.gz` / `hs38.fa.gz` — стандартная ситуация на Android и при чистой установке на ПК), `v1.1` скачивала несжатую `chr1` (249 МБ) с EBI ENA RefGet в 1 поток. При скорости ~35–70 КБ/с загрузка одной хромосомы растягивалась на **1–2 часа**, а прогресс-бар в интерфейсе стоял на `20%`.
+2. **Ошибочный выбор локального референса при несовпадении сборки (`GRCh37` / `GRCh38`):** если локально присутствовала только одна сборка, при открытии CRAM другой сборки поиск мог подставить несовместимый FASTA.
+3. **Устаревшие базы в PC-архиве:** **9 декабря 2026** вышли свежие обновления **NCBI ClinVar (GRCh37 и GRCh38)**, поэтому после распаковки `v1.1` программа сразу начинала заново докачивать базы.
+4. **Проблемы с ярлыком и иконкой на Linux и Windows:** на Linux в ряде окружений переставал создаваться ярлык на Рабочем столе или не обновлялась кэшированная иконка в меню приложений; на Windows не всегда явно привязывался путь к иконке в меню «Пуск».
+
+#### Что нового в v1.3
+1. **Постоянное хранилище WGS-референсов в проекте ([`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references)):** неизменяемые проиндексированные BGZF-файлы **`hs37.fa.gz`** (GRCh37, ~842 MiB) и **`hs38.fa.gz`** (GRCh38, ~755 MiB) вместе с индексами `.fai` и `.gzi` выложены **один раз для всех будущих релизов**, не утяжеляя архивы программы.
+2. **Автоматическая одноразовая загрузка референса с живым `%` для полного генома (Linux, Windows и Android):**
+   - **Для обычных файлов микрочипов (`CSV`, `TXT`, `TSV`) и `VCF` загрузка референсов НЕ требуется** — анализ работает 100 % офлайн сразу.
+   - При **первом** анализе полногеномного **`CRAM` / `BAM`** программа автоматически один раз скачивает нужный `.fa.gz` (+ `.fai` + `.gzi`) с нашего проекта с отображением **живого `%`, мегабайт и скорости (`MB/s`)** в интерфейсе, после чего сохраняет локально и больше не скачивает.
+3. **Автоматический многоуровневый резерв + проверка MD5:** если файл недоступен в проекте (или репозиторий закрыт) либо в CRAM нестандартные контиги, программа автоматически переключается на быстрые сжатые зеркала **UCSC `.fa.gz` → Ensembl `.fa.gz` → 8-поточный HTTP Range EBI RefGet** с потоковой проверкой **`@SQ M5` MD5** и длины в `O(1)` памяти и автоматическим PAR1/PAR2-маскированием `GRCh38 chrY`.
+4. **Строгое разделение `GRCh37` и `GRCh38`:** исключена подмена одной локальной сборки другой.
+5. **Исправлены ярлыки с иконкой на Linux и Windows:** на Linux обновляется `rustdnaaudit.png` (`gtk-update-icon-cache`), прописывается абсолютный `Icon=...`, права `0755`, создаются и обновляются оба ярлыка — в меню приложений и на Рабочем столе (`xdg-user-dir DESKTOP` + `gio metadata::trusted=true`); на Windows явно задаётся `IconLocation` для ярлыка в меню «Пуск».
+6. **Компактный единый PC-архив (~605 MiB) + ручная офлайн-установка по желанию:** `RustDNAauditPortable_PC_Linux_Windows.zip` содержит Linux- и Windows-бинарники, `samtools`, все 12 свежих БД и 27 PDF. Пользователи Linux/Windows, желающие иметь полногеномные референсы локально сразу, могут скачать 3 файла нужной сборки со страницы [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) и положить их в папку `RustDNAauditPortable/references/`.
+7. **Актуальные базы данных (на 10 декабря 2026):** в PC-архив включены свежие **NCBI ClinVar GRCh37 и GRCh38 (от 9 декабря 2026)**, **YFull YTree/MTree**, **AADR** и обновлённый `update_manifest.json` — после распаковки повторная докачка не требуется.
+
+---
+
+### v1.2 (2026-12-10 — промежуточный релиз, удалён)
+- Внутренний промежуточный релиз (тестирование разбиения архивов с референсами); полностью удалён из GitHub Releases и заменён финальной архитектурой **`v1.3`** + постоянный релиз **`references`**.
+
+---
+
+### v1.1 (2026-12-07 — первый публичный релиз)
+- Встроенный кроссплатформенный HTSlib (`samtools` / `samtools.exe` / Android `libsamtools.so`) + офлайн-референс митохондриальной ДНК rCRS.
+- Полная расшифровка всех 12 систем групп крови ISBT (`ABO` с 5 B-маркерами экзона 7 и `c.261delG`, 4-шаговый WGS `RHD`, **фактор Келл `K/k`, `Kp`, `Js`**, `RhCE`, `Kidd`, `Duffy`/`Fy-null`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `Secretor FUT2`, `Lewis FUT3`).
+- Прямое многопоточное сканирование **ClinVar P/LP и онкологии** по чистому WGS CRAM (~4,6 млн записей) и гибридное объединение с CSV, фильтр качества `Q>=13` и различение `OK_LOW_DP_DROPOUT`.
+- Аудит X-хромосомы (`chrX`, 483 AIMs 1000 Genomes Phase 3) и кросс-анализ половых × аутосомных хромосом (F1); частные кодирующие мутации мтДНК и кандидаты новых субкладов YFull MTree.
+- 27 языков интерфейса, 27 PDF-руководств без номера версии, README на 4 языках и 12 баз данных с криптографической проверкой Ed25519.
+
+---
+
+<a id="简体中文"></a>
+
+## 简体中文
+
+### v1.3 (2026-12-11) — 项目永久参考基因组托管、极速 CRAM 引擎、快捷方式图标修复与最新数据库
+
+> *说明：`v1.2` 为内部过渡版本（用于测试多卷压缩包方案），已从 GitHub Releases 中移除；其全部修复与改进均已整合并升级至 `v1.3`。*
+
+#### 修复的 v1.1 问题
+1. **严重卡死在 `20% — Checking CRAM chr1 baseline depth (20 kb window)...`：** 当本地缺少完整参考基因组（`hs37.fa.gz` / `hs38.fa.gz`，Android 与新装电脑常见情况）时，`v1.1` 通过单线程从 EBI ENA RefGet 下载未压缩的 `chr1`（249 MB），在 35–70 KB/s 速度下每条染色体需 **1–2 小时**且界面无下载进度反馈。
+2. **`GRCh37` 与 `GRCh38` 本地参考基因组误回退：** 本地仅存单一版本时，打开另一版本 CRAM 可能误选不兼容的本地 FASTA。
+3. **PC 压缩包内置数据库滞后：** **NCBI ClinVar（GRCh37 与 GRCh38）** 已于 **2026-12-09** 更新，导致解压 `v1.1` 后首次启动即触发数据库重新下载。
+4. **部分 Linux / Windows 环境下快捷方式图标异常：** Linux 桌面快捷方式缺失或图标缓存未刷新；Windows 开始菜单快捷方式未显式指定图标路径。
+
+#### v1.3 新增功能与改进
+1. **项目永久共享全基因组参考托管（[`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references)）：** 不可变的预索引 BGZF 参考基因组 **`hs37.fa.gz`**（GRCh37，约 842 MiB）和 **`hs38.fa.gz`**（GRCh38，约 755 MiB）及 `.fai` / `.gzi` 索引一次性托管，供所有后续程序版本共享。
+2. **全基因组 CRAM/BAM 首次自动下载并实时显示 `%` 进度（Linux、Windows、Android）：**
+   - **普通基因芯片文件（`CSV`、`TXT`、`TSV`）与 `VCF` 无需下载任何参考基因组**，解压即可 100% 离线分析。
+   - **首次**分析全基因组 **`CRAM` / `BAM`** 时，程序自动从本项目一次性下载所需 `.fa.gz`（含 `.fai` + `.gzi`），界面实时显示 **进度 `%`、已下载 MB 与速度（`MB/s`）**，下载后永久本地离线缓存。
+3. **多级自动回退 + 流式 MD5 校验：** 若本项目不可达或关闭，或遇到非标准染色体命名，自动无缝回退至高速压缩镜像 **UCSC `.fa.gz` → Ensembl `.fa.gz` → 8 线程并行 HTTP Range EBI RefGet**，全程 `O(1)` 内存校验 **`@SQ M5` MD5** 与长度，并支持 `GRCh38 chrY` PAR1/PAR2 掩码。
+4. **严格隔离 `GRCh37` 与 `GRCh38` 本地 FASTA**，杜绝跨版本误用。
+5. **修复 Linux 与 Windows 带图标的快捷方式：** Linux 自动刷新 `rustdnaaudit.png`（`gtk-update-icon-cache`）、写入绝对 `Icon=` 路径与 `0755` 权限，并同步创建/更新应用菜单与桌面快捷方式（`xdg-user-dir DESKTOP` + `gio metadata::trusted=true`）；Windows 显式设置开始菜单快捷方式的 `IconLocation`。
+6. **轻量化统一 PC 压缩包（约 605 MiB）+ 可选手动离线预置：** `RustDNAauditPortable_PC_Linux_Windows.zip` 包含 Linux/Windows 双平台程序、`samtools`、12 个最新数据库和 27 份 PDF 手册。希望提前就绪全部离线文件的 Linux/Windows 用户可前往 [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) 下载对应 3 个文件放入 `RustDNAauditPortable/references/`。
+7. **同步最新离线数据库（2026-12-10）：** 内置最新 **NCBI ClinVar GRCh37/GRCh38（2026-12-09）**、**YFull YTree/MTree**、**AADR** 及更新后的 `update_manifest.json`，解压即用无需重复下载。
+
+---
+
+### v1.2 (2026-12-10 — 过渡版本，已移除)
+- 内部过渡版本（用于测试分卷参考基因组打包方案）；已从 GitHub Releases 删除，由 **`v1.3`** 与永久 **`references`** 发布页全面替代。
+
+---
+
+### v1.1 (2026-12-07 — 首个公开发布版本)
+- 内置跨平台 HTSlib（`samtools` / `samtools.exe` / Android `libsamtools.so`）与离线嵌入式 rCRS 线粒体参考序列。
+- 完整 12 大 ISBT 血型系统解码（`ABO` 含第 7 外显子 5 个 B 位点与 `c.261delG`、4 步法 WGS `RHD`、**Kell 因子 `K/k`、`Kp`、`Js`**、`RhCE`、`Kidd`、`Duffy`/`Fy-null`、`MNS`、`Lutheran`、`Diego`、`Colton`、`Dombrock`、`Secretor FUT2`、`Lewis FUT3`）。
+- 纯 WGS CRAM 按染色体并行直扫 **ClinVar P/LP 与肿瘤基因**（约 460 万条记录）及混合模式并集融合，支持 `Q>=13` 过滤与 `OK_LOW_DP_DROPOUT` 识别。
+- `chrX`（1000 Genomes Phase 3 共 483 个 AIM 位点）与性染色体 × 常染色体 F1 交叉分析；mtDNA 私有编码突变与 YFull MTree 新支系候选识别。
+- 27 种界面语言、27 份无版本号 PDF 使用指南、4 语言 README 与 Ed25519 签名校验离线数据库。
