@@ -17,7 +17,7 @@
 
 ### v1.3 (2026-12-11) — Permanent WGS Reference Hosting, Fast CRAM Engine, Shortcut Fixes & Updated Databases
 
-> *Note: Version `v1.2` was an internal intermediate release (used to test multi-part bundled archives) and has been removed from GitHub Releases; all its fixes and improvements are consolidated and superseded in `v1.3`.*
+> *Note: Both earlier releases `v1.1` and `v1.2` have been **removed** from GitHub Releases and fully superseded by `v1.3` (`v1.1` due to the 1–2h CRAM `chr1` EBI RefGet hang, `GRCh37`/`GRCh38` local fallback bug, shortcut icon issues, and outdated ClinVar DBs; `v1.2` as an internal multi-part packaging experiment).*
 
 #### Problems Fixed from v1.1
 1. **Severe hang at `20% — Checking CRAM chr1 baseline depth (20 kb window)...`:** when no local full-genome reference FASTA (`hs37.fa.gz` / `hs38.fa.gz`) existed (typical on Android and fresh PC installs), `v1.1` downloaded uncompressed `chr1` (249 MB) from EBI ENA RefGet over a single stream. At ~35–70 KB/s this stalled for **1–2 hours per chromosome** with no download indicator in the UI.
@@ -48,12 +48,9 @@
 
 ---
 
-### v1.1 (2026-12-07 — Initial Public Release)
-- Bundled cross-platform HTSlib (`samtools` / `samtools.exe` / Android `libsamtools.so`) + offline embedded rCRS mitochondrial reference.
-- Complete 12-system ISBT Extended Blood Group decoding (`ABO` with 5 exon 7 B-markers + `c.261delG`, 4-step WGS `RHD`, **Kell factor `K/k`, `Kp`, `Js`**, `RhCE`, `Kidd`, `Duffy`/`Fy-null`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `Secretor FUT2`, `Lewis FUT3`).
-- Direct parallel per-chromosome **ClinVar P/LP & Oncology screening** on WGS CRAM-only (~4.6M records) and Hybrid superset merge, plus `Q>=13` quality filtering and `OK_LOW_DP_DROPOUT` distinction.
-- `chrX` (483-SNP 1000 Genomes Phase 3 AIMs) & Sex-Chromosome × Autosomal F1 cross-analysis; mtDNA private coding mutations & novel YFull MTree subclade candidates.
-- 27 UI languages, 27 versionless PDF User Guides, 4-language README, and Ed25519-verified offline databases & support hub.
+### v1.1 (2026-12-07 — Initial Public Release, Removed)
+- **Removed from GitHub Releases** and replaced by **`v1.3`** because `v1.1` suffered from a 1–2 hour stall at `20%` during single-stream EBI RefGet `chr1` downloads without progress UI, cross-build `GRCh37`/`GRCh38` local FASTA substitution, Linux/Windows shortcut icon issues, outdated bundled ClinVar databases, and lacked in-app WGS pre-download, run-specific pre-flight consent, offline structural integrity checks, and HTTP `206` resume.
+- Original `v1.1` baseline features (all preserved and upgraded in `v1.3`): bundled HTSlib (`samtools` / `samtools.exe` / Android `libsamtools.so`), offline rCRS, 12-system ISBT blood groups, direct CRAM ClinVar screening, `chrX` AIMs & F1 cross-analysis, 27 UI languages & PDF guides.
 
 ---
 
@@ -63,7 +60,7 @@
 
 ### v1.3 (2026-12-11) — Alojamiento permanente de referencias WGS, motor CRAM rápido, corrección de accesos directos y bases actualizadas
 
-> *Nota: La versión `v1.2` fue una versión intermedia interna (empleada para probar archivos divididos) y ha sido eliminada de GitHub Releases; todas sus correcciones y mejoras se consolidaron y superaron en `v1.3`.*
+> *Nota: Tanto `v1.1` como `v1.2` han sido **eliminadas** de GitHub Releases y sustituidas por completo por `v1.3` (`v1.1` debido al bloqueo de 1–2 h en `chr1` vía EBI RefGet, sustitución errónea `GRCh37`/`GRCh38`, problemas de iconos en accesos directos y bases ClinVar obsoletas; `v1.2` por ser un experimento interno de archivos divididos).*
 
 #### Problemas corregidos respecto a v1.1
 1. **Bloqueo grave en `20% — Checking CRAM chr1 baseline depth (20 kb window)...`:** cuando no había un genoma de referencia FASTA local (`hs37.fa.gz` / `hs38.fa.gz`, habitual en Android y nuevas instalaciones de PC), `v1.1` descargaba `chr1` sin comprimir (249 MB) desde EBI ENA RefGet en un solo flujo. A ~35–70 KB/s tardaba **1–2 horas por cromosoma** sin indicador de progreso de descarga.
@@ -94,12 +91,9 @@
 
 ---
 
-### v1.1 (2026-12-07 — Lanzamiento público inicial)
-- Motor HTSlib multiplataforma integrado (`samtools` / `samtools.exe` / Android `libsamtools.so`) + referencia mitocondrial rCRS sin conexión.
-- Decodificación completa de los 12 sistemas de grupos sanguíneos ISBT (`ABO`, `RHD` en 4 pasos, **factor Kell `K/k`, `Kp`, `Js`**, `RhCE`, `Kidd`, `Duffy`/`Fy-null`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `Secretor FUT2`, `Lewis FUT3`).
-- Cribado directo paralelo por cromosoma de **ClinVar P/LP y oncología** en CRAM puro (~4,6 M registros) y modo híbrido, filtro `Q>=13` y distinción `OK_LOW_DP_DROPOUT`.
-- Auditoría de `chrX` (483 AIMs de 1000 Genomes Phase 3), análisis cruzado cromosomas sexuales × autosomas (F1), mutaciones privadas de mtDNA y candidatos a nuevas subramas YFull MTree.
-- 27 idiomas de interfaz, 27 manuales PDF sin número de versión, README en 4 idiomas y bases de datos verificadas con Ed25519.
+### v1.1 (2026-12-07 — Lanzamiento público inicial, eliminado)
+- **Eliminado de GitHub Releases** y sustituido por **`v1.3`** debido al bloqueo de 1–2 horas en `20%` al descargar `chr1` en un solo flujo desde EBI RefGet sin indicador de progreso, la sustitución errónea entre `GRCh37` y `GRCh38`, los problemas de accesos directos/iconos, las bases ClinVar obsoletas y la ausencia de descarga previa WGS, comprobación previa por ejecución, validación de integridad sin conexión y reanudación HTTP `206`.
+- Todas las capacidades base de `v1.1` (motor HTSlib, 12 sistemas ISBT, cribado ClinVar directo en CRAM, auditoría `chrX` / F1, 27 idiomas y guías PDF) se conservan y amplían en `v1.3`.
 
 ---
 
@@ -109,7 +103,7 @@
 
 ### v1.3 (2026-12-11) — Постоянное хранилище WGS-референсов, быстрый движок CRAM, исправление ярлыков и свежие базы
 
-> *Примечание: Версия `v1.2` была внутренним промежуточным релизом (эксперимент с разбиением тяжёлых архивов) и полностью удалена из GitHub Releases; все её исправления и улучшения объединены и доведены до совершенства в `v1.3`.*
+> *Примечание: Оба предыдущих релиза — `v1.1` и `v1.2` — **полностью удалены** из GitHub Releases и заменены на `v1.3` (`v1.1` — из-за зависания на 1–2 часа на `chr1` при однопоточной загрузке EBI RefGet, подмены `GRCh37`/`GRCh38`, проблем с ярлыками/иконками и устаревших баз ClinVar; `v1.2` — как внутренний промежуточный эксперимент с разбиением тяжёлых архивов).*
 
 #### Какие проблемы были в v1.1 и исправлены в v1.3
 1. **Долгое зависание на `20% — Checking CRAM chr1 baseline depth (20 kb window)...`:** если рядом с программой не было локального полногеномного референса (`hs37.fa.gz` / `hs38.fa.gz` — стандартная ситуация на Android и при чистой установке на ПК), `v1.1` скачивала несжатую `chr1` (249 МБ) с EBI ENA RefGet в 1 поток. При скорости ~35–70 КБ/с загрузка одной хромосомы растягивалась на **1–2 часа**, а прогресс-бар в интерфейсе стоял на `20%`.
@@ -140,12 +134,9 @@
 
 ---
 
-### v1.1 (2026-12-07 — первый публичный релиз)
-- Встроенный кроссплатформенный HTSlib (`samtools` / `samtools.exe` / Android `libsamtools.so`) + офлайн-референс митохондриальной ДНК rCRS.
-- Полная расшифровка всех 12 систем групп крови ISBT (`ABO` с 5 B-маркерами экзона 7 и `c.261delG`, 4-шаговый WGS `RHD`, **фактор Келл `K/k`, `Kp`, `Js`**, `RhCE`, `Kidd`, `Duffy`/`Fy-null`, `MNS`, `Lutheran`, `Diego`, `Colton`, `Dombrock`, `Secretor FUT2`, `Lewis FUT3`).
-- Прямое многопоточное сканирование **ClinVar P/LP и онкологии** по чистому WGS CRAM (~4,6 млн записей) и гибридное объединение с CSV, фильтр качества `Q>=13` и различение `OK_LOW_DP_DROPOUT`.
-- Аудит X-хромосомы (`chrX`, 483 AIMs 1000 Genomes Phase 3) и кросс-анализ половых × аутосомных хромосом (F1); частные кодирующие мутации мтДНК и кандидаты новых субкладов YFull MTree.
-- 27 языков интерфейса, 27 PDF-руководств без номера версии, README на 4 языках и 12 баз данных с криптографической проверкой Ed25519.
+### v1.1 (2026-12-07 — первый публичный релиз, удалён)
+- **Удалён из GitHub Releases** и заменён на **`v1.3`** из-за критического зависания на `20%` (1–2 часа при однопоточной загрузке `chr1` с EBI RefGet без индикации прогресса), ошибочной подмены локальных референсов `GRCh37`/`GRCh38`, проблем с ярлыками и иконками на Linux/Windows, устаревших встроенных баз ClinVar и отсутствия предзагрузки WGS-референсов, адресной предполётной проверки, офлайн-контроля целостности и докачки HTTP `206`.
+- Все базовые возможности `v1.1` (встроенный HTSlib, 12 систем групп крови ISBT, прямой скрининг ClinVar по CRAM, `chrX` / кросс-анализ F1, 27 языков и PDF-руководств) полностью сохранены и расширены в `v1.3`.
 
 ---
 
@@ -155,7 +146,7 @@
 
 ### v1.3 (2026-12-11) — 项目永久参考基因组托管、极速 CRAM 引擎、快捷方式图标修复与最新数据库
 
-> *说明：`v1.2` 为内部过渡版本（用于测试多卷压缩包方案），已从 GitHub Releases 中移除；其全部修复与改进均已整合并升级至 `v1.3`。*
+> *说明：早期版本 `v1.1` 与过渡版本 `v1.2` 均已从 GitHub Releases **彻底移除** 并由 `v1.3` 全面替代（`v1.1` 因单线程 EBI RefGet 下载 `chr1` 卡死 1–2 小时、`GRCh37`/`GRCh38` 误回退、快捷方式图标问题及 ClinVar 数据库滞后而下架；`v1.2` 为内部多卷打包测试过渡版）。*
 
 #### 修复的 v1.1 问题
 1. **严重卡死在 `20% — Checking CRAM chr1 baseline depth (20 kb window)...`：** 当本地缺少完整参考基因组（`hs37.fa.gz` / `hs38.fa.gz`，Android 与新装电脑常见情况）时，`v1.1` 通过单线程从 EBI ENA RefGet 下载未压缩的 `chr1`（249 MB），在 35–70 KB/s 速度下每条染色体需 **1–2 小时**且界面无下载进度反馈。
@@ -186,9 +177,6 @@
 
 ---
 
-### v1.1 (2026-12-07 — 首个公开发布版本)
-- 内置跨平台 HTSlib（`samtools` / `samtools.exe` / Android `libsamtools.so`）与离线嵌入式 rCRS 线粒体参考序列。
-- 完整 12 大 ISBT 血型系统解码（`ABO` 含第 7 外显子 5 个 B 位点与 `c.261delG`、4 步法 WGS `RHD`、**Kell 因子 `K/k`、`Kp`、`Js`**、`RhCE`、`Kidd`、`Duffy`/`Fy-null`、`MNS`、`Lutheran`、`Diego`、`Colton`、`Dombrock`、`Secretor FUT2`、`Lewis FUT3`）。
-- 纯 WGS CRAM 按染色体并行直扫 **ClinVar P/LP 与肿瘤基因**（约 460 万条记录）及混合模式并集融合，支持 `Q>=13` 过滤与 `OK_LOW_DP_DROPOUT` 识别。
-- `chrX`（1000 Genomes Phase 3 共 483 个 AIM 位点）与性染色体 × 常染色体 F1 交叉分析；mtDNA 私有编码突变与 YFull MTree 新支系候选识别。
-- 27 种界面语言、27 份无版本号 PDF 使用指南、4 语言 README 与 Ed25519 签名校验离线数据库。
+### v1.1 (2026-12-07 — 首个公开发布版本，已移除)
+- **已从 GitHub Releases 移除** 并由 **`v1.3`** 替代：原 `v1.1` 存在单线程 EBI RefGet 下载 `chr1` 卡在 `20%` 长达 1–2 小时且无进度条、`GRCh37`/`GRCh38` 本地参考误替换、Linux/Windows 快捷方式图标异常、内置 ClinVar 数据库滞后等问题，且缺少程序内 WGS 参考预下载、精准运行前检查、离线完整性校验及 HTTP `206` 断点续传。
+- `v1.1` 的全部核心功能（内置 HTSlib、12 套 ISBT 血型、CRAM 直接 ClinVar 筛查、`chrX` / F1 交叉分析、27 种语言与 PDF 指南）均已在 `v1.3` 中完整保留并大幅升级。

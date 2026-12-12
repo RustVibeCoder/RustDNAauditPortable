@@ -17,8 +17,7 @@
   <a href="#русский"><strong>Русский</strong></a> &nbsp;|&nbsp;
   <a href="#简体中文"><strong>简体中文</strong></a> &nbsp;|&nbsp;
   <a href="#user-guides-27-languages"><strong>User Guides (27 PDFs)</strong></a> &nbsp;|&nbsp;
-  <a href="https://youtu.be/-9f8WcyxAWA"><strong>▶ Video Guide (EN, 27 subs)</strong></a> &nbsp;|&nbsp;
-  <a href="https://youtu.be/nu57Ub5y69Y"><strong>▶ Видео (RU)</strong></a> &nbsp;|&nbsp;
+  <a href="https://www.youtube.com/@RustVibeCoder"><strong>▶ YouTube Channel (Video Guides)</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/discussions"><strong>Comments &amp; Discussions</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/issues"><strong>Report a Problem</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/.github?sponsor=1"><strong>♥ Voluntary Support</strong></a> &nbsp;|&nbsp;
@@ -42,11 +41,11 @@ Your raw DNA files, name, and personal genetic results **never leave your device
   <img src="assets/webui_en.png" alt="RustDNAauditPortable Web Interface" width="880" />
 </p>
 
-> **▶ Video User Guide (English, with subtitles in all 27 languages):** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
+> **▶ Video User Guides (YouTube Channel — EN with 27 subtitle languages & RU):** [https://www.youtube.com/@RustVibeCoder](https://www.youtube.com/@RustVibeCoder)
 
 ### What's New in v1.3 ([Full Changelog](CHANGELOG.md))
 
-- **Problems fixed from `v1.1`:** resolved the 1–2 hour hang at `20% — Checking CRAM chr1 baseline depth` (caused by single-stream EBI RefGet at 35–70 KB/s with no progress indicator), fixed cross-build `GRCh37`/`GRCh38` local FASTA fallback, updated bundled **NCBI ClinVar** databases (2026-12-09) so fresh PC installs do not re-download on launch, and fixed Linux/Windows desktop & menu shortcuts with icons. *(Intermediate release `v1.2` was removed and consolidated into `v1.3`.)*
+- **Problems fixed from `v1.1` (both `v1.1` and `v1.2` removed):** resolved the 1–2 hour hang at `20% — Checking CRAM chr1 baseline depth` (caused by single-stream EBI RefGet at 35–70 KB/s with no progress indicator), fixed cross-build `GRCh37`/`GRCh38` local FASTA fallback, updated bundled **NCBI ClinVar** databases (2026-12-09) so fresh PC installs do not re-download on launch, and fixed Linux/Windows desktop & menu shortcuts with icons. *(Both earlier releases `v1.1` and `v1.2` were removed from GitHub Releases and fully superseded by `v1.3`.)*
 - **One-time project-hosted WGS references (`hs37.fa.gz` & `hs38.fa.gz`) + automatic fallback:** immutable GRCh37/GRCh38 references are hosted once for all future releases at [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references). On the **first** WGS CRAM analysis (Linux, Windows & Android), the app downloads the required reference once with **live `%` progress, MB & speed (`MB/s`)**; if this repository is unavailable/closed, it automatically falls back to **UCSC `.fa.gz` → Ensembl `.fa.gz` → 8× EBI RefGet** with streaming MD5 verification.
 - **Zero reference downloads for microarrays/VCF** — ordinary DNA chip files run 100% offline immediately.
 - **True single-file portable mode (Linux & Windows):** static `samtools` 1.21 is embedded directly inside [`RustDNAaudit_Linux`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAaudit_Linux) (~12.1 MiB) and [`RustDNAaudit_Windows.exe`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAaudit_Windows.exe) (~14.2 MiB) (plus fallback CRAM auto-download in `noodles`). You can run **just that single file inside any empty folder** — it automatically extracts `bin/samtools(.exe)`, downloads all 12 verified DBs, and fetches WGS CRAM references on demand.
@@ -170,11 +169,11 @@ RustDNAauditPortable directly supports raw DNA exports from **12 major consumer 
 
 Sus datos de ADN y su información personal **nunca salen de su dispositivo**. Los 25 módulos genealógicos y médicos (6 de Origen + 19 de Medicina y Salud) se ejecutan localmente con 12 bases de datos de referencia verificadas mediante firma criptográfica Ed25519.
 
-> **▶ Videotutorial completo (inglés, con subtítulos en español y 26 idiomas más):** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
+> **▶ Videotutoriales en YouTube (canal oficial — inglés con subtítulos en español y 26 idiomas más, y ruso):** [https://www.youtube.com/@RustVibeCoder](https://www.youtube.com/@RustVibeCoder)
 
 ### Novedades en v1.3 ([Historial completo](CHANGELOG.md))
 
-- **Problemas corregidos respecto a `v1.1`:** solucionado el bloqueo de 1–2 horas en `20% — Checking CRAM chr1 baseline depth` (causado por EBI RefGet en 1 flujo a 35–70 KB/s sin progreso), corregida la confusión local entre `GRCh37`/`GRCh38`, actualizadas las bases **NCBI ClinVar** (2026-12-09) para evitar descargas tras extraer el ZIP, y corregidos los accesos directos con icono en Linux y Windows. *(La versión intermedia `v1.2` fue eliminada y consolidada en `v1.3`.)*
+- **Problemas corregidos respecto a `v1.1` (`v1.1` y `v1.2` eliminadas):** solucionado el bloqueo de 1–2 horas en `20% — Checking CRAM chr1 baseline depth` (causado por EBI RefGet en 1 flujo a 35–70 KB/s sin progreso), corregida la confusión local entre `GRCh37`/`GRCh38`, actualizadas las bases **NCBI ClinVar** (2026-12-09) para evitar descargas tras extraer el ZIP, y corregidos los accesos directos con icono en Linux y Windows. *(Tanto `v1.1` como la versión intermedia `v1.2` fueron eliminadas de GitHub Releases y sustituidas por completo por `v1.3`.)*
 - **Referencias WGS permanentes en GitHub (`hs37.fa.gz` y `hs38.fa.gz`) + respaldo automático:** los genomas de referencia inmutables se alojan una sola vez para todas las versiones futuras en [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references). En el **primer** análisis de un archivo WGS CRAM (Linux, Windows o Android), la app descarga automáticamente el archivo grande (**~842 MiB** para GRCh37 o **~755 MiB** para GRCh38) mostrando el **porcentaje `%`, MB y velocidad (`MB/s`)** en vivo; si el repositorio no está disponible o se cierra, cambia automáticamente a **UCSC `.fa.gz` → Ensembl `.fa.gz` → EBI RefGet 8×** con verificación MD5.
 - **Para chips microarrays (`CSV`/`TXT`/`TSV`) y `VCF` NO se descarga ninguna referencia** — se analizan 100 % sin conexión de inmediato.
 - **Modo portátil de un solo archivo (Linux y Windows) + control de integridad y descarga previa de referencias:** `samtools` 1.21 viene integrado directamente en [`RustDNAaudit_Linux`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAaudit_Linux) (~12.1 MiB) y [`RustDNAaudit_Windows.exe`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAaudit_Windows.exe) (~14.2 MiB). La ventana **Actualizar bases de datos** incluye botones independientes para predescargar **GRCh37** y **GRCh38**, verificación local de integridad sin Internet para las 12 bases y ambas referencias (`SQLite quick_check`, `BGZF EOF`, `NCBI MD5`, `SHA-256`), comprobación previa específica por ejecución (solo solicita o descarga lo necesario para los archivos y módulos elegidos, con modo 100 % sin red), reanudación HTTP `206` con reinicio limpio ante fallos y reemplazo atómico que conserva la base anterior hasta verificar por completo la nueva (Android APK `versionCode=7` con CA Android 14/15 + `PARTIAL_WAKE_LOCK`).
@@ -245,13 +244,11 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 Ваши сырые файлы ДНК и личные данные **никогда не отправляются на сторонние серверы**. Все 25 модулей (6 модулей Происхождения + 19 модулей Медицины и здоровья) выполняются локально по 12 справочным базам данных с проверкой криптографической подписи Ed25519.
 
-> **▶ Видео-руководства на YouTube:**
-> - **На русском языке** (субтитры RU / KK / UK): [https://youtu.be/nu57Ub5y69Y](https://youtu.be/nu57Ub5y69Y)
-> - **На английском языке** (субтитры на всех 27 языках): [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
+> **▶ Видео-руководства на YouTube (официальный канал — RU и EN с субтитрами на всех 27 языках):** [https://www.youtube.com/@RustVibeCoder](https://www.youtube.com/@RustVibeCoder)
 
 ### Что изменилось в v1.3 ([Полная история версий](CHANGELOG.md))
 
-- **Исправлены проблемы `v1.1`:** устранено зависание на 1–2 часа на `20% — Checking CRAM chr1 baseline depth` (из-за однопоточного EBI RefGet на 35–70 КБ/с без индикации загрузки), устранена путаница локальных сборок `GRCh37`/`GRCh38`, обновлены встроенные базы **NCBI ClinVar** (от 9 декабря 2026), чтобы после распаковки PC-архива базы не скачивались заново, и исправлены ярлыки с иконкой на Linux и Windows. *(Промежуточный релиз `v1.2` удалён и полностью объединён с `v1.3`.)*
+- **Исправлены проблемы `v1.1` (релизы `v1.1` и `v1.2` удалены):** устранено зависание на 1–2 часа на `20% — Checking CRAM chr1 baseline depth` (из-за однопоточного EBI RefGet на 35–70 КБ/с без индикации загрузки), устранена путаница локальных сборок `GRCh37`/`GRCh38`, обновлены встроенные базы **NCBI ClinVar** (от 9 декабря 2026), чтобы после распаковки PC-архива базы не скачивались заново, и исправлены ярлыки с иконкой на Linux и Windows. *(Оба предыдущих релиза `v1.1` и `v1.2` полностью удалены из GitHub Releases и заменены на `v1.3`.)*
 - **Постоянное хранилище референсов в проекте (`hs37.fa.gz` и `hs38.fa.gz`) + авторезерв:** неизменяемые проиндексированные референс-геномы GRCh37 и GRCh38 выложены **один раз для всех будущих релизов** на [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references). При первом анализе полногеномного CRAM (Linux, Windows и Android) программа сама один раз скачает нужный референс с нашего проекта с отображением **`%`, МБ и скорости (`MB/s`)**, а если проект недоступен/закрыт — автоматически перейдёт на резервные зеркала **UCSC `.fa.gz` → Ensembl `.fa.gz` → 8-поточный EBI RefGet** с проверкой MD5.
 - **Для обычных файлов микрочипов (`CSV`/`TXT`/`TSV`) и `VCF` загрузка референсов НЕ требуется** — всё работает 100 % офлайн сразу.
 - **Полноценная работа одним файлом в любой пустой папке (Linux и Windows):** статический `samtools` 1.21 теперь вшит прямо внутрь [`RustDNAaudit_Linux`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAaudit_Linux) (~12.1 MiB) и [`RustDNAaudit_Windows.exe`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAaudit_Windows.exe) (~14.2 MiB), а резервный движок `noodles` также умеет сам скачивать референсы. Можно положить **один-единственный файл программы в пустую папку** (без папок `bin/` и `db/`) — программа сама извлечёт `samtools`, скачает все 12 баз данных и при анализе CRAM автоматически загрузит референс.
@@ -337,11 +334,11 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 您的原始 DNA 文件、姓名及个人基因结果 **绝不会上传到任何外部服务器**。全部 **25 个祖源与医学健康分析模块**（6 个祖源与家谱模块 + 19 个医学与健康模块）均基于 12 个经 Ed25519 数字签名校验的本地离线参考数据库运行，生成结构化数据文件（`DNA_Audit_Data_Source-1.md`）与可直接使用的 AI 提示词，支持深度报告、医生版临床医学 PDF、30 页演示文稿、22–25 分钟双人音频播客以及 9:16 手机竖版信息图。
 
-> **▶ 视频使用指南（英语，含简体中文在内的全部 27 种语言字幕）：** [https://youtu.be/-9f8WcyxAWA](https://youtu.be/-9f8WcyxAWA)
+> **▶ 官方 YouTube 视频指南频道（英语配音含简体中文在内的 27 种语言字幕，以及俄语版）：** [https://www.youtube.com/@RustVibeCoder](https://www.youtube.com/@RustVibeCoder)
 
 ### v1.3 更新日志（[完整版本记录](CHANGELOG.md)）
 
-- **修复 `v1.1` 关键问题：** 彻底解决 CRAM 卡在 `20% — Checking CRAM chr1 baseline depth` 长达 1–2 小时的问题（旧版单线程 EBI RefGet 仅 35–70 KB/s 且无进度提示），修复 `GRCh37`/`GRCh38` 本地参考基因组误回退，同步内置最新 **NCBI ClinVar**（2026-12-09）避免解压后重新下载，并修复 Linux/Windows 桌面与应用菜单快捷方式图标。*（内部过渡版本 `v1.2` 已删除并整合进 `v1.3`。）*
+- **修复 `v1.1` 关键问题（`v1.1` 与 `v1.2` 均已移除）：** 彻底解决 CRAM 卡在 `20% — Checking CRAM chr1 baseline depth` 长达 1–2 小时的问题（旧版单线程 EBI RefGet 仅 35–70 KB/s 且无进度提示），修复 `GRCh37`/`GRCh38` 本地参考基因组误回退，同步内置最新 **NCBI ClinVar**（2026-12-09）避免解压后重新下载，并修复 Linux/Windows 桌面与应用菜单快捷方式图标。*（早期版本 `v1.1` 与过渡版本 `v1.2` 均已从 GitHub Releases 移除并由 `v1.3` 全面替代。）*
 - **项目永久托管全基因组参考文件（`hs37.fa.gz` 与 `hs38.fa.gz`）+ 自动回退：** 不可变的预索引参考基因组已一次性托管在 [`releases/tag/references`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references) 供所有未来版本共享。首次分析全基因组 CRAM（Linux、Windows、Android）时自动一次性高速下载并实时显示 **下载百分比 `%`、MB 与速度（`MB/s`）**；若本项目不可用或关闭，则自动回退到 **UCSC `.fa.gz` → Ensembl `.fa.gz` → 8 线程 EBI RefGet** 并校验 MD5。
 - **普通芯片（`23andMe`、`WeGene`、`23mofang` 等）与 `VCF` 无需下载参考基因组**，解压即可 100% 离线分析。
 - **真正的单文件绿色便携模式（Linux / Windows）：** 静态 `samtools` 1.21 已直接内嵌在 [`RustDNAaudit_Linux`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAaudit_Linux)（约 12.1 MiB）与 [`RustDNAaudit_Windows.exe`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/RustDNAaudit_Windows.exe)（约 14.2 MiB）中（备用 `noodles` 也支持自动下载参考基因组）。只需将 **单个文件放入任意空文件夹** 即可运行，程序会自动释放 `samtools`、首次下载 12 个数据库并在需要时下载 CRAM 参考基因组。
