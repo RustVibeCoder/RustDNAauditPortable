@@ -17,7 +17,7 @@
   <a href="#русский"><strong>Русский</strong></a> &nbsp;|&nbsp;
   <a href="#简体中文"><strong>简体中文</strong></a> &nbsp;|&nbsp;
   <a href="#user-guides-27-languages"><strong>User Guides (27 PDFs)</strong></a> &nbsp;|&nbsp;
-  <a href="https://www.youtube.com/@RustVibeCoder"><strong>▶ YouTube Channel (Video Guides)</strong></a> &nbsp;|&nbsp;
+  <a href="https://www.youtube.com/playlist?list=PLA4fLmsaAcMk"><strong>▶ YouTube Playlist (RustDNAauditPortable)</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/discussions"><strong>Comments &amp; Discussions</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/issues"><strong>Report a Problem</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/.github?sponsor=1"><strong>♥ Voluntary Support</strong></a> &nbsp;|&nbsp;
@@ -41,7 +41,7 @@ Your raw DNA files, name, and personal genetic results **never leave your device
   <img src="assets/webui_en.png" alt="RustDNAauditPortable Web Interface" width="880" />
 </p>
 
-> **▶ Video User Guides (YouTube Channel — EN with 27 subtitle languages & RU):** [https://www.youtube.com/@RustVibeCoder](https://www.youtube.com/@RustVibeCoder)
+> **▶ Video User Guides (YouTube Playlist — EN with 27 subtitle languages & RU):** [https://www.youtube.com/playlist?list=PLA4fLmsaAcMk](https://www.youtube.com/playlist?list=PLA4fLmsaAcMk)
 
 ### What's New in v1.3 ([Full Changelog](CHANGELOG.md))
 
@@ -169,7 +169,7 @@ RustDNAauditPortable directly supports raw DNA exports from **12 major consumer 
 
 Sus datos de ADN y su información personal **nunca salen de su dispositivo**. Los 25 módulos genealógicos y médicos (6 de Origen + 19 de Medicina y Salud) se ejecutan localmente con 12 bases de datos de referencia verificadas mediante firma criptográfica Ed25519.
 
-> **▶ Videotutoriales en YouTube (canal oficial — inglés con subtítulos en español y 26 idiomas más, y ruso):** [https://www.youtube.com/@RustVibeCoder](https://www.youtube.com/@RustVibeCoder)
+> **▶ Videotutoriales en YouTube (lista de reproducción oficial — inglés con subtítulos en español y 26 idiomas más, y ruso):** [https://www.youtube.com/playlist?list=PLA4fLmsaAcMk](https://www.youtube.com/playlist?list=PLA4fLmsaAcMk)
 
 ### Novedades en v1.3 ([Historial completo](CHANGELOG.md))
 
@@ -244,7 +244,7 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 Ваши сырые файлы ДНК и личные данные **никогда не отправляются на сторонние серверы**. Все 25 модулей (6 модулей Происхождения + 19 модулей Медицины и здоровья) выполняются локально по 12 справочным базам данных с проверкой криптографической подписи Ed25519.
 
-> **▶ Видео-руководства на YouTube (официальный канал — RU и EN с субтитрами на всех 27 языках):** [https://www.youtube.com/@RustVibeCoder](https://www.youtube.com/@RustVibeCoder)
+> **▶ Видео-руководства на YouTube (плейлист RustDNAauditPortable — RU и EN с субтитрами на всех 27 языках):** [https://www.youtube.com/playlist?list=PLA4fLmsaAcMk](https://www.youtube.com/playlist?list=PLA4fLmsaAcMk)
 
 ### Что изменилось в v1.3 ([Полная история версий](CHANGELOG.md))
 
@@ -334,7 +334,7 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 您的原始 DNA 文件、姓名及个人基因结果 **绝不会上传到任何外部服务器**。全部 **25 个祖源与医学健康分析模块**（6 个祖源与家谱模块 + 19 个医学与健康模块）均基于 12 个经 Ed25519 数字签名校验的本地离线参考数据库运行，生成结构化数据文件（`DNA_Audit_Data_Source-1.md`）与可直接使用的 AI 提示词，支持深度报告、医生版临床医学 PDF、30 页演示文稿、22–25 分钟双人音频播客以及 9:16 手机竖版信息图。
 
-> **▶ 官方 YouTube 视频指南频道（英语配音含简体中文在内的 27 种语言字幕，以及俄语版）：** [https://www.youtube.com/@RustVibeCoder](https://www.youtube.com/@RustVibeCoder)
+> **▶ 官方 YouTube 视频指南播放列表（英语配音含简体中文在内的 27 种语言字幕，以及俄语版）：** [https://www.youtube.com/playlist?list=PLA4fLmsaAcMk](https://www.youtube.com/playlist?list=PLA4fLmsaAcMk)
 
 ### v1.3 更新日志（[完整版本记录](CHANGELOG.md)）
 
