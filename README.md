@@ -23,6 +23,7 @@
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/issues"><strong>Report a Problem</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/.github?sponsor=1"><strong>♥ Voluntary Support</strong></a> &nbsp;|&nbsp;
   <a href="CHANGELOG.md"><strong>Changelog (v1.3)</strong></a> &nbsp;|&nbsp;
+  <a href="PRIVACY.md"><strong>Privacy &amp; Offline Verification</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/tag/references"><strong>WGS References (GRCh37/38)</strong></a> &nbsp;|&nbsp;
   <a href="https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest"><strong>Download Latest</strong></a>
 </p>
@@ -123,11 +124,19 @@ Have a question, suggestion, or comment, or encountered a problem with the progr
 - **Comments, reviews & questions:** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **Report a bug or technical issue:** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
 
-### Why the Source Code Is Closed & Verifiable Privacy
+### Privacy & Offline Verification (Why the Source Code Is Closed)
 
 **RustDNAauditPortable** is built by an independent developer for **free personal, non-commercial use**. The source code is kept closed for practical protection against commercial appropriation: so commercial services cannot silently absorb the algorithms into proprietary cloud products (an independent solo author does not have the resources to monitor violations and litigate across jurisdictions).
 
-At the same time, privacy is **technically verifiable rather than based on trust**: the binary runs completely offline, binds strictly to `127.0.0.1`, and can be launched with zero internet access — behind a strict firewall, on an air-gapped machine, or inside a network-isolated namespace (`unshare -n`). Even for whole-genome (`CRAM` / `BAM`) tests, you can **pre-download all 12 databases plus the required GRCh37 or GRCh38 reference genome in advance** from the **Database Update** window before loading your DNA files, then turn off your internet connection completely and run the entire analysis offline.
+Privacy is **technically verifiable rather than based on trust** (full guide in **[PRIVACY.md](PRIVACY.md)**):
+
+1. **Clear network policy:** the *only* optional network usage is downloading/updating public reference databases (**ClinVar**, **AADR**, **YFull**, **Ancestry/Oracle**, etc.) and optional WGS references (**GRCh37** / **GRCh38**) from GitHub Releases (or official public mirrors), plus a silent optional metadata check at startup — all databases & references can be pre-downloaded in **Database Update** or placed manually into `db/` and `references/`. **During DNA analysis:** **0 outgoing requests**, **0 telemetry**, **0 analytics**; the web UI binds strictly to loopback **`127.0.0.1:8787`** (or next free loopback port `8787–8800`).
+2. **Local storage only:** all files remain inside the portable folder next to the binary (`db/`, `references/`, `cache/`, `bin/`, `output/`; on **Android 15+**, strictly local device storage). No hidden cloud backups; your raw genome is never transmitted anywhere — deleting local folders erases everything.
+3. **How to verify independently:**
+   - **Linux:** run with zero external network interfaces via `unshare -r -n sh -c 'ip link set lo up && ./RustDNAaudit_Linux'` (or `firejail --net=none ./RustDNAaudit_Linux`) — analysis runs in full.
+   - **Windows:** block outbound traffic for `RustDNAaudit_Windows.exe` in **Windows Defender Firewall** (or run air-gapped / verify via **TCPView** or **Wireshark**).
+   - **Android 15+:** enable **Airplane Mode** after downloading databases/references.
+   - **Verifiable builds (SHA-256):** verify release binaries against [`SHA256SUMS.txt`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/SHA256SUMS.txt) (`sha256sum -c SHA256SUMS.txt` / `Get-FileHash -Algorithm SHA256`).
 
 ### Free Software & Voluntary Support
 
@@ -200,11 +209,19 @@ Tras el análisis se crea la carpeta `<Apodo>_<AAAA-MM-DD_HH-MM-SS>/` con los ar
 - **Comentarios, sugerencias y preguntas:** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **Informar de errores o problemas técnicos:** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
 
-### Por qué el código fuente es cerrado y cómo se verifica la privacidad
+### Privacidad y verificación sin conexión (por qué el código fuente es cerrado)
 
 **RustDNAauditPortable** ha sido creado por un autor independiente para **uso personal gratuito y no comercial**. El código fuente permanece cerrado como protección práctica frente a la apropiación comercial: para impedir que servicios comerciales incorporen silenciosamente los algoritmos en sus productos propietarios en la nube (un desarrollador independiente no dispone de recursos para rastrear infracciones ni litigar en distintas jurisdicciones).
 
-Al mismo tiempo, la privacidad se **verifica técnicamente y no «bajo palabra»**: el ejecutable funciona completamente sin conexión, escucha únicamente en `127.0.0.1` y puede ejecutarse sin acceso a Internet — detrás de un cortafuegos estricto, en un equipo aislado (*air-gap*) o dentro de un entorno de red aislado (`unshare -n`). Incluso para pruebas de genoma completo (`CRAM` / `BAM`), puede **descargar previamente las 12 bases y la referencia GRCh37 o GRCh38 necesaria** desde la ventana **Actualizar bases de datos** antes de abrir sus archivos de ADN y luego desconectarse de Internet por completo.
+La privacidad se **verifica técnicamente y no «bajo palabra»** (guía completa en **[PRIVACY.md](PRIVACY.md#español)**):
+
+1. **Política de red clara:** la *única* actividad opcional con Internet es descargar/actualizar bases científicas públicas (**ClinVar**, **AADR**, **YFull**, **Ancestry/Oracle**, etc.) y referencias WGS opcionales (**GRCh37** / **GRCh38**) desde GitHub Releases (o espejos públicos), además de una comprobación ligera opcional al iniciar; todo puede descargarse previamente en **Actualizar bases de datos** o colocarse manualmente en `db/` y `references/`. **Durante el análisis:** **0 peticiones salientes**, **0 telemetría**, **0 analítica**; la interfaz web escucha estrictamente en **`127.0.0.1:8787`** (loopback local).
+2. **Almacenamiento estrictamente local:** todos los archivos se guardan junto al ejecutable (`db/`, `references/`, `cache/`, `bin/`, `output/`; en **Android 15+**, solo en el almacenamiento local del dispositivo). Sin copias ocultas en la nube; borrar las carpetas locales elimina todos los datos por completo.
+3. **Cómo verificarlo por su cuenta:**
+   - **Linux:** `unshare -r -n sh -c 'ip link set lo up && ./RustDNAaudit_Linux'` (o `firejail --net=none ./RustDNAaudit_Linux`) — sin más interfaz que `127.0.0.1`, el análisis funciona al 100 %.
+   - **Windows:** regla de bloqueo saliente para `RustDNAaudit_Windows.exe` en **Windows Defender Firewall** (o ejecución *air-gap* / comprobación con **TCPView** o **Wireshark**).
+   - **Android 15+:** activar el **Modo Avión** tras descargar las bases/referencias.
+   - **Compilaciones verificables (SHA-256):** compruebe los binarios con [`SHA256SUMS.txt`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/SHA256SUMS.txt).
 
 ### Software gratuito y apoyo voluntario
 
@@ -282,11 +299,19 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 - **Комментарии, вопросы и обсуждения:** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **Сообщить о проблеме или ошибке:** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
 
-### Почему исходный код закрыт и как проверяется приватность
+### Приватность и офлайн-проверка (почему исходный код закрыт)
 
 **RustDNAauditPortable** создана независимым автором для **бесплатного личного (некоммерческого) использования**. Исходный код закрыт ради практической защиты от коммерческого заимствования: чтобы коммерческие сервисы не могли молча забрать алгоритмы в свои закрытые облачные продукты (у автора-одиночки нет ресурсов отслеживать нарушения и судиться в разных юрисдикциях).
 
-При этом приватность **проверяется технически, а не «на слово»**: бинарник работает полностью офлайн, слушает только `127.0.0.1` и может запускаться без доступа в интернет — за строгим фаерволом, в режиме *air-gap* или в сетевой изоляции (`unshare -n`). Даже для полногеномных тестов (`CRAM` / `BAM`) вы можете **заранее скачать все 12 баз и нужный референс-геном (GRCh37 или GRCh38)** прямо в окне **«Обновление баз данных»** ещё до загрузки своих файлов ДНК, а затем полностью отключить интернет и провести весь анализ автономно.
+Приватность **проверяется технически, а не «на слово»** (подробная инструкция — в **[PRIVACY.md](PRIVACY.md#русский)**):
+
+1. **Чёткая сетевая политика:** *единственный* момент с сетью — опциональная загрузка/обновление публичных справочных баз (**ClinVar**, **AADR**, **YFull**, **Ancestry/Oracle** и др.) и WGS-референсов (**GRCh37** / **GRCh38**) с GitHub Releases (или официальных зеркал), плюс опциональная тихая проверка подписанных метаданных при старте; всё можно заранее скачать в окне **«Обновление баз данных»** или вручную положить в `db/` и `references/`. **Во время анализа:** **0 исходящих запросов**, **0 телеметрии**, **0 аналитики**; веб-интерфейс слушает строго **`127.0.0.1:8787`** (только локальный loopback).
+2. **Только локальное хранение:** все файлы лежат рядом с бинарником (`db/`, `references/`, `cache/`, `bin/`, `output/`; на **Android 15+** — только в локальном хранилище устройства). Программа не создаёт скрытых облачных бэкапов и никуда не отправляет сырой геном — удаление локальных папок полностью стирает данные.
+3. **Как проверить самостоятельно:**
+   - **Linux:** запуск в изолированном сетевом пространстве `unshare -r -n sh -c 'ip link set lo up && ./RustDNAaudit_Linux'` (или `firejail --net=none ./RustDNAaudit_Linux`) — кроме `127.0.0.1` сети нет вообще, анализ работает полностью.
+   - **Windows:** правило блокировки исходящего трафика для `RustDNAaudit_Windows.exe` в **Windows Defender Firewall** (или запуск в *air-gap* / проверка через **TCPView** или **Wireshark**).
+   - **Android 15+:** работа в **Авиарежиме (Airplane Mode)** после загрузки баз/референсов.
+   - **Проверяемость сборок (SHA-256):** контрольные суммы всех файлов релиза публикуются в [`SHA256SUMS.txt`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/SHA256SUMS.txt) (`sha256sum -c SHA256SUMS.txt` / `Get-FileHash -Algorithm SHA256`).
 
 ### Бесплатное ПО и добровольная поддержка
 
@@ -360,11 +385,19 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 - **评论、交流与功能建议：** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **提交 Bug 或技术问题：** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
 
-### 为什么不开源以及如何从技术上验证隐私
+### 隐私保护与离线自检（为何保持闭源）
 
 **RustDNAauditPortable** 由独立开发者打造，面向 **个人免费（非商业）使用**。源代码保持闭源是出于防止商业挪用的现实考量：避免商业服务将算法悄悄整合进其闭源云端产品中（独立个人开发者没有精力跨法域追踪侵权并提起诉讼）。
 
-与此同时，隐私保护 **可以通过技术手段验证，而非仅靠「口头承诺」**：程序二进制文件完全离线运行，仅监听 `127.0.0.1`，可在完全断网环境下启动——例如在严格防火墙后、物理隔离（*air-gap*）环境或网络隔离命名空间（`unshare -n`）中运行。即便是全基因组（`CRAM` / `BAM`）检测，您也可以在导入 DNA 文件之前先在 **「更新数据库」** 窗口中 **提前下载 12 个数据库及所需的 GRCh37 或 GRCh38 参考基因组**，随后彻底断网完成全部分析。
+隐私保护 **可以通过技术手段独立验证，而非仅靠口头承诺**（完整指南见 **[PRIVACY.md](PRIVACY.md#简体中文)**）：
+
+1. **明确的网络策略：** *唯一* 可选联网场景是从 GitHub Releases（或官方公开镜像）下载/更新公开科学数据库（**ClinVar**、**AADR**、**YFull**、**Ancestry/Oracle** 等）及可选全基因组参考序列（**GRCh37** / **GRCh38**），以及启动时可选的轻量签名元数据检查；所有文件均可提前在 **「更新数据库」** 窗口预下载或手动放入 `db/` 与 `references/`。**分析期间：** **0 对外请求**、**0 遥测**、**0 行为统计**；Web 界面严格仅监听本地回环 **`127.0.0.1:8787`**。
+2. **纯本地存储：** 所有文件均存放在可执行文件同级目录（`db/`、`references/`、`cache/`、`bin/`、`output/`；**Android 15+** 仅保存在设备本地存储）。无隐藏云备份，绝不上传原始基因数据，删除本地目录即可彻底清除。
+3. **如何自行独立验证：**
+   - **Linux：** 在无外网命名空间中运行 `unshare -r -n sh -c 'ip link set lo up && ./RustDNAaudit_Linux'`（或 `firejail --net=none ./RustDNAaudit_Linux`），除 `127.0.0.1` 外完全无网络，分析可完整运行。
+   - **Windows：** 在 **Windows Defender 防火墙** 中为 `RustDNAaudit_Windows.exe` 添加出站阻止规则（或在 *air-gap* 物理隔离环境运行 / 用 **TCPView** 或 **Wireshark** 检查）。
+   - **Android 15+：** 下载完数据库/参考基因组后开启 **飞行模式（Airplane Mode）** 即可全流程离线分析。
+   - **构建可校验（SHA-256）：** 每次发布均提供 [`SHA256SUMS.txt`](https://github.com/RustVibeCoder/RustDNAauditPortable/releases/latest/download/SHA256SUMS.txt) 供核对文件哈希值。
 
 ### 免费软件与自愿赞助
 
