@@ -120,6 +120,12 @@ Have a question, suggestion, or comment, or encountered a problem with the progr
 - **Comments, reviews & questions:** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **Report a bug or technical issue:** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
 
+### Why the Source Code Is Closed & Verifiable Privacy
+
+**RustDNAauditPortable** is built by an independent developer for **free personal, non-commercial use**. The source code is kept closed for practical protection against commercial appropriation: so commercial services cannot silently absorb the algorithms into proprietary cloud products (an independent solo author does not have the resources to monitor violations and litigate across jurisdictions).
+
+At the same time, privacy is **technically verifiable rather than based on trust**: the binary runs completely offline, binds strictly to `127.0.0.1`, and can be launched with zero internet access — behind a strict firewall, on an air-gapped machine, or inside a network-isolated namespace (`unshare -n`).
+
 ### Free Software & Voluntary Support
 
 **RustDNAauditPortable** is **100% free for personal, non-commercial use** — every module and feature works without limits or paywalls. Donations are strictly a **voluntary decision of the user**. If you find the software helpful and would like to thank developer **RustVibeCoder**, visit the official voluntary sponsorship page (all active platforms are maintained in `RustVibeCoder/.github/.github/FUNDING.yml`):
@@ -187,6 +193,12 @@ Tras el análisis se crea la carpeta `<Apodo>_<AAAA-MM-DD_HH-MM-SS>/` con los ar
 
 - **Comentarios, sugerencias y preguntas:** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **Informar de errores o problemas técnicos:** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
+
+### Por qué el código fuente es cerrado y cómo se verifica la privacidad
+
+**RustDNAauditPortable** ha sido creado por un autor independiente para **uso personal gratuito y no comercial**. El código fuente permanece cerrado como protección práctica frente a la apropiación comercial: para impedir que servicios comerciales incorporen silenciosamente los algoritmos en sus productos propietarios en la nube (un desarrollador independiente no dispone de recursos para rastrear infracciones ni litigar en distintas jurisdicciones).
+
+Al mismo tiempo, la privacidad se **verifica técnicamente y no «bajo palabra»**: el ejecutable funciona completamente sin conexión, escucha únicamente en `127.0.0.1` y puede ejecutarse sin acceso a Internet — detrás de un cortafuegos estricto, en un equipo aislado (*air-gap*) o dentro de un entorno de red aislado (`unshare -n`).
 
 ### Software gratuito y apoyo voluntario
 
@@ -261,6 +273,12 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 - **Комментарии, вопросы и обсуждения:** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **Сообщить о проблеме или ошибке:** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
 
+### Почему исходный код закрыт и как проверяется приватность
+
+**RustDNAauditPortable** создана независимым автором для **бесплатного личного (некоммерческого) использования**. Исходный код закрыт ради практической защиты от коммерческого заимствования: чтобы коммерческие сервисы не могли молча забрать алгоритмы в свои закрытые облачные продукты (у автора-одиночки нет ресурсов отслеживать нарушения и судиться в разных юрисдикциях).
+
+При этом приватность **проверяется технически, а не «на слово»**: бинарник работает полностью офлайн, слушает только `127.0.0.1` и может запускаться без доступа в интернет — за строгим фаерволом, в режиме *air-gap* или в сетевой изоляции (`unshare -n`).
+
 ### Бесплатное ПО и добровольная поддержка
 
 **RustDNAauditPortable** полностью **бесплатна для личного некоммерческого использования** — все функции доступны без ограничений. Донаты являются исключительно **добровольным решением самого пользователя**. Если вы хотите отблагодарить разработчика **RustVibeCoder**, откройте единую страницу добровольной поддержки (все актуальные площадки указаны в `RustVibeCoder/.github`): [https://github.com/RustVibeCoder/.github?sponsor=1](https://github.com/RustVibeCoder/.github?sponsor=1) (или отсканируйте QR-код выше / внутри программы).
@@ -329,6 +347,12 @@ Admite **12 plataformas principales**: **MyHeritage**, **23andMe**, **AncestryDN
 
 - **评论、交流与功能建议：** [GitHub Discussions](https://github.com/RustVibeCoder/RustDNAauditPortable/discussions)
 - **提交 Bug 或技术问题：** [GitHub Issues](https://github.com/RustVibeCoder/RustDNAauditPortable/issues)
+
+### 为什么不开源以及如何从技术上验证隐私
+
+**RustDNAauditPortable** 由独立开发者打造，面向 **个人免费（非商业）使用**。源代码保持闭源是出于防止商业挪用的现实考量：避免商业服务将算法悄悄整合进其闭源云端产品中（独立个人开发者没有精力跨法域追踪侵权并提起诉讼）。
+
+与此同时，隐私保护 **可以通过技术手段验证，而非仅靠「口头承诺」**：程序二进制文件完全离线运行，仅监听 `127.0.0.1`，可在完全断网环境下启动——例如在严格防火墙后、物理隔离（*air-gap*）环境或网络隔离命名空间（`unshare -n`）中运行。
 
 ### 免费软件与自愿赞助
 
