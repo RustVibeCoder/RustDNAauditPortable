@@ -18,9 +18,9 @@ Privacy in **RustDNAauditPortable** is designed to be **technically verifiable, 
 
 ### 1. Network Policy (When Network Is / Isn't Used)
 
-- **Only optional network activity:** downloading or updating public scientific reference databases (**ClinVar**, **AADR**, **YFull YTree/MTree**, **Ancestry/Oracle**, etc.) and optional WGS reference genomes (**GRCh37** / **GRCh38**) from GitHub Releases (with automatic fallback to official public mirrors: NCBI, 1000 Genomes, UCSC, Ensembl), plus a lightweight optional startup check for signed public metadata (`bootstrap.json` / support link) that silently skips when offline.
+- **Only optional network activity:** downloading or updating public scientific reference databases (**ClinVar**, **AADR**, **YFull YTree/MTree**, **Ancestry/Oracle**, etc.) and optional WGS reference genomes (**GRCh37** / **GRCh38**) from GitHub Releases (with automatic fallback to official public mirrors: NCBI, 1000 Genomes, UCSC, Ensembl) (signed public catalog/support metadata refreshes **only** when you explicitly click **Check & Update Databases** — never on startup).
   - All databases and WGS reference genomes can be pre-downloaded inside **Database Update** *before* loading any DNA files, or downloaded manually and placed into `db/` and `references/`.
-- **During DNA analysis:** **0 outgoing network requests**, **0 telemetry**, **0 analytics**, **0 accounts**.
+- **On startup and during DNA analysis:** **0 outgoing network requests**, **0 telemetry**, **0 analytics**, **0 accounts** (verifiable with `strace` / Wireshark / TCPView).
   - The local web UI binds strictly to the loopback interface **`127.0.0.1:8787`** (or the next free local loopback port in `8787–8800` if `8787` is already in use) and is never exposed to the LAN or internet.
 
 ### 2. Local Storage
@@ -67,9 +67,9 @@ La privacidad en **RustDNAauditPortable** está diseñada para ser **técnicamen
 
 ### 1. Política de red (Cuándo se usa y cuándo NO se usa la red)
 
-- **Única actividad opcional de red:** descarga o actualización de bases de datos científicas públicas (**ClinVar**, **AADR**, **YFull YTree/MTree**, **Ancestry/Oracle**, etc.) y genomas de referencia WGS opcionales (**GRCh37** / **GRCh38**) desde GitHub Releases (con respaldo automático a espejos públicos oficiales: NCBI, 1000 Genomes, UCSC, Ensembl), además de una comprobación ligera opcional al iniciar para metadatos públicos firmados (`bootstrap.json`), que se omite silenciosamente sin conexión.
+- **Única actividad opcional de red:** descarga o actualización de bases de datos científicas públicas (**ClinVar**, **AADR**, **YFull YTree/MTree**, **Ancestry/Oracle**, etc.) y genomas de referencia WGS opcionales (**GRCh37** / **GRCh38**) desde GitHub Releases (con respaldo automático a espejos públicos oficiales: NCBI, 1000 Genomes, UCSC, Ensembl) (los metadatos públicos firmados se actualizan **únicamente** al pulsar explícitamente **Comprobar y actualizar bases de datos**, nunca al iniciar).
   - Todas las bases y referencias pueden descargarse previamente en **Actualizar bases de datos** *antes* de abrir sus archivos de ADN, o colocarse manualmente en `db/` y `references/`.
-- **Durante el análisis de ADN:** **0 peticiones salientes**, **0 telemetría**, **0 analítica**, **0 cuentas**.
+- **Al iniciar y durante el análisis de ADN:** **0 peticiones salientes**, **0 telemetría**, **0 analítica**, **0 cuentas**.
   - La interfaz web local escucha estrictamente en **`127.0.0.1:8787`** (o el siguiente puerto loopback libre en `8787–8800`) y nunca se expone a la red local ni a Internet.
 
 ### 2. Almacenamiento local
@@ -113,9 +113,9 @@ La privacidad en **RustDNAauditPortable** está diseñada para ser **técnicamen
 
 ### 1. Чёткая сетевая политика (когда сеть используется, а когда — нет)
 
-- **Единственный момент, когда используется сеть:** опциональная загрузка или обновление публичных научных справочных баз (**ClinVar**, **AADR**, **YFull YTree/MTree**, **Ancestry/Oracle** и др.) и полногеномных референсов (**GRCh37** / **GRCh38**) с GitHub Releases (с резервом на официальные публичные зеркала NCBI, 1000 Genomes, UCSC, Ensembl), а также опциональная лёгкая фоновая проверка подписанных публичных метаданных (`bootstrap.json` / ссылка поддержки) при запуске, которая молча пропускается без интернета.
+- **Единственный момент, когда используется сеть:** опциональная загрузка или обновление публичных научных справочных баз (**ClinVar**, **AADR**, **YFull YTree/MTree**, **Ancestry/Oracle** и др.) и полногеномных референсов (**GRCh37** / **GRCh38**) с GitHub Releases (с резервом на официальные публичные зеркала NCBI, 1000 Genomes, UCSC, Ensembl) (подписанные публичные метаданные каталога и поддержки обновляются **только** при явном нажатии **«Проверить и обновить базы»**, а не при запуске программы).
   - Все нужные базы и референсы можно заранее скачать через окно **«Обновление баз данных»** *до* выбора файлов ДНК или скачать вручную и положить в `db/` и `references/`.
-- **Во время анализа ДНК:** **0 исходящих запросов**, **0 телеметрии**, **0 аналитики**, **0 учётных записей**.
+- **При запуске и во время анализа ДНК:** **0 исходящих запросов**, **0 телеметрии**, **0 аналитики**, **0 учётных записей** (проверяется в `strace`, Wireshark или TCPView).
   - Локальный веб-интерфейс слушает строго локальный loopback **`127.0.0.1:8787`** (или следующий свободный локальный порт из диапазона `8787–8800`, если `8787` занят) и никогда не открывается наружу в локальную сеть или интернет.
 
 ### 2. Локальное хранение данных
@@ -160,9 +160,9 @@ La privacidad en **RustDNAauditPortable** está diseñada para ser **técnicamen
 
 ### 1. 明确的网络策略（何时联网 / 何时绝不联网）
 
-- **唯一可选的联网场景：** 从 GitHub Releases 下载或更新公开科学参考数据库（**ClinVar**、**AADR**、**YFull YTree/MTree**、**Ancestry/Oracle** 等）及可选全基因组参考序列（**GRCh37** / **GRCh38**，不可达时自动切换 NCBI、1000 Genomes、UCSC、Ensembl 等官方公开镜像），以及启动时可选的轻量签名元数据检查（`bootstrap.json`），断网时自动静默跳过。
+- **唯一可选的联网场景：** 从 GitHub Releases 下载或更新公开科学参考数据库（**ClinVar**、**AADR**、**YFull YTree/MTree**、**Ancestry/Oracle** 等）及可选全基因组参考序列（**GRCh37** / **GRCh38**，不可达时自动切换 NCBI、1000 Genomes、UCSC、Ensembl 等官方公开镜像）（已签名的公开目录与支持元数据 **仅** 在您主动点击 **「检查并更新数据库」** 时刷新，启动时绝不联网）。
   - 所有数据库和参考基因组均可在导入 DNA 文件 *之前* 于 **「更新数据库」** 窗口预下载，也可手动下载后放入 `db/` 与 `references/` 目录。
-- **DNA 分析期间：** **0 次对外网络请求**、**0 遥测**、**0 行为统计**、**0 账号登录**。
+- **启动及 DNA 分析期间：** **0 次对外网络请求**、**0 遥测**、**0 行为统计**、**0 账号登录**。
   - 本地 Web 界面严格仅监听回环地址 **`127.0.0.1:8787`**（如被占用则顺延至 `8787–8800` 本地回环端口），绝不对局域网或公网开放。
 
 ### 2. 本地数据存储
